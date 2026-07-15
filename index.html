@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Was kann ich tun? - Präsentationsmappe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Lightbox2 CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+</head>
+<body>
+    <header>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Suchen...">
+            <button id="search-button"><i class="fas fa-search"></i></button>
+        </div>
+        <button id="toggle-tags" class="toggle-btn">
+            <i class="fas fa-tags"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar for tags (hidden by default) -->
+    <div id="tags-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Tags</h3>
+            <button id="close-sidebar" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="tags-filter">
+            <input type="text" id="tag-search" placeholder="Tags filtern...">
+        </div>
+        <div id="tags-container">
+            <!-- Tags will be inserted here alphabetically -->
+        </div>
+        <div class="sidebar-footer">
+            <button id="clear-tags" class="btn-secondary">Alle Tags zurücksetzen</button>
+        </div>
+    </div>
+
+    <div id="content-wrapper">
+        <div id="results-container">
+            <h2 id="results-title">Alle Aktivitäten</h2>
+            <div id="active-tags">
+                <!-- Selected tags will appear here -->
+            </div>
+            <div id="activities-grid">
+                <!-- Activity cards will be inserted here -->
+            </div>
+            <button id="load-more" class="btn-primary">Mehr anzeigen...</button>
+        </div>
+
+        <div id="detail-view" class="hidden">
+            <button id="back-button" class="btn-secondary">
+                <i class="fas fa-arrow-left"></i> Zurück zur Übersicht
+            </button>
+            <div id="activity-detail-content">
+                <!-- Detail information will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        
+    </div>
+
+    <!-- Overlay when sidebar is active on mobile -->
+    <div id="overlay"></div>
+
+    <!-- jQuery (required for Lightbox) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- Lightbox2 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <!-- Main script -->
+    <script src="script.js"></script>
+</body>
+</html>
