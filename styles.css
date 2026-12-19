@@ -126,7 +126,9 @@ h2 { font-size: 1.65rem; letter-spacing: -.033em; line-height: 1.2; font-weight:
 .badge svg { width: 16px; height: 16px; stroke-width: 2.4 }
 h3 { font-weight: 900; line-height: 1.25; letter-spacing: -.018em; overflow-wrap: anywhere; hyphens: auto }
 .caption h3 { font-size: 1.18rem; margin-top: 6px }
-.grade-line { margin-top: 8px; color: var(--muted); font-size: .86rem; font-weight: 750 }
+.invitation { margin-top: 6px; color: #384e59; font-size: .95rem; line-height: 1.4; overflow-wrap: anywhere; hyphens: auto }
+.grade-line span { white-space: nowrap }
+.grade-line { text-wrap: balance; margin-top: 8px; color: var(--muted); font-size: .86rem; font-weight: 750 }
 .circle {
   background: #fffffff5; width: 38px; min-height: 38px; border: 0;
   padding: 0; flex-shrink: 0; box-shadow: var(--shadow);
@@ -167,6 +169,7 @@ dialog .heart { right: 60px }
 .content h3 { margin: 18px 0 5px }
 .content p { font-weight: 500; color: #384e59; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-line }
 .content .summary { font-weight: 750 }
+.content .description { font-size: 1.1rem; line-height: 1.5; font-weight: 650; color: #16374a }
 
 @media (max-width: 1100px) {
   #activities-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
@@ -233,6 +236,7 @@ dialog .heart { right: 60px }
   .list .activity-card a { padding-right: 40px }
   .caption { padding: 10px 11px 14px }
   .caption h3 { font-size: 1rem; margin-top: 4px }
+  .invitation { font-size: .89rem }
   .badge { font-size: .79rem }
   .content { padding: 20px }
   .content h2 { font-size: 1.5rem }

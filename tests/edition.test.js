@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { apps, examples } from '../admin/edition.mjs';
 import { publishedActivities, webAddress } from '../supabase.js';
-import { prepare, resolveId, results } from '../catalog.js';
+import { invitation, prepare, resolveId, results } from '../catalog.js';
 
 const cards = examples();
 const one = ref => cards.find(a => a.ref === ref);
@@ -16,6 +16,8 @@ test('all 128 projects retain separate references, topics, illustrations and val
   for (const a of cards) {
     assert.ok(a.topic && a.title.trim() && a.description.trim());
     assert.ok(a.description.length <= 140, a.ref);
+    const opening = invitation(a.description);
+    assert.ok(opening && a.description.startsWith(opening) && opening !== a.description, a.ref);
     assert.equal(a.visibility,'draft');
     assert.ok(!('readiness' in a || 'trial_status' in a));
     assert.deepEqual(a.images,[a.ref + '.webp']);
@@ -31,6 +33,17 @@ test('all 128 projects retain separate references, topics, illustrations and val
   assert.equal(apps.find(a => a.name === 'Komponisten').status,'idea');
   assert.equal(resolveId(cards,'WL-004').id,one('WL-004').id);
   assert.equal(resolveId(cards,'activity-astronomische-apps-erkunden-45').ref,'WL-007');
+});
+
+test('the first sentence stays intact and WonderLynx asks the child for an idea', () => {
+  assert.equal(invitation('„Eins, zwei, drei!“ Klatsche mit.'), '„Eins, zwei, drei!“');
+  assert.equal(invitation(), '');
+  assert.equal(invitation('Lang '.repeat(24) + 'genug. Noch ein Satz.'), '');
+  const idea = prepare(one('WL-121'));
+  assert.match(idea.title, /WonderLynx/);
+  assert.match(idea.invitation, /von dir/);
+  assert.match(idea.steps, /Papierknopf/);
+  assert.equal(resolveId(cards,'activity-wonderlynx-projektbeteiligung-26'), one('WL-121'));
 });
 
 test('German admin keeps visibility and grades without trial controls', () => {

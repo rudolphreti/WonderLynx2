@@ -96,6 +96,17 @@ function badge(a) {
   return label;
 }
 
+function gradeLine(tags) {
+  const grades = gradesOf(tags);
+  if (!grades.length) return null;
+  const line = element('p', '', 'grade-line');
+  for (const grade of grades) {
+    if (line.childElementCount) line.append(' · ');
+    line.append(element('span', grade));
+  }
+  return line;
+}
+
 function card(a) {
   const item = element('article', '', 'activity-card');
   item.id = a.id;
@@ -108,9 +119,10 @@ function card(a) {
   };
   const caption = element('div', '', 'caption');
   caption.append(badge(a), element('h3', a.title));
+  if (a.invitation) caption.append(element('p', a.invitation, 'invitation'));
   if (classroomExercise(a)) caption.append(element('small','Mit Arbeitsblatt','sheet-label'));
-  const grades = gradesOf(a.tags);
-  if (grades.length) caption.append(element('p', grades.join(' · '), 'grade-line'));
+  const grades = gradeLine(a.tags);
+  if (grades) caption.append(grades);
   link.append(picture(a), caption);
   item.append(link, heart(a));
   return item;
@@ -287,17 +299,31 @@ function display(a) {
   title.id = 'detail-title';
   content.append(badge(a), title);
   if (a.summary) content.append(element('p', a.summary, 'summary'));
+  if (a.description) content.append(element('p', a.description, 'description'));
+  addAttachments(content,a.id);
+  const grades = gradeLine(a.tags);
+  if (grades) content.append(grades);
   for (const [heading, value] of [
-    ['Klassenstufen', gradesOf(a.tags).join(' · ')], ['Beschreibung', a.description],
-    ['Materialien', a.materials], ['Ablauf', a.steps], ['Lernziele', a.benefits], ['Sicherheit', a.safety]
+    ['Das brauchst du', a.materials], ['So geht’s', a.steps], ['Das lernst du', a.benefits], ['Pass gut auf', a.safety]
   ]) {
     if (value) content.append(element('h3', heading), element('p', value));
-    if (heading === 'Beschreibung') addAttachments(content,a.id);
   }
   const exercise = classroomExercise(a);
   if (exercise) content.append(worksheet(exercise));
   const resources = element('div', '', 'resources');
   for (const app of a.apps ?? []) {
+    // When this catalog is itself the activity, try the search in the current tab.
+    if (app.url === new URL('./', location.href).href) {
+      resources.append(control(app.label, 'pill primary', () => {
+        dialog.addEventListener('close', () => {
+          reset();
+          search.focus();
+          search.scrollIntoView({block:'center'});
+        }, {once:true});
+        closeCard();
+      }, 'search'));
+      continue;
+    }
     const link = element('a');
     link.href = app.url;
     link.target = '_blank';

@@ -21,6 +21,18 @@ export const gradeTags = [1, 2, 3, 4].map(number => number + '. Klasse');
 export const normalTags = tags => tags.filter(t => !gradeTags.includes(t));
 export const gradesOf = tags => gradeTags.filter(t => tags.includes(t));
 
+const sentences = typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter('de-AT', { granularity: 'sentence' }) : null;
+
+// Keep the invitation whole, even when the editor adds a longer description.
+export function invitation(description) {
+  const text = description?.trim();
+  if (!text) return '';
+  const first = sentences?.segment(text).containing(0).segment.trim()
+    ?? text.match(/^.*?[.!?]“?(?=\s|$)/u)?.[0] ?? text;
+  return first.length <= 90 ? first : '';
+}
+
 export function prepare(activity) {
   const ref = Number(activity.ref?.slice(3));
   const topic = Object.hasOwn(topics, activity.topic) ? activity.topic :
@@ -29,7 +41,7 @@ export function prepare(activity) {
   const tools = (activity.apps ?? []).flatMap(app => [app.name, app.label]);
   const exercise = classroomExercise(activity);
   const text = [activity.ref, title, ...tools, exercise && 'Arbeitsblatt', exercise?.title, exercise?.materials, ...(exercise?.steps ?? []), exercise?.question, summary, description, steps, materials, benefits, ...tags, topics[topic]?.[0]].join(' ');
-  return { ...activity, topic, search: normalize(text), name: normalize(title) };
+  return { ...activity, topic, invitation: invitation(description), search: normalize(text), name: normalize(title) };
 }
 
 export function results(activities, { query = '', topic, tags = [], favorites, sort, pilot }) {
