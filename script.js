@@ -18,7 +18,6 @@ const paths = {
   art: 'M13 21a9 9 0 1 1 8-10c0 5-7 1-7 5 0 2 3 5-1 5ZM8 9h.4M13 7h.4M17 10h.4M7 14h.4',
   music: 'M9 17V5l12-2v12M9 17c0 4-7 5-7 1s7-5 7-1Zm12-2c0 4-7 5-7 1s7-5 7-1ZM9 9l12-2',
   sport: 'M16 4a1.8 1.8 0 1 1-3.6 0A1.8 1.8 0 1 1 16 4ZM5 11l3-4 5 1 3 4h5M13 8l-3 6 5 2v5M10 14l-3 5H2',
-  science: 'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
   tech: 'M6 5h12a2 2 0 0 1 2 2v9H4V7a2 2 0 0 1 2-2ZM2 19h20M10 9l-2 2 2 2m4-4 2 2-2 2',
   social: 'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM1 20c0-7 14-7 14 0m1-16c5 0 5 8 0 8m1 3q5 0 5 5',
 };
@@ -125,8 +124,6 @@ function card(a) {
   if (a.topic === 'trips' && tripFacts(a.trip)) caption.append(element('p',tripFacts(a.trip),'trip-facts'));
   if (a.invitation) caption.append(element('p', a.invitation, 'invitation'));
   if (classroomExercise(a)) caption.append(element('small','Mit Arbeitsblatt','sheet-label'));
-  const grades = gradeLine(a.tags);
-  if (grades) caption.append(grades);
   link.append(picture(a), caption);
   item.append(link, heart(a));
   return item;

@@ -9,6 +9,7 @@ path = Path(sys.argv[1] if len(sys.argv) > 1 else 'WonderLynx2-Admin.html').reso
 hosted = path.is_dir()
 assert (path / 'admin/index.html' if hosted else path).is_file(), path
 base = 'http://127.0.0.1:3917/WonderLynx2/'
+topics = ['Ausflüge', 'Kreativität', 'Musik', 'Bewegung', 'Natur', 'IT/Technologie', 'Gesellschaft']
 project = 'https://zthyzpbkqeapkgmmhitb.supabase.co'
 errors = []
 calls = []
@@ -171,6 +172,8 @@ with sync_playwright() as pw:
     else:
         q('#demo').click()
         expect(q('.card')).to_have_count(128)
+        expect(q('#by-topic option')).to_have_text(['Alle', *topics])
+        expect(q('[name=topic] option')).to_have_text(['Auswählen …', *topics])
         expect(q('thead th')).to_have_text(['Projekt','Sichtbarkeit','Klassen'])
         p.evaluate('window.scrollTo(0,1200)')
         assert abs(q('thead th').first.bounding_box()['y']) < 1
@@ -465,8 +468,12 @@ with sync_playwright() as pw:
     expect(q('#by-visibility')).to_have_value('published')
     if hosted:
         expect(public.locator('.activity-card')).to_have_count(1)
-        expect(public.locator('.grade-line')).to_contain_text('1. Klasse · 2. Klasse · 3. Klasse')
+        expect(public.locator('#topics button')).to_have_text(['Alle', *topics])
+        for mode in ['list', 'grid']:
+            public.locator('#' + mode).click()
+            expect(public.locator('.activity-card')).not_to_contain_text('Klasse')
         public.locator('#filter').click()
+        expect(public.locator('#tags button').filter(has_text='1. Klasse (1)')).to_have_count(1)
         # Resize the open picker. Each initial stays with its tags in one column.
         for width, columns in [(1280, 4), (768, 2), (320, 1)]:
             public.set_viewport_size(dict(width=width, height=568))
@@ -484,6 +491,7 @@ with sync_playwright() as pw:
         expect(public.locator('#tags h3')).not_to_have_count(0)
         public.locator('#cancel-filters').click()
         public.locator('.activity-card a').click()
+        expect(public.locator('#detail .grade-line')).to_have_text('1. Klasse · 2. Klasse · 3. Klasse')
         expect(public.locator('#detail')).to_contain_text('Beschreibung 2')
         expect(public.locator('body')).not_to_contain_text('Notatka')
         expect(public.locator('#detail .attachments a')).to_have_attribute('href','https://drive.google.com/file/d/sample-file-123/view')

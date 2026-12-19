@@ -1,13 +1,12 @@
 // Stable WL references keep classification independent of title and display order.
 export const topics = {
   trips: ['Ausflüge', [4, 13, 54, 71]],
-  nature: ['Natur', [23, 64, 65, 76, 77, 89, 96, 115, 117]],
-  art: ['Kreativität', [1, 2, 10, 14, 17, 21, 22, 27, 50, 51, 58, 59, 62, 78, 79, 80, 83, 90, 94, 110, 114, 124]],
-  music: ['Musik', [3, 20, 35, 46, 48, 52, 53, 61, 63, 72, 73, 74, 75, 81, 85, 87, 88, 92, 122]],
-  sport: ['Bewegung', [8, 9, 15, 26, 30, 32, 66, 69, 101, 102, 103, 108]],
-  science: ['Wissen', [6, 7, 16, 18, 19, 24, 28, 29, 33, 34, 38, 39, 40, 42, 60, 68, 70, 84, 91, 93, 95, 104, 105, 113, 116, 118, 119]],
-  tech: ['IT', [5, 25, 37, 41, 49, 67, 98, 99, 100, 107, 120, 121]],
-  social: ['Miteinander', [11, 12, 31, 36, 43, 44, 45, 47, 55, 56, 57, 82, 86, 97, 106, 109, 111, 112, 123]],
+  art: ['Kreativität', [1, 2, 10, 14, 16, 17, 21, 22, 27, 50, 51, 58, 59, 60, 62, 78, 79, 80, 83, 90, 91, 94, 105, 110, 113, 114, 124]],
+  music: ['Musik', [3, 20, 35, 40, 46, 48, 52, 53, 61, 63, 72, 73, 74, 75, 81, 85, 87, 88, 92, 122]],
+  sport: ['Bewegung', [8, 9, 15, 26, 30, 32, 66, 69, 95, 101, 102, 103, 108]],
+  nature: ['Natur', [6, 7, 18, 23, 38, 64, 65, 68, 76, 77, 89, 96, 104, 115, 117, 119]],
+  tech: ['IT/Technologie', [5, 19, 24, 25, 33, 37, 41, 49, 67, 70, 98, 99, 100, 107, 120, 121]],
+  social: ['Gesellschaft', [11, 12, 28, 29, 31, 34, 36, 39, 42, 43, 44, 45, 47, 55, 56, 57, 82, 84, 86, 93, 97, 106, 109, 111, 112, 116, 118, 123]],
 };
 
 export function normalize(value) {
@@ -26,7 +25,7 @@ export const seasonTags = ['Frühling', 'Sommer', 'Herbst', 'Winter'];
 export const seasonsOf = tags => seasonTags.filter(tag => tags.includes(tag));
 export const freeTags = tags => normalTags(tags).filter(tag => !seasonTags.includes(tag));
 
-// The topic IT should not match words like „mit“ or „Zeit“.
+// The search term IT should not match words like „mit“ or „Zeit“.
 export const matchesTerm = (text, term) => term === 'it' ? /\bit\b/u.test(text) : text.includes(term);
 
 const collator = new Intl.Collator('de-AT', {numeric:true});

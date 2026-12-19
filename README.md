@@ -12,11 +12,13 @@ Katalog odświeża się po wejściu na stronę, po powrocie do karty i po inform
 
 ## Jak szukać
 
-Osiem skrótów prowadzi do głównych kategorii. **IT** obejmuje projekty cyfrowe. Tag **Technik** pomaga znaleźć również inne pomysły, np. budowę obwodu. [Przegląd kategorii i materiałów BiM](docs/taksonomia.md) wyjaśnia dobór skrótów.
+Siedem skrótów prowadzi do głównych kategorii. **IT/Technologie** obejmuje projekty cyfrowe i technikę. **Gesellschaft** łączy pomysły związane z ludźmi, kulturą i życiem grupy. [Przegląd kategorii i materiałów BiM](docs/taksonomia.md) wyjaśnia dobór skrótów.
 
-W oknie **Filter** wybierz tagi, np. **Musik** i **Glockenspiel**. Każda kolejna liczba pokazuje, ile kart spełni wszystkie warunki po dodaniu tego słowa. Zaznaczone tagi zostają u góry. Kliknij ponownie, żeby usunąć warunek. Zamknięcie okna bez zatwierdzania zachowuje poprzednie filtry.
+Klasy widać w szczegółach pomysłu, filtrach i panelu administratora. W oknie **Schlagwörter** wybierz tagi, np. **Musik** i **Glockenspiel**. Każda kolejna liczba pokazuje, ile kart spełni wszystkie warunki po dodaniu tego słowa. Zaznaczone tagi zostają u góry. Kliknij ponownie, żeby usunąć warunek. Zamknięcie okna bez zatwierdzania zachowuje poprzednie filtry.
 
 Pory roku można łączyć z innymi tagami. W panelu zaznacz je na karcie w sekcji **Jahreszeiten**. Brak zaznaczenia pozostawia kartę bez wyróżnienia sezonowego. Dostępność atrakcji i godziny otwarcia trzeba sprawdzić osobno.
+
+W starszych bazach [migracja 07-topics.sql](supabase/07-topics.sql) przypisuje 30 kart z dawnej kategorii **Wissen** do nowych kategorii. Pomija karty z kategorią zmienioną już przez redaktora.
 
 ## Ausflüge
 

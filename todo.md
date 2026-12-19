@@ -4,7 +4,7 @@ Kolejne decyzje dotyczą dostępu do Drive i sprawdzenia kart z pedagogami. Wido
 
 ## P0 — kategorie i zrozumiałe opisy
 
-- [x] [Porównać kategorie z materiałami BiM](docs/taksonomia.md). Zachować osiem skrótów i połączyć tematy tagami. W podręczniku nr 4890 na s. 4 PDF kolory dotyczą cyklu planowania zajęć.
+- [x] [Porównać kategorie z materiałami BiM](docs/taksonomia.md). Uprościć katalog do siedmiu kategorii i połączyć tematy tagami. W podręczniku nr 4890 na s. 4 PDF kolory dotyczą cyklu planowania zajęć.
 - [x] Przejrzeć 203 karty. Uprościć 105 krótkich opisów. W **Gemeinsamkeiten** pokazać, jak przez chmurę zainteresowań znaleźć osoby ze wspólnym hobby.
 
 ## P0 — integracja z Google Drive
@@ -17,7 +17,7 @@ Kolejne decyzje dotyczą dostępu do Drive i sprawdzenia kart z pedagogami. Wido
 
 ## P1 — wyszukiwanie i filtrowanie
 
-- [x] Zmienić nazwę kategorii **Technik** na **IT**.
+- [x] Ujednolicić nazwy **IT/Technologie** i **Gesellschaft** w katalogu i w panelu. Usunąć klasy z kafelków, zachowując filtry i szczegóły.
 - [x] **Dodać pory roku do taksonomii** niezależnie od decyzji o kategoriach. Uwzględnić wszystkie cztery pory roku (Frühling, Sommer, Herbst, Winter).
 - [x] **Rozbudować filtrowanie według tagów.**
   - [x] Dopasowywać liczbę kolumn do szerokości okna. Każda litera pozostaje ze swoimi tagami w jednej kolumnie. Tagi zawijają się w obrębie grupy.

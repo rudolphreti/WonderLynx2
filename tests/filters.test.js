@@ -7,12 +7,29 @@ import { reconcile } from '../admin/activity-save.js';
 const cards = examples().map(prepare);
 const make = (id, topic, tags) => prepare({id, title:'Mit etwas Zeit', topic, tags});
 
-test('the IT category respects boundaries, technology projects remain accessible by tag', () => {
-  assert.equal(topics.tech[0], 'IT');
-  const projects = [make('1','tech',[]),make('2','science',['Technik']),make('3','art',['IT'])];
+test('seven topics cover the catalogue in display order, including former Wissen cards', () => {
+  assert.deepEqual(Object.values(topics).map(([name]) => name), [
+    'Ausflüge','Kreativität','Musik','Bewegung','Natur','IT/Technologie','Gesellschaft'
+  ]);
+  assert.ok(cards.every(a => Object.hasOwn(topics, a.topic)));
+  for (const [topic, refs] of Object.entries({
+    art:[16,60,91,105,113], music:[40], sport:[95],
+    nature:[6,7,18,38,68,104,119,128,129], tech:[19,24,33,70],
+    social:[28,29,34,39,42,84,93,116,118,127]
+  })) {
+    for (const n of refs) {
+      const ref = 'WL-' + String(n).padStart(3,'0');
+      assert.equal(cards.find(a => a.ref === ref).topic,topic,ref);
+    }
+  }
+});
+
+test('IT matches whole words and IT/Technologie, Technik remains searchable as a tag', () => {
+  const projects = [make('1','tech',[]),make('2','nature',['Technik']),make('3','art',['IT'])];
   assert.deepEqual(results(projects,{query:'IT'}).map(a => a.id), ['1','3']);
+  assert.deepEqual(results(projects,{query:'Technologie'}).map(a => a.id), ['1']);
   assert.deepEqual(results(projects,{query:'Technik'}).map(a => a.id), ['2']);
-  for (const ref of ['WL-019','WL-024','WL-062','WL-109']) assert.notEqual(cards.find(a => a.ref === ref).topic,'tech');
+  assert.equal(cards.find(a => a.ref === 'WL-062').topic,'art');
   const shared = cards.find(a => a.ref === 'WL-109');
   assert.equal(shared.topic,'social');
   assert.match(shared.title,/Gemeinsamkeiten/);
