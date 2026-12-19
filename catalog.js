@@ -82,13 +82,7 @@ const activitiesWithExercises = new Map([
     ['Zeichnet ein Rechteck mit einem Dreieck in der Mitte. Verbindet jede Dreiecksecke mit einem anderen Punkt am Rand. Die Linien dürfen sich nicht kreuzen.',
      'Benachbarte Flächen brauchen verschiedene Farben. Eine gemeinsame Ecke allein zählt nicht. Probiert zuerst drei Farben.',
      'Färbt nun auch die Mitte. Vergleicht eure Lösungen und zeichnet eine zweite Karte für ein anderes Team.'],
-    'Warum braucht ihr für die vier Flächen in der ersten Karte vier Farben?']],
-  ['WL-122', ['577e26d0-6928-5d39-9bed-997c3384fd3f', 'Vier Töne, ein Name',
-    'Chromatisches Glockenspiel oder Keyboard, Papier mit Notenlinien',
-    ['Schreibt im Violinschlüssel vier Noten. Beginnt auf der dritten Linie mit einem b-Vorzeichen. Es folgen der zweite Zwischenraum und der dritte Zwischenraum.',
-     'Setzt die letzte Note wieder auf die dritte Linie, diesmal mit einem Auflösungszeichen. Lest die vier deutschen Notennamen.',
-     'Spielt die Folge langsam. Vergleicht den ersten und den letzten Ton. Welcher Komponist steckt in der Tonfolge?'],
-    'Wie verändert das Auflösungszeichen den Klang? Zeichnet die vier Noten und schreibt die Buchstaben darunter.']]
+    'Warum braucht ihr für die vier Flächen in der ersten Karte vier Farben?']]
 ]);
 
 export function classroomExercise(activity) {

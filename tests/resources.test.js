@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { classroomExercise, prepare, results } from '../catalog.js';
-import { examples } from '../admin/edition.mjs';
+import { apps, examples } from '../admin/edition.mjs';
 import { driveLink, readSources, fileTitle, cardFiles } from '../admin/resources.js';
 
 test('private URLs accept file identifiers only', () => {
@@ -50,17 +50,26 @@ test('read all pages in deterministic order and surface failures', async () => {
   client.range = () => ({error:new Error('access denied')});
   await assert.rejects(readSources(client,'a'),/access denied/);
 });
-test('six printable worksheets, identity guard and searchable content', () => {
+test('Wunschmelodien links to the Glockenspiel app without a worksheet', () => {
+  const song = prepare(examples().find(a => a.ref === 'WL-122'));
+  const links = apps.filter(app => song.app_ids.includes(app.id) && app.status === 'active');
+  assert.deepEqual(links.map(app => app.url), ['https://rudolphreti.github.io/song-base/']);
+  assert.equal(classroomExercise(song), null);
+  assert.deepEqual(results([song], {query:'Arbeitsblatt'}), []);
+});
+
+test('printable worksheets, identity guard and searchable content', () => {
   const cards = examples().map(prepare);
   const extended = cards.filter(classroomExercise);
-  assert.deepEqual(extended.map(c=>c.ref).sort(),['WL-089','WL-091','WL-100','WL-110','WL-113','WL-122']);
+  assert.deepEqual(extended.map(c=>c.ref).sort(),['WL-089','WL-091','WL-100','WL-110','WL-113']);
   for (const card of extended) {
     const sheet = classroomExercise(card);
     assert.ok(sheet.title && sheet.materials && sheet.question && sheet.steps.length===3);
     assert.equal(classroomExercise({...card,id:'unrelated'}),null);
     assert.ok(results(cards,{query:sheet.title}).includes(card));
   }
-  assert.equal(results(cards,{query:'Arbeitsblatt'}).length >= 6,true);
+  const matches = results(cards,{query:'Arbeitsblatt'});
+  assert.ok(extended.every(card => matches.includes(card)));
 });
 test('no private library in public client or anonymous grants', () => {
   const source = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
