@@ -60,6 +60,15 @@
       <tbody id="cards"></tbody>
     </table>
     <p id="no-results" hidden>Brak projektów spełniających te warunki.</p>
+    <section id="batch" aria-label="Niezatwierdzone zmiany" hidden>
+      <div class="summary" role="status">
+        <strong id="batch-count"></strong>
+        <small id="batch-impact"></small>
+      </div>
+      <button id="review" aria-pressed="false">Pokaż zmiany</button>
+      <button id="discard">Cofnij wszystkie</button>
+      <button id="commit" class="primary">Zatwierdź zmiany</button>
+    </section>
     <div id="save-status" role="status" aria-live="polite"></div>
   </section>
 </main>

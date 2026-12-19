@@ -4,9 +4,15 @@ Na [GitHub Pages](https://rudolphreti.github.io/WonderLynx2/admin/) panel wymaga
 
 ## Zarządzanie projektami
 
-W kolumnach **Gotowość**, **Próba z grupą**, **Widoczność** i **Klasy** zmiany zapisują się automatycznie. Po zmianie na **Publiczny** trzeba potwierdzić publikację. Cofnij ją, zmieniając widoczność na **Szkic** lub **Archiwum**. Tytuł i miniatura otwierają formularz, w którym zmiany zatwierdza się przyciskiem **Zapisz projekt**. Notatki zapisuje się osobno.
+W kolumnach **Gotowość**, **Próba z grupą**, **Widoczność** i **Klasy** możesz poprawić wiele projektów przed zapisem. Zmiany pozostają w pamięci bieżącej karty. Filtry i liczniki na górze dotyczą zapisanych danych. Zmiana filtra zachowuje wszystkie poprawki.
 
-Klasy można łączyć dowolnie. Brak zaznaczeń oznacza, że klas jeszcze nie ustalono. Panel przechowuje wybór jako zarezerwowane tagi od `1. Klasse` do `4. Klasse` w kolumnie `tags`. Pozostałe tagi są edytowane osobno. Katalog pokazuje klasy na kartach i pozwala je filtrować. Zmiana klas lub tagów sprawdza poprzedni stan tablicy, aby nie nadpisać równoległej edycji. Po konflikcie odśwież tabelę.
+Dolny pasek pokazuje liczbę zmienionych projektów oraz planowane publikacje i wycofania. **Pokaż zmiany** wyświetla wszystkie poprawione wiersze, także ukryte przez filtry. Możesz cofnąć zmiany w pojedynczym wierszu lub we wszystkich naraz.
+
+**Zatwierdź zmiany** zapisuje wszystkie poprawione projekty, również te poza bieżącym widokiem. Każdy projekt jest zapisywany oddzielnie. W razie częściowego niepowodzenia poprawnie zapisane zmiany zostają w bazie, a **Ponów zapis** dotyczy tylko pozostałych wierszy.
+
+Tytuł i miniatura otwierają formularz. Jeśli zmienisz status lub klasy istniejącego projektu albo otworzysz projekt z oczekującymi poprawkami, wybierz **Zastosuj w tabeli**, a następnie zatwierdź zmiany na pasku. Sam opis bez zmian w tabeli, nowe projekty i prywatne notatki mają osobne przyciski zapisu.
+
+Klasy można łączyć dowolnie. Brak zaznaczeń oznacza, że klas jeszcze nie ustalono. Panel przechowuje wybór jako zarezerwowane tagi od `1. Klasse` do `4. Klasse` w kolumnie `tags`. Pozostałe tagi są edytowane osobno. Katalog pokazuje klasy na kartach i pozwala je filtrować. Zmiana klas lub tagów sprawdza poprzedni stan tablicy, aby nie nadpisać równoległej edycji. Po konflikcie cofnij poprawki w oznaczonym wierszu. Odśwież tabelę po zakończeniu pozostałych zmian.
 
 ## Wersja lokalna
 

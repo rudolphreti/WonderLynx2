@@ -54,7 +54,14 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 #cards tr>:first-child{border-left:1px solid var(--line)}
 #cards tr>:last-child{border-right:1px solid var(--line)}
 #cards tr:is(:hover,:focus-within)>*{background:#f6fbf9;border-color:#95beb7}
-#cards tr[aria-busy] th{box-shadow:inset 4px 0 #d3931b}
+#cards th{position:relative}
+#cards .changed th{box-shadow:inset 4px 0 #d3931b}
+#cards .failed th{box-shadow:inset 4px 0 #a53621}
+#cards .changed .card{padding-right:60px}
+#cards .undo-row{position:absolute;top:50%;right:6px;transform:translateY(-50%);padding:6px 8px;font-size:.78rem}
+#cards .row-error:not(:empty){font-size:.8rem;margin-top:6px;padding-right:60px}
+#cards .modified{outline:2px solid #d3931b;outline-offset:1px;border-radius:10px}
+#cards .modified:focus-visible,#cards .modified:focus-within{outline-color:#167bc3}
 .card{display:flex;width:100%;align-items:center;text-align:left;gap:12px;padding:0;border:none;border-radius:8px;background:transparent}
 .card:hover{background:transparent;color:var(--green)}
 .card:hover .name{text-decoration:underline;text-underline-offset:3px}
@@ -75,6 +82,29 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 #editor-grades legend{font-size:.9rem;font-weight:850;margin-bottom:6px;padding:0}
 #save-status:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;padding:11px 20px;width:max-content;max-width:92vw;color:white;background:#075e53;box-shadow:0 5px 20px #132e3820;border-radius:12px;pointer-events:none}
 #save-status.error{background:#9e3326}
+#dashboard:has(#batch:not([hidden])){padding-bottom:105px}
+#batch{
+  position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  z-index:5;width:min(960px,94%);display:flex;align-items:center;gap:10px;
+  padding:13px 16px;border:1px solid #b1ccc4;border-radius:20px;
+  background:white;box-shadow:0 6px 30px #102f422b,0 1px 5px #102f4214;
+}
+#batch .summary{flex:1;line-height:1.4;border-left:4px solid #d3931b;padding-left:12px}
+#batch-count{font-weight:900}
+#batch button{flex-shrink:0}
+#batch #review{color:var(--green);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#batch #review[aria-pressed=true]{background:#e2f2eb;text-decoration:none}
+#batch:not([hidden]) + #save-status{bottom:120px;z-index:6}
+#cards :is(select,input,button){scroll-margin-block:80px 130px}
+@media(max-width:850px){
+  #batch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+  #batch .summary{grid-column:span 2;padding-right:115px;font-size:.92rem}
+  #batch #review{position:absolute;right:9px;top:9px;padding:7px;font-size:.82rem}
+  #batch :is(#discard,#commit){font-size:.87rem;padding:10px 4px}
+  #dashboard:has(#batch:not([hidden])){padding-bottom:180px}
+  #batch:not([hidden]) + #save-status{bottom:190px}
+  #cards :is(select,input,button){scroll-margin-bottom:200px}
+}
 @media(min-width:971px) and (max-width:1150px){
   #projects th,#projects td{padding-inline:4px}
   #projects .grades{width:20%}
@@ -111,7 +141,8 @@ fieldset{padding:0}
 #cards tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:white;border-radius:16px;border:1px solid var(--line);margin-bottom:10px;padding:0 12px 14px}
 #projects #cards tr>*{background:white;border:none;padding:0;border-radius:0}
 #projects #cards th{grid-column:1/-1;position:sticky;top:0;z-index:1;padding:12px 0;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
-#cards tr[aria-busy] th{box-shadow:inset 0 -2px #d3931b}
+#cards .changed th{box-shadow:inset 0 -2px #d3931b}
+#cards .failed th{box-shadow:inset 0 -2px #a53621}
 .mobile-label{display:block;font-size:.8rem;color:#445b69;font-weight:800}
 #cards td:last-child .mobile-label{margin-bottom:5px}
 #cards td :is(input,select){scroll-margin-top:96px}

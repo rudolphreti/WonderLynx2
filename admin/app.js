@@ -42,7 +42,6 @@ for (const [k, labels] of Object.entries(states)) {
     filter.add(new Option(text,value));
     fields[k].add(new Option(text,value));
   }
-  filter.onchange = render;
 }
 fields.topic.add(new Option('Wybierz…',''));
 for (const [k,[label]] of Object.entries(topics)) fields.topic.add(new Option(label,k));
@@ -107,10 +106,10 @@ function chosenGrades(group) {
 const editorGrades = gradePicker('Projekt');
 $('#editor-grades').append(editorGrades);
 for (const [i,tag] of gradeTags.entries()) $('#by-grade').add(new Option('Klasa ' + (i+1), tag));
-$('#by-grade').onchange = render;
 
 const rows = new WeakMap();
-const quickJobs = new Map();
+const edits = new Map();
+let reviewing = false, committing = false;
 let toastTimer;
 function notify(text, error = false) {
   clearTimeout(toastTimer);
@@ -128,7 +127,16 @@ function makeRow(a) {
   image.loading = 'lazy';
   button.append(image, element('span','','name'));
   button.onclick = () => openEditor(a);
-  title.append(button);
+  const undo = element('button','Cofnij','undo-row');
+  undo.type = 'button';
+  undo.setAttribute('aria-label','Cofnij zmiany · ' + a.title);
+  undo.onclick = () => {
+    edits.delete(a);
+    message('#save-status');
+    syncRow(a);
+    render();
+  };
+  title.append(button,undo,element('small','','row-error error'));
   row.append(title);
   for (const key of statusKeys) {
     const cell = element('td');
@@ -137,21 +145,17 @@ function makeRow(a) {
     const select = element('select');
     select.dataset.field = key;
     for (const [value,text] of Object.entries(states[key])) select.add(new Option(text,value));
-    select.onchange = () => {
-      if (key === 'visibility' && select.value === 'published' && !confirmPublication(a.title)) {
-        select.value = quickJobs.get(a)?.values.visibility ?? a.visibility;
-        return;
-      }
-      select.className = select.value;
-      queueChange(a, key, select.value);
-    };
+    select.onchange = () => stage(a, { [key]: select.value });
     label.append(element('span',caption,'mobile-label'), select);
     cell.append(label);
     row.append(cell);
   }
   const cell = element('td');
   const grades = gradePicker(a.title);
-  grades.onchange = () => queueChange(a,'tags',[...normalTags(a.tags), ...chosenGrades(grades)]);
+  grades.onchange = () => {
+    const tags = draft(a).tags;
+    stage(a, {tags:[...normalTags(tags), ...chosenGrades(grades)]});
+  };
   cell.append(element('span','Klasy','mobile-label'), grades);
   row.append(cell);
   rows.set(a,row);
@@ -161,68 +165,145 @@ function makeRow(a) {
 
 function syncRow(a) {
   const row = rows.get(a);
+  const view = draft(a);
+  const edit = edits.get(a);
+  row.classList.toggle('changed', !!edit);
+  row.classList.toggle('failed', !!edit?.error);
+  row.querySelector('.undo-row').hidden = !edit;
+  row.querySelector('.row-error').textContent = edit?.error ?? '';
   const title = row.querySelector('.name');
-  title.textContent = a.title;
-  title.prepend(element('small', [a.ref,topics[a.topic]?.[0]].filter(Boolean).join(' · ')));
+  title.textContent = view.title;
+  title.prepend(element('small', [a.ref,topics[view.topic]?.[0]].filter(Boolean).join(' · ')));
   thumbnail(row.querySelector('img'),a);
   for (const select of row.querySelectorAll('select')) {
     const key = select.dataset.field;
     select.setAttribute('aria-label',$('#head-' + key).textContent + ' · ' + a.title);
-    select.value = select.className = a[key];
+    select.value = select.className = view[key];
+    select.classList.toggle('modified', !!edit && key in edit.changes);
   }
-  checkGrades(row.querySelector('.grade-picker'), a.tags);
+  const group = row.querySelector('.grade-picker');
+  group.classList.toggle('modified', gradesOf(view.tags).join() !== gradesOf(a.tags).join());
+  checkGrades(group, view.tags);
 }
 
-function confirmPublication(title) {
-  return demoMode || confirm('Opublikować „' + title + '”? Projekt będzie dostępny dla wszystkich na stronie WonderLynx.');
+// Keep the last saved record intact for filters, statistics and conflict checks.
+function draft(a) {
+  return {...a, ...edits.get(a)?.changes};
 }
 
-// A single writer per row keeps consecutive checkbox changes in order even on a slow connection.
-function queueChange(a, field, value) {
-  let job = quickJobs.get(a);
-  if (!job) {
-    job = {values:{}, saving:false};
-    quickJobs.set(a,job);
-    rows.get(a).setAttribute('aria-busy','true');
-    rows.get(a).querySelector('button').disabled = true;
-    $('#logout').disabled = $('#refresh').disabled = true;
+function stage(a, values) {
+  const changes = {...edits.get(a)?.changes, ...values};
+  for (const key of Object.keys(changes)) {
+    if (JSON.stringify(changes[key]) === JSON.stringify(a[key])) delete changes[key];
   }
-  job.values[field] = value;
-  if (!job.saving) {
-    clearTimeout(job.timer);
-    job.timer = setTimeout(() => flushRow(a,job), field === 'tags' ? 250 : 0);
+  if (Object.keys(changes).length) edits.set(a, {changes});
+  else edits.delete(a);
+  message('#save-status');
+  syncRow(a);
+  if (reviewing && !edits.has(a)) render();
+  else updateBatch();
+}
+
+function updateBatch() {
+  const total = edits.size;
+  $('#batch').hidden = !total;
+  $('#refresh').disabled = !!total;
+  $('#refresh').title = total ? 'Najpierw zatwierdź lub cofnij zmiany.' : '';
+  if (!total) return;
+  let publish = 0, withdraw = 0, hidden = 0, errors = 0;
+  for (const [a, {changes, error}] of edits) {
+    if (changes.visibility === 'published') publish++;
+    if (changes.visibility && a.visibility === 'published') withdraw++;
+    if (!rows.get(a).isConnected) hidden++;
+    if (error) errors++;
+  }
+  const impact = [];
+  if (publish) impact.push('Do publikacji: ' + publish);
+  if (withdraw) impact.push('Do wycofania: ' + withdraw);
+  if (hidden) impact.push('Poza widokiem: ' + hidden);
+  if (errors) impact.push('Błędy zapisu: ' + errors);
+  $('#batch-count').textContent = 'Zmienione projekty: ' + total;
+  message('#batch-impact', impact.join(' · ') || 'Czekają na zatwierdzenie', errors > 0);
+  $('#review').textContent = reviewing ? 'Wróć do listy' : 'Pokaż zmiany';
+  $('#review').setAttribute('aria-pressed', reviewing);
+  $('#commit').textContent = errors ? 'Ponów zapis' : 'Zatwierdź zmiany';
+}
+
+$('#review').onclick = () => {
+  reviewing = !reviewing;
+  render();
+  $('#projects').scrollIntoView({block:'start'});
+};
+
+$('#discard').onclick = () => {
+  const changed = [...edits.keys()];
+  edits.clear();
+  changed.forEach(syncRow);
+  render();
+  notify('Cofnięto zmiany w tabeli.');
+};
+
+function refreshPublicCatalog() {
+  if (!demoMode && 'BroadcastChannel' in window) {
+    const channel = new BroadcastChannel('wonderlynx-catalog');
+    channel.postMessage('refresh');
+    channel.close();
   }
 }
 
-async function flushRow(a,job) {
-  job.saving = true;
-  const name = a.ref || a.title;
-  try {
-    while (Object.keys(job.values).length) {
-      const changes = job.values;
-      job.values = {};
-      for (const key in changes) {
-        if (JSON.stringify(changes[key]) === JSON.stringify(a[key])) delete changes[key];
-      }
-      if (!Object.keys(changes).length) continue;
-      Object.assign(a, await saveActivity(a,changes));
-    }
-    notify(name + (demoMode ? ' · Zapisano w demo' : ' · Zapisano'));
-  } catch (e) {
-    notify(name + ' · ' + explain(e),true);
-  } finally {
-    quickJobs.delete(a);
+$('#commit').onclick = async () => {
+  if (committing || !edits.size) return;
+  committing = true;
+  const entries = [...edits.entries()];
+  const controls = [$('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
+  for (const control of controls) control.disabled = true;
+  $('#projects').inert = $('#stats').inert = $('.filters').inert = true;
+  message('#save-status');
+  let done = 0, refresh = false;
+  const progress = () => { $('#commit').textContent = 'Zapisywanie ' + done + ' / ' + entries.length; };
+  progress();
+
+  // Save each project once. A failed write must never roll back a successful one.
+  async function saveOne([a, edit]) {
     const row = rows.get(a);
-    row.removeAttribute('aria-busy');
-    row.querySelector('button').disabled = false;
-    $('#logout').disabled = $('#refresh').disabled = quickJobs.size > 0;
-    syncRow(a);
+    row.setAttribute('aria-busy','true');
+    try {
+      const saved = await saveActivity(a, edit.changes);
+      if (a.visibility === 'published' || saved.visibility === 'published') refresh = true;
+      Object.assign(a,saved);
+      edits.delete(a);
+    } catch (e) {
+      edit.error = e.code === 'PGRST116'
+        ? 'Dane zmieniły się lub brakuje uprawnień. Cofnij ten wiersz i odśwież tabelę po zakończeniu pozostałych zmian.'
+        : explain(e);
+    } finally {
+      row.removeAttribute('aria-busy');
+      syncRow(a);
+      done++;
+      progress();
+    }
+  }
+
+  try {
+    for (let i = 0; i < entries.length; i += 4) {
+      await Promise.all(entries.slice(i,i+4).map(saveOne));
+    }
+  } finally {
+    committing = false;
+    for (const control of controls) control.disabled = false;
+    $('#projects').inert = $('#stats').inert = $('.filters').inert = false;
+    items.sort((a,b) => a.title.localeCompare(b.title,'de-AT'));
     updateTags();
     render();
   }
-}
+  if (refresh) refreshPublicCatalog();
+  const saved = entries.length - edits.size;
+  if (edits.size) notify('Zapisano: ' + saved + '. Nie zapisano: ' + edits.size + '. Sprawdź oznaczone projekty.',true);
+  else notify((demoMode ? 'Zapisano w demo: ' : 'Zapisano projekty: ') + saved);
+};
 
 function render() {
+  if (!edits.size) reviewing = false;
   const stats = $('#stats');
   stats.replaceChildren();
   for (const [label,k,value] of [
@@ -233,6 +314,7 @@ function render() {
     const button = element('button',label);
     button.append(element('b',String(items.filter(a=>!k || a[k] === value).length)));
     button.onclick = () => {
+      reviewing = false;
       clearFilters();
       if (k) $('#by-' + k).value = value;
       render();
@@ -243,6 +325,7 @@ function render() {
   const tag = $('#by-tag').value;
   const grade = $('#by-grade').value;
   const matches = items.filter(a => {
+    if (reviewing) return edits.has(a);
     if (grade === 'unassigned' ? gradesOf(a.tags).length : grade && !a.tags.includes(grade)) return false;
     if (tag && !a.tags.includes(tag)) return false;
     const text = normalize([a.ref,a.title,a.description,...a.tags].join(' '));
@@ -254,11 +337,12 @@ function render() {
   $('#count').textContent = 'Wyniki: ' + matches.length;
   const body = $('#cards');
   const next = matches.map(a => rows.get(a) || makeRow(a));
-  // Leave other focused inputs in place during autosave.
+  // Reuse inputs so editing does not move keyboard focus.
   if (body.childElementCount !== next.length || next.some((row,i) => row !== body.children[i])) {
     body.replaceChildren(...next);
   }
   $('#no-results').hidden = !!matches.length;
+  updateBatch();
 }
 
 async function load() {
@@ -315,7 +399,7 @@ async function start(demoRequested) {
     $('#logout').textContent = demoMode ? 'Wyjdź' : 'Wyloguj';
     $('#info').textContent = demoMode
       ? 'Tryb demonstracyjny · Zmiany pozostają tylko w tej karcie do chwili wyjścia lub odświeżenia.'
-      : 'Zmiany w tabeli zapisują się automatycznie. Na stronie widać tylko projekty oznaczone jako „Publiczny”.';
+      : 'Edytuj kilka projektów, a na końcu kliknij „Zatwierdź zmiany”. Na stronie widać tylko projekty publiczne.';
     $('#dashboard').hidden = $('#logout').hidden = false;
     $('#welcome').hidden = true;
   } catch (e) {
@@ -332,6 +416,8 @@ window.addEventListener('pageshow', event => {
   if (event.persisted && !demoMode) location.reload();
 });
 $('#logout').onclick = async () => {
+  if (edits.size && !confirm('Wylogować się i porzucić niezatwierdzone zmiany?')) return;
+  edits.clear();
   $('#dashboard').hidden = $('#logout').hidden = true;
   $('#welcome').hidden = false;
   $('#mode').textContent = 'Administracja';
@@ -347,9 +433,8 @@ $('#logout').onclick = async () => {
   try { await endSession(); }
   finally { loginBusy(false); }
 };
-$('#search').oninput = render;
-$('#by-tag').onchange = render;
-$('#reset').onclick = () => { clearFilters(); render(); };
+$('.filters').oninput = () => { reviewing = false; render(); };
+$('#reset').onclick = () => { reviewing = false; clearFilters(); render(); };
 $('#new').onclick = () => openEditor({...blank,tags:[]});
 $('#refresh').onclick = async () => {
   $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
@@ -373,7 +458,7 @@ function close() {
   note.value = '';
 }
 window.onbeforeunload = event => {
-  if (pending || quickJobs.size || dirty()) { event.preventDefault(); event.returnValue = true; }
+  if (pending || committing || edits.size || dirty()) { event.preventDefault(); event.returnValue = true; }
 };
 dialog.oncancel = event => { event.preventDefault(); close(); };
 $('#close').onclick = $('#cancel').onclick = close;
@@ -389,7 +474,7 @@ async function openEditor(a) {
   message('#note-result');
   $('#edit-title').textContent = a.id ? 'Edycja projektu' : 'Nowy projekt';
   thumbnail($('#image'),a);
-  fillForm(a);
+  fillForm(draft(a));
   note.value = '';
   oldNote = undefined;
   busy(false);
@@ -447,11 +532,6 @@ async function saveActivity(a, changes) {
   }
   const {data,error} = await query.select().single();
   if (error) throw error;
-  if ('BroadcastChannel' in window && (a.visibility === 'published' || data.visibility === 'published')) {
-    const channel = new BroadcastChannel('wonderlynx-catalog');
-    channel.postMessage('refresh');
-    channel.close();
-  }
   return data;
 }
 
@@ -459,7 +539,21 @@ function fillForm(a) {
   for (const k of editable) fields[k].value = k === 'tags' ? normalTags(a.tags).join(', ') : a[k] ?? '';
   checkGrades(editorGrades, a.tags);
   original = snapshot();
+  updateSaveLabel();
 }
+
+// Keep staged projects in the batch even if their full editor is opened.
+function useBatch(values) {
+  return selected.id && (edits.has(selected) || statusKeys.some(key => values[key] !== original[key]) ||
+    JSON.stringify(values.grades) !== JSON.stringify(original.grades));
+}
+
+function updateSaveLabel() {
+  const values = snapshot();
+  $('#save').textContent = useBatch(values) ? 'Zastosuj w tabeli' :
+    values.visibility === 'published' ? 'Zapisz i opublikuj' : 'Zapisz projekt';
+}
+$('#details').oninput = updateSaveLabel;
 
 $('#details').onsubmit = async event => {
   event.preventDefault();
@@ -475,7 +569,7 @@ $('#details').onsubmit = async event => {
       const changedTags = creating || values.tags !== original.tags;
       if (!changedTags && JSON.stringify(values.grades) === JSON.stringify(original.grades)) continue;
       const tags = changedTags ? [...new Set(values.tags.split(',').map(t=>t.trim()).filter(Boolean))]
-        : normalTags(selected.tags);
+        : normalTags(draft(selected).tags);
       if (gradesOf(tags).length) return message('#result','Wybierz klasy za pomocą pól wyboru nad opisem.',true);
       changes.tags = [...tags,...values.grades];
     } else if (creating || values[k] !== original[k]) {
@@ -483,11 +577,17 @@ $('#details').onsubmit = async event => {
     }
   }
   if (!Object.keys(changes).length) return message('#result','Brak zmian w projekcie.');
-  if (values.visibility === 'published' && !confirmPublication(values.title)) return;
+  if (useBatch(values)) {
+    stage(selected, changes);
+    fillForm(draft(selected));
+    message('#result','Zmiany przeniesiono do tabeli. Zatwierdź je na dole listy.');
+    return;
+  }
   busy(true);
   message('#result','Zapisywanie…');
   try {
     const saved = await saveActivity(selected,changes);
+    if (saved.visibility === 'published') refreshPublicCatalog();
     if (creating) items.push(saved);
     else items[items.indexOf(selected)] = saved;
     selected = saved;
