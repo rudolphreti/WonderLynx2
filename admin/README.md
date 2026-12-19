@@ -39,7 +39,7 @@ npm run build
 
 Wynikowy plik HTML zawiera skrypty, czcionkę i ilustracje. Zawsze buduj plik ponownie po zmianach w skryptach, aby zaktualizować skrót CSP.
 
-Workflow używa `npm run build -- --pages ../_site/admin/index.html` po utworzeniu folderu docelowego. Do katalogu `_site/admin/` trafia wyłącznie wygenerowany formularz logowania z kodem panelu.
+Workflow używa `npm run build -- --pages ../_site/admin/index.html` po utworzeniu folderu docelowego. Do katalogu `_site/admin/` trafiają panel, moduł odczytu załączników i skrypt do analizy PDF. Pliki z Dysku i ich indeks pozostają poza wdrożeniem.
 
 ## Test przeglądarkowy
 
@@ -55,10 +55,10 @@ Krok 03 wykonuje właściciel w SQL Editor po 01 i 02. Do instalacji służy kom
 
 Otwórz projekt i przewiń do sekcji **Powiązane aplikacje i materiały**. Dodawaj przyciski w kolejności wyświetlania. **Odłącz** usuwa powiązanie z konkretnym projektem. Zastosuj w tabeli, a potem zatwierdź cały zestaw zmian. Można wyszukiwać projekty po nazwie przypisanej aplikacji.
 
-## Dokumentacja z Drive
+## Import prób
 
 1. Na Windows odszukaj w Eksploratorze plików folder z dokumentacją na Dysku Google na komputerze. Wystarczy też zwykły folder lokalny. Dokumenty Google w formacie skrótu .gdoc pobierz jako DOCX, a arkusze .gsheet jako XLSX.
-2. W panelu otwórz **Dokumentacja z Drive** i wskaż ten folder albo wybrane pliki. Wybierz dokumentację przeprowadzonych zajęć. Katalog pomysłów dałby fałszywe trafienia.
+2. W panelu otwórz **Import prób** i wskaż ten folder albo wybrane pliki. Wybierz dokumentację przeprowadzonych zajęć. Katalog pomysłów dałby fałszywe trafienia.
 3. Dla każdej propozycji sprawdź nazwę wskazanego pliku i potwierdź w nim realizację zajęć. Zaznacz właściwe wiersze i kliknij **Przenieś do tabeli**. Wybrane zajęcia otrzymają statusy **Wypróbowany** i **Gotowy**. Zaznaczenie próby w tabeli lub formularzu również ustawia gotowość. Nadal możesz ją zmienić. Widoczność pozostaje bez zmian.
 4. Jeśli masz już sprawdzony raport, w tym samym oknie użyj osobnego pola **Raport prób WonderLynx (.tsv)**. Program porówna numery WL i identyfikatory UUID. Uzupełni tylko puste klasy. Wiersze ze sprzecznymi statusami wymagają ręcznego zaznaczenia. Wybierz **Przenieś do tabeli**, sprawdź podgląd, a potem **Zatwierdź zmiany**.
 
@@ -68,9 +68,11 @@ Panel sprawdza oznaczenia WL, tytuły i wybrane dawne nazwy. Nie rozpoznaje dowo
 
 ## Materiały z Drive · krok 04
 
-Po zalogowaniu otwórz **Materiały z Drive** nad tabelą lub w formularzu projektu. Wpisz fragment nazwy, opisu albo numer WL. Możesz połączyć wyszukiwanie z filtrem folderu i projektu. Wybierz **Organizacja**, żeby zobaczyć pomoce niezwiązane z konkretną kartą. Tytuł otwiera oryginał na Dysku Google. Jeśli Google odmawia dostępu, sprawdź aktywne konto i uprawnienia do oryginału.
+Po otwarciu projektu prywatne załączniki widać bezpośrednio pod opisem. Przy więcej niż ośmiu plikach można przeszukać ich nazwy i opisy. Kliknięcie nazwy otwiera oryginał na Dysku Google z dotychczasowymi uprawnieniami.
 
-**Zmień przypisanie** przenosi materiał do innego projektu albo do działu organizacyjnego. Zapis działa od razu, niezależnie od zatwierdzania zmian w tabeli. Przy konflikcie zamknij okno i otwórz je ponownie, żeby pobrać aktualne dane. Opublikowanie aktywności nie ujawnia źródeł. Panel pobiera indeks dopiero po otwarciu okna. Nie synchronizuje nowych plików automatycznie.
+Strzałka w nagłówku wraca do katalogu w tej samej karcie. Administrator z aktywną sesją widzi załączniki także pod opisem opublikowanej aktywności. Publikacja nie udostępnia prywatnych plików odwiedzającym. Na wspólnym komputerze wybierz **Wyloguj** przed odejściem.
+
+W edytorze **…** obok pliku pozwala przenieść go do innego projektu. **Przenieś** zapisuje przypisanie od razu. Przy konflikcie zamknij kartę projektu i otwórz ją ponownie. Aplikacja pobiera tylko materiały bieżącej karty. Nie synchronizuje nowych plików automatycznie.
 
 Do pierwszego uruchomienia służy kompletny prywatny plik SQL 04 z indeksami i szkicami. Uruchom go w SQL Editor projektu WonderLynx2. Plik w repozytorium `supabase/04-resources.sql` zawiera sam schemat i politykę dostępu. Nie umieszczaj prywatnego importu w Git ani w katalogu strony. Panel wymaga roli administratora z tabeli wl_admins. Materiały nie są dowodem przeprowadzenia zajęć i nie zmieniają statusu prób.
 

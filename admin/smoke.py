@@ -69,6 +69,12 @@ def mock(route):
             tool.update(req.post_data_json)
             return route.fulfill(json=tool,headers=hdr)
         return route.fulfill(json=[tool],headers=hdr)
+    if url == '/rest/v1/wl_drive_resources':
+        assert authorized and req.headers.get('authorization') == 'Bearer ' + jwt
+        assert req.method == 'GET' and 'activity_id' in params
+        rows = [dict(drive_id='sample-file-123',activity_id=sample['id'],label='Testdatei.pdf',
+                     folder='Test',kind='PDF',caption='Materiał roboczy',position=1,revision=0)]
+        return route.fulfill(json=rows if params['activity_id'] == ['eq.' + sample['id']] else [], headers=hdr)
     calls.append((req.method,url))
     if url == '/auth/v1/token':
         grants.append(params['grant_type'][0])
@@ -140,7 +146,8 @@ with sync_playwright() as pw:
         expect(q('#demo, #examples, .card')).to_have_count(0)
         expect(q('#dashboard')).to_be_hidden()
         assert not calls, calls
-        q('#login a').click()
+        expect(q('#catalog-back')).to_have_accessible_name('Wróć do katalogu')
+        q('#catalog-back').click()
         expect(p).to_have_url(base)
         q('.admin-link').click()
         p.set_viewport_size(dict(width=390, height=844))
@@ -297,6 +304,11 @@ with sync_playwright() as pw:
     assert tool['revision']==1
     q('#library .exit').click()
     q('.card').click()
+    expect(q('#sources, #sources-open, #sources-card')).to_have_count(0)
+    expect(q('label:has([name=description]) + #card-files a')).to_have_attribute('href','https://drive.google.com/file/d/sample-file-123/view')
+    q('.move-file').click()
+    expect(q('.file-actions select')).to_be_visible()
+    q('.file-actions button').last.click()
     q('#choose-app').select_option(tool_id)
     expect(q('#chosen-apps a')).to_have_attribute('href','https://example.org/karte')
     expect(q('#save')).to_have_text('Zastosuj w tabeli')
@@ -437,6 +449,8 @@ with sync_playwright() as pw:
         public.locator('.activity-card a').click()
         expect(public.locator('#detail')).to_contain_text('Beschreibung 2')
         expect(public.locator('body')).not_to_contain_text('Notatka')
+        expect(public.locator('#detail .attachments a')).to_have_attribute('href','https://drive.google.com/file/d/sample-file-123/view')
+        expect(public.locator('#detail .attachments .move-file')).to_have_count(0)
         expect(public.locator('.resources a')).to_have_attribute('href','https://example.org/karte')
         expect(public.locator('.resources a')).to_have_attribute('rel','noopener noreferrer')
     # A stale public card can already contain our requested title. Keep all

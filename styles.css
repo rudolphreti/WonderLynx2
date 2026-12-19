@@ -288,3 +288,12 @@ dialog .heart { right: 60px }
   #print-sheet li { margin:4mm 0 }
   #print-sheet::after { content:''; display:block; height:55mm; background:repeating-linear-gradient(transparent 0 10mm,#9ea9ad 10mm 10.25mm); print-color-adjust:exact }
 }
+
+.attachments { margin-top:14px; font-size:.94rem; min-width:0 }
+.attachments input { display:block; margin-top:6px; width:100%; padding:8px 12px; font:inherit; border:1px solid var(--line); border-radius:10px }
+.file-list { padding:0; margin:6px 0 0; list-style:none; max-height:min(40vh,21rem); overflow:auto }
+.file-link { display:flex; align-items:baseline; gap:10px; padding:10px 0; min-height:44px; border-top:1px solid var(--line); color:#00675e; font-weight:800; text-decoration:none; overflow-wrap:anywhere }
+.file-link b { font-size:.74rem; min-width:2.1rem; color:#445b69 }
+.file-link:hover span { text-decoration:underline }
+.file-link small { display:block; color:#445b69; font-weight:600; margin-top:2px }
+@media print { .attachments { display:none !important } }

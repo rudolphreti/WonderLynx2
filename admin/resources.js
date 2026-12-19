@@ -6,136 +6,151 @@ export function driveLink(id) {
     ? 'https://drive.google.com/file/d/' + id + '/view' : null;
 }
 
-export function selectSources(rows, { activity, folder, query }) {
-  const terms = normalize(query).split(' ');
-  return rows.filter(r => {
-    if (activity && activity !== (r.activity_id ?? 'local')) return false;
-    if (folder && folder !== r.folder) return false;
-    const value = normalize([r.label, r.folder, r.kind, r.caption, r.project].join(' '));
-    return terms.every(t => value.includes(t));
-  });
-}
-
-export async function readSources(client) {
+export async function readSources(client, activity) {
+  if (!activity) return [];
   const rows = [];
   const pageSize = 200;
-  for (;;) {
+  for (let offset = 0;; offset += pageSize) {
     const { data, error } = await client.from('wl_drive_resources')
       .select('drive_id,activity_id,label,kind,folder,caption,position,revision')
-      .order('position').order('drive_id').range(rows.length, rows.length + pageSize - 1);
+      .eq('activity_id',activity)
+      .order('position').order('drive_id').range(offset, offset + pageSize - 1);
     if (error) throw error;
-    rows.push(...data);
+    rows.push(...data.filter(row => row.activity_id === activity));
     if (data.length < pageSize) return rows;
   }
 }
 
-export function resourcesPanel({ $, element, records, connection, explain }) {
-  const dialog = $('#sources');
-  const filter = $('#source-activity'), folder = $('#source-folder'), search = $('#source-query');
-  const list = $('#source-list'), status = $('#source-status'), exit = $('#source-close');
-  const retry = $('#source-retry');
-  let rows = [], sequence = 0, saving = false;
+function node(tag, text = '', className = '') {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = className;
+  if (tag === 'button') el.type = 'button';
+  return el;
+}
+
+export function fileTitle(row, index) {
+  const name = row.label.replace(/\.(png|jpe?g|pdf|mp[34])$/i,'');
+  if (!/^(?:[\da-f]{8}-[\da-f-]{20,}|chatgpt[- ]|dall[·-]?e |image[-_]|img[-_])/i.test(name)) return name.replaceAll('_',' ').replace(/ +/g,' ').trim() || row.label;
+  return (row.caption.split(/\.\s/)[0].replace(/\.$/,'') || row.folder) + ' · ' + (index + 1);
+}
+
+// Both the catalog and editor render the same links. Only the editor supplies a move action.
+export function showFiles(host, rows, edit) {
+  host.replaceChildren();
+  host.hidden = !rows.length;
+  if (!rows.length) return;
+  const heading = node('strong', (edit ? 'Załączniki prywatne' : 'Private Anhänge') + ' (' + rows.length + ')');
+  const list = node('ul','','file-list');
+  host.append(heading);
+  if (rows.length > 8) {
+    const search = node('input');
+    search.type = 'search';
+    search.placeholder = edit ? 'Szukaj w załącznikach' : 'Anhänge durchsuchen';
+    search.setAttribute('aria-label',search.placeholder);
+    search.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+    search.oninput = () => {
+      const terms = normalize(search.value).split(' ');
+      let count = 0;
+      for (const [i, item] of Array.from(list.children).entries()) {
+        const r = rows[i];
+        const value = normalize([item.textContent,r.folder,r.label,r.caption].join(' '));
+        item.hidden = !terms.every(t => value.includes(t));
+        if (!item.hidden) count++;
+      }
+      result.hidden = count > 0;
+    };
+    const result = node('small',edit ? 'Brak wyników' : 'Keine Treffer');
+    result.hidden = true;
+    result.setAttribute('role','status');
+    host.append(search,result);
+  }
+  for (const [i,r] of rows.entries()) {
+    const item = node('li');
+    const href = driveLink(r.drive_id);
+    const link = node(href ? 'a' : 'span','','file-link');
+    if (href) Object.assign(link,{href, target:'_blank', rel:'noopener noreferrer'});
+    const title = fileTitle(r,i);
+    link.title = r.label;
+    const body = node('span',title);
+    const first = r.caption.split(/\.\s/)[0].replace(/\.$/,'');
+    const details = title.startsWith(first + ' · ') ? r.caption.slice(first.length).replace(/^\.\s*/,'') : r.caption;
+    if (details && details !== title) {
+      const caption = node('small',details);
+      caption.lang = 'pl';
+      body.append(caption);
+    }
+    link.append(node('b',r.kind),body);
+    item.append(link);
+    if (edit) edit(item,r,title);
+    list.append(item);
+  }
+  host.append(list);
+}
+
+export function cardFiles({ host, records, connection, explain, busy, changed }) {
+  let sequence = 0, saving = false;
   function reset() {
     sequence++;
-    rows = [];
-    list.replaceChildren();
-    filter.replaceChildren();
-    folder.replaceChildren();
-    search.value = status.textContent = '';
-    retry.hidden = true;
+    host.hidden = true;
+    host.replaceChildren();
   }
-  function show() {
-    const matches = selectSources(rows, {activity:filter.value, folder:folder.value, query:search.value});
-    status.textContent = 'Materiały: ' + matches.length + ' / ' + rows.length;
-    const fragment = document.createDocumentFragment();
-    for (const r of matches) {
-      const row = element('section','','source-item');
-      const address = driveLink(r.drive_id);
-      const link = element(address ? 'a' : 'span', r.label + (address ? ' ↗' : ''));
-      if (address) {
-        link.href = address;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      }
-      const assign = element('button','Zmień przypisanie');
-      const info = element('small',r.project);
-      const controls = element('div','','source-actions');
-      controls.append(info,assign);
-      assign.onclick = () => {
-        const choices = filter.cloneNode(true);
-        choices.removeAttribute('id');
-        choices.setAttribute('aria-label','Przypisz do projektu');
-        choices.remove(0);
-        choices.value = r.activity_id ?? 'local';
-        const save = element('button','Zapisz','primary');
-        const cancel = element('button','Anuluj');
-        const errorBox = element('p','','error');
-        errorBox.setAttribute('role','alert');
-        cancel.onclick = () => controls.replaceChildren(info,assign);
-        save.onclick = async () => {
-          const activity_id = choices.value === 'local' ? null : choices.value;
-          if (activity_id === r.activity_id) return cancel.onclick();
-          const client = connection();
-          if (!client || saving) return;
-          saving = dialog.querySelector('.source-body').inert = exit.disabled = true;
-          try {
-            const result = await client.from('wl_drive_resources')
-              .update({activity_id,revision:r.revision + 1})
-              .eq('drive_id',r.drive_id).eq('revision',r.revision).select('revision').single();
-            if (result.error) throw result.error;
-            Object.assign(r,{activity_id,revision:result.data.revision,project:choices.selectedOptions[0].text});
-            show();
-            status.textContent += ' · Zapisano przypisanie.';
-          } catch (e) {
-            errorBox.textContent = explain(e);
-          } finally {
-            saving = dialog.querySelector('.source-body').inert = exit.disabled = false;
-          }
-        };
-        controls.replaceChildren(choices, save, cancel, errorBox);
-        choices.focus();
-      };
-      row.append(element('small',r.folder + ' · ' + r.kind),link,element('p',r.caption),controls);
-      fragment.append(row);
-    }
-    list.replaceChildren(fragment);
-  }
-  async function open(id = '') {
+  async function open(id) {
     reset();
     const turn = sequence;
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
     const client = connection();
-    if (!client) {
-      status.textContent = 'Prywatne materiały są dostępne po zalogowaniu do Supabase.';
-      return;
-    }
-    status.textContent = 'Pobieranie materiałów…';
+    if (!client || !id) return;
     try {
-      const sources = await readSources(client);
-      if (sequence !== turn || !dialog.open) return;
-      const names = new Map(records().map(a=>[a.id,[a.ref,a.title].filter(Boolean).join(' · ')]));
-      filter.add(new Option('Wszystkie projekty',''));
-      filter.add(new Option('Organizacja','local'));
-      for (const [key,label] of names) filter.add(new Option(label,key));
-      filter.value = id;
-      folder.add(new Option('Wszystkie foldery',''));
-      for (const label of [...new Set(sources.map(r=>r.folder))].sort()) folder.add(new Option(label,label));
-      rows = sources.map(r=>({...r,project:r.activity_id ? names.get(r.activity_id) ?? 'Brak projektu' : 'Organizacja'}));
-      show();
+      const rows = await readSources(client,id);
+      if (turn !== sequence) return;
+      showFiles(host,rows,(item,r,title) => {
+        const move = node('button','…','move-file');
+        move.title = 'Przenieś do innego projektu';
+        move.setAttribute('aria-label',move.title + ' – ' + title);
+        item.append(move);
+        move.onclick = () => {
+          const actions = node('div','','file-actions');
+          const choices = node('select');
+          choices.setAttribute('aria-label','Projekt docelowy');
+          choices.add(new Option('Wybierz projekt',''));
+          for (const a of records()) {
+            if (a.id && a.id !== id) choices.add(new Option([a.ref,a.title].filter(Boolean).join(' · '),a.id));
+          }
+          const save = node('button','Przenieś','primary');
+          save.disabled = true;
+          choices.onchange = () => { save.disabled = !choices.value; };
+          const cancel = node('button','Anuluj');
+          const error = node('small','','error');
+          error.setAttribute('role','alert');
+          cancel.onclick = () => { actions.remove(); move.hidden = false; move.focus(); };
+          save.onclick = async () => {
+            if (!choices.value || saving || turn !== sequence) return;
+            saving = true;
+            busy(true);
+            try {
+              const result = await client.from('wl_drive_resources')
+                .update({activity_id:choices.value,revision:r.revision + 1})
+                .eq('drive_id',r.drive_id).eq('activity_id',id).eq('revision',r.revision).select('revision').single();
+              if (result.error) throw result.error;
+              changed();
+              if (turn === sequence) await open(id);
+            } catch (e) {
+              error.textContent = explain(e);
+            } finally { saving = false; busy(false); }
+          };
+          actions.append(choices,save,cancel,error);
+          move.hidden = true;
+          item.append(actions);
+          choices.focus();
+        };
+      });
     } catch (e) {
-      if (sequence !== turn || !dialog.open) return;
-      status.textContent = ['PGRST205','42P01'].includes(e.code)
-        ? 'Brakuje tabeli materiałów. Uruchom prywatny import 04 w Supabase.'
-        : explain(e);
-      retry.hidden = false;
+      if (turn !== sequence) return;
+      const retry = node('button','Ponów próbę');
       retry.onclick = () => open(id);
+      host.hidden = false;
+      host.append(node('small','Nie wczytano załączników. ' + explain(e)),retry);
     }
   }
-  filter.onchange = folder.onchange = search.oninput = show;
-  dialog.oncancel = event => { if (saving) event.preventDefault(); };
-  dialog.onclose = reset;
-  exit.onclick = () => dialog.close();
-  $('#sources-open').onclick = () => open();
-  return { open, reset, pending:()=>saving };
+  return {open, reset, pending:()=>saving};
 }

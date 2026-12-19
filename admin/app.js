@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { normalize, topics, gradeTags, normalTags, gradesOf } from '../catalog.js';
 
-import { resourcesPanel } from './resources.js';
+import { cardFiles } from './resources.js';
 import { saveExisting } from './activity-save.js';
 import { appLibrary } from './apps.js';
 import { documentsPanel } from './documents.js';
@@ -266,7 +266,7 @@ $('#commit').onclick = async () => {
   if (committing || !edits.size) return;
   committing = true;
   const entries = [...edits.entries()];
-  const controls = [$('#sources-open'), $('#apps'), $('#documents'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
+  const controls = [$('#apps'), $('#documents'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
   for (const control of controls) control.disabled = true;
   $('#projects').inert = $('#stats').inert = $('.filters').inert = true;
   message('#save-status');
@@ -357,8 +357,11 @@ function render() {
   updateBatch();
 }
 
-const sources = resourcesPanel({ $, element, records:()=>items, connection:()=>demoMode ? null : client, explain });
-$('#sources-card').onclick = () => { if (selected?.id) sources.open(selected.id); };
+const sources = cardFiles({
+  host:$('#card-files'), records:()=>items, connection:()=>demoMode ? null : client,
+  explain, busy, changed:refreshPublicCatalog
+});
+
 
 const library = appLibrary({
   records:() => items, message, element, explain, modified:updateSaveLabel,
@@ -431,14 +434,11 @@ async function start(mode) {
       }
     }
     await load();
-    $('#mode').textContent = demoMode ? 'Demo' : 'Supabase';
     $('#publication').textContent = demoMode
       ? 'Tryb demonstracyjny. Zapis i zmiana widoczności działają tylko w tej karcie.'
       : 'Po publikacji treść projektu będzie widoczna na stronie. Nie wpisuj danych dzieci.';
     $('#logout').textContent = demoMode ? 'Wyjdź' : 'Wyloguj';
-    $('#info').textContent = demoMode
-      ? 'Tryb demonstracyjny · Zmiany pozostają tylko w tej karcie do chwili wyjścia lub odświeżenia.'
-      : 'Edytuj kilka projektów, a na końcu kliknij „Zatwierdź zmiany”. Na stronie widać tylko projekty publiczne.';
+    $('#info').hidden = !demoMode;
     $('#dashboard').hidden = $('#logout').hidden = false;
   } catch (e) {
     // A temporary connection failure must not discard a valid session.
@@ -475,7 +475,6 @@ $('#logout').onclick = async () => {
   edits.clear();
   $('#dashboard').hidden = $('#logout').hidden = true;
   $('#welcome').hidden = false;
-  $('#mode').textContent = 'Administracja';
   $('#login').reset();
   $('#retry-session').hidden = true;
   message('#login-error');
@@ -497,10 +496,10 @@ $('.filters').oninput = () => { reviewing = false; render(); };
 $('#reset').onclick = () => { reviewing = false; clearFilters(); render(); };
 $('#new').onclick = () => openEditor({...blank,tags:[]});
 $('#refresh').onclick = async () => {
-  $('#sources-open').disabled = $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
+  $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
   try { await load(); message('#notice','Odświeżono'); }
   catch(e) { message('#notice',explain(e),true); }
-  finally { $('#sources-open').disabled = $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
+  finally { $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
 };
 
 function snapshot() {
@@ -512,6 +511,7 @@ function dirty() {
 }
 function close() {
   if (pending || (dirty() && !confirm('Porzucić niezapisane zmiany?'))) return;
+  sources.reset();
   dialog.close();
   clearConflict();
   selected = original = oldNote = undefined;
@@ -543,6 +543,7 @@ async function openEditor(a) {
   busy(false);
   $('#private').hidden = !a.id;
   dialog.showModal();
+  sources.open(a.id);
   dialog.scrollTop = 0;
   if (edits.get(a)?.conflict) showConflict(edits.get(a).conflict);
   if (a.id) await loadNote(a);
@@ -666,6 +667,7 @@ $('#details').oninput = event => {
 
 $('#details').onsubmit = async event => {
   event.preventDefault();
+  if (pending) return;
   const values = snapshot();
   if (!values.title.trim() || !values.description.trim()) {
     message('#result','Uzupełnij tytuł i konkretny opis zajęć.',true);
@@ -701,6 +703,7 @@ $('#details').onsubmit = async event => {
     if (creating) items.push(saved);
     else items[items.indexOf(selected)] = saved;
     selected = saved;
+    if (creating) sources.open(saved.id);
     fillForm(saved);
     items.sort((a,b)=>a.title.localeCompare(b.title,'de-AT'));
     updateTags();

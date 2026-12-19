@@ -245,6 +245,34 @@ function worksheet(exercise) {
   return box;
 }
 
+// The anonymous catalog never loads the admin client or requests private attachments.
+const sessionKey = 'wonderlynx2-admin-session';
+function addAttachments(content, id) {
+  try {
+    if (media || !id || !localStorage.getItem(sessionKey)) return;
+  } catch { return; }
+  const host = element('section','','attachments');
+  host.hidden = true;
+  content.append(host);
+  import('./admin/card-files.js').then(module => module.attach(host,id)).catch(() => {
+    if (!host.isConnected || !dialog.open) return;
+    host.hidden = false;
+    host.replaceChildren(control('Anhänge erneut laden','chip',() => {
+      host.remove();
+      syncUrl();
+    }));
+  });
+}
+dialog.addEventListener('close', () => {
+  if (!dialog.open) dialog.querySelector('.attachments')?.remove();
+});
+window.addEventListener('storage', event => {
+  if (event.key === sessionKey || event.key === null) {
+    dialog.querySelector('.attachments')?.remove();
+    if (dialog.open && event.newValue) syncUrl();
+  }
+});
+
 function display(a) {
   const article = $('#detail article');
   const cover = control('', 'cover', () => {
@@ -264,6 +292,7 @@ function display(a) {
     ['Materialien', a.materials], ['Ablauf', a.steps], ['Lernziele', a.benefits], ['Sicherheit', a.safety]
   ]) {
     if (value) content.append(element('h3', heading), element('p', value));
+    if (heading === 'Beschreibung') addAttachments(content,a.id);
   }
   const exercise = classroomExercise(a);
   if (exercise) content.append(worksheet(exercise));

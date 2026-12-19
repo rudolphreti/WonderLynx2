@@ -10,8 +10,8 @@
 </head>
 <body>
 <header><div class="wrap row">
+  <!--CATALOG-->
   <strong class="brand"><img src="data:image/svg+xml;base64,MARK" alt="">WonderLynx</strong>
-  <span class="mode" id="mode">Administracja</span>
   <button id="logout" hidden>Wyloguj</button>
 </div></header>
 <main class="wrap">
@@ -26,11 +26,10 @@
       <p>Użyj konta administratora WonderLynx2.</p>
       <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
       <label>Hasło do aplikacji<input id="password" type="password" autocomplete="current-password" required></label>
-      <button class="primary">Zaloguj przez Supabase</button>
+      <button class="primary">Zaloguj się</button>
       <small id="remember-info" hidden>Ta przeglądarka zapamięta sesję. Na wspólnym komputerze po pracy kliknij „Wyloguj”.</small>
       <p id="login-error" role="alert"></p>
       <button id="retry-session" type="button" hidden>Spróbuj ponownie bez hasła</button>
-      <!--CATALOG-->
       <!--LOCAL-->
       <button id="demo" type="button">Wypróbuj bez logowania</button>
       <small>Wersja demonstracyjna działa lokalnie i traci zmiany po zamknięciu.</small>
@@ -38,8 +37,8 @@
     </form>
   </section>
   <section id="dashboard" hidden>
-    <div class="info-bar"><p id="info"></p><!--PUBLIC_LINK--></div>
-    <div class="row heading"><h1>Projekty</h1><button id="apps">Aplikacje</button><button id="sources-open">Materiały z Drive</button><button id="documents">Dokumentacja z Drive</button><button id="new" class="primary">＋ Nowy projekt</button></div>
+    <p id="info" hidden>Tryb demonstracyjny · Zmiany pozostają tylko w tej karcie do chwili wyjścia lub odświeżenia.</p>
+    <div class="row heading"><h1>Projekty</h1><button id="apps">Aplikacje</button><button id="documents">Import prób</button><button id="new" class="primary">＋ Nowy projekt</button></div>
     <div id="stats"></div>
     <div class="filters">
       <label>Szukaj<input type="search" id="search" placeholder="Nazwa, opis, tag, WL…"></label>
@@ -75,22 +74,8 @@
     <div id="save-status" role="status" aria-live="polite"></div>
   </section>
 </main>
-<dialog id="sources" aria-labelledby="sources-title">
-  <div class="row dialog-title"><h2 id="sources-title">Materiały z Drive</h2><button id="source-close" aria-label="Zamknij materiały">✕</button></div>
-  <div class="source-body">
-    <p>Widoczne tylko dla administratorów. Otwarcie pliku wymaga dostępu na Dysku Google. Zmiana przypisania zapisuje się od razu i nie publikuje pliku.</p>
-    <div class="columns">
-      <label>Szukaj<input type="search" id="source-query" placeholder="Nazwa, opis lub numer WL"></label>
-      <label>Projekt<select id="source-activity"></select></label>
-      <label>Folder<select id="source-folder"></select></label>
-    </div>
-    <p id="source-status" role="status"></p>
-    <button id="source-retry" hidden>Ponów próbę</button>
-    <div id="source-list"></div>
-  </div>
-</dialog>
 <dialog id="documentation" aria-labelledby="doc-title">
-  <div class="row dialog-title"><h2 id="doc-title">Dokumentacja z Drive</h2><button class="exit" aria-label="Zamknij dokumentację">✕</button></div>
+  <div class="row dialog-title"><h2 id="doc-title">Import prób</h2><button class="exit" aria-label="Zamknij dokumentację">✕</button></div>
   <div class="panel">
     <label>Raport prób WonderLynx (.tsv)<input type="file" id="trial-file" accept=".tsv"></label>
     <small>Raport zaznacza potwierdzone zajęcia i proponuje klasy tylko tam, gdzie ich brakuje. Pliki i uzasadnienia pozostają w przeglądarce.</small>
@@ -141,7 +126,8 @@
         <label>Widoczność<select name="visibility"></select></label>
       </div>
       <fieldset id="editor-grades"><legend>Klasy</legend></fieldset>
-      <label>Opis zajęć *<textarea name="description" rows="5" lang="de-AT" required></textarea></label>
+      <label>Opis zajęć *<textarea name="description" rows="4" lang="de-AT" required></textarea></label>
+      <section id="card-files" class="attachments" hidden></section>
       <label>Przebieg krok po kroku<textarea name="steps" rows="4" lang="de-AT"></textarea></label>
       <label>Materiały<textarea name="materials" rows="2" lang="de-AT"></textarea></label>
       <label>Cele i korzyści<textarea name="benefits" rows="2" lang="de-AT"></textarea></label>
@@ -169,7 +155,6 @@
     </section>
   </form>
   <form id="private" hidden>
-    <button type="button" id="sources-card">Materiały z Drive dla tego projektu</button>
     <h3>Prywatna notatka administratora</h3>
     <label>Obserwacje i pomysły na poprawę<textarea id="body" rows="3" disabled></textarea></label>
     <small>Zapisywana oddzielnie. Unikaj danych osobowych.</small>
