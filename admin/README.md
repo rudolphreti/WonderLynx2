@@ -2,6 +2,10 @@
 
 Na [GitHub Pages](https://rudolphreti.github.io/WonderLynx2/admin/) panel wymaga zalogowania. Wersja internetowa nie zawiera danych demonstracyjnych. Pobiera listę projektów po sprawdzeniu roli administratora. Ilustracje ładuje z katalogu `../images/`.
 
+Po pierwszym logowaniu panel na GitHub Pages przywraca sesję w tym samym profilu przeglądarki również po jej zamknięciu. Supabase odświeża sesję automatycznie. Panel sprawdza uprawnienia w bazie przy każdym otwarciu. Jeśli połączenie zostanie przerwane, użyj **Spróbuj ponownie bez hasła**. Po wygaśnięciu lub unieważnieniu sesji, wyczyszczeniu danych witryny albo zakończeniu sesji prywatnej trzeba się zalogować ponownie.
+
+Na współdzielonym komputerze po zapisaniu zmian wybierz **Wyloguj**. To zamyka sesję we wszystkich kartach tego profilu. Przeglądarka przechowuje tokeny sesji w pamięci lokalnej witryny pod osobnym kluczem. Wszystkie strony w domenie `rudolphreti.github.io` mają dostęp do tej samej pamięci, więc publikuj tam tylko zaufany kod. Aplikacja nie zapisuje hasła.
+
 ## Zarządzanie projektami
 
 W kolumnach **Gotowość**, **Próba z grupą**, **Widoczność** i **Klasy** możesz poprawić wiele projektów przed zapisem. Zmiany pozostają w pamięci bieżącej karty. Filtry i liczniki na górze dotyczą zapisanych danych. Zmiana filtra zachowuje wszystkie poprawki.
@@ -18,7 +22,7 @@ Klasy można łączyć dowolnie. Brak zaznaczeń oznacza, że klas jeszcze nie u
 
 Otwórz gotowy plik `WonderLynx2-Admin.html` w aktualnej przeglądarce. Demo korzysta z lokalnej kopii 128 projektów i ich ilustracji. Zmiany w demo znikają po wyjściu lub odświeżeniu. Nie umieszczaj prywatnych danych w pliku `data.json`, ponieważ jego zawartość trafia do wersji demonstracyjnej.
 
-Logowanie korzysta z konta Supabase Auth projektu WonderLynx2. Po zalogowaniu panel odczytuje i zmienia dane bezpośrednio w Supabase. Sesja pozostaje w pamięci do odświeżenia lub zamknięcia strony. Przycisk **Wyloguj** kończy bieżącą sesję. Publiczny klucz aplikacji może być w pliku. Klucze tajne i hasła muszą pozostać poza kodem.
+W samodzielnym pliku HTML sesja Supabase pozostaje w pamięci do odświeżenia lub zamknięcia strony. Po zalogowaniu panel odczytuje i zmienia dane bezpośrednio w Supabase. Publiczny klucz aplikacji może być w pliku. Klucze tajne i hasła muszą pozostać poza kodem.
 
 Uprawnienia wymuszają polityki RLS na tabelach `wl_admins`, `wl_activities` i `wl_notes` z kroku 01. Zapis ze statusem **Publiczny** udostępnia rekord w API bazy. Notatka pozostaje w osobnej tabeli dostępnej dla administratorów. Katalog na GitHub Pages korzysta bezpośrednio z opublikowanych rekordów.
 

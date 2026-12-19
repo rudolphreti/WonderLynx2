@@ -18,7 +18,12 @@ const statusKeys = Object.keys(states);
 const editable = ['title','description','steps','materials','benefits','safety','topic','tags', ...statusKeys];
 const note = $('#body');
 const notes = new Map();
-let client, items = [], selected, original, oldNote, pending = false;
+let items = [], selected, original, oldNote, pending = false;
+const client = createClient(url, key, {auth:{
+  storageKey:'wonderlynx2-admin-session',
+  persistSession:!examples, autoRefreshToken:true, detectSessionInUrl:false
+}});
+let sessionUser;
 let demoMode = false;
 const blank = { readiness:'unknown', trial_status:'unknown', visibility:'draft' };
 
@@ -349,7 +354,7 @@ function render() {
   updateBatch();
 }
 
-const sources = resourcesPanel({ $, element, records:()=>items, connection:()=>client, explain });
+const sources = resourcesPanel({ $, element, records:()=>items, connection:()=>demoMode ? null : client, explain });
 $('#sources-card').onclick = () => { if (selected?.id) sources.open(selected.id); };
 
 const library = appLibrary({
@@ -387,36 +392,37 @@ async function load() {
 
 function loginBusy(busy) {
   for (const el of $('#login').elements) el.disabled = busy;
+  $('#logout').disabled = busy;
 }
 
-async function endSession() {
-  const active = client;
-  client = null;
-  if (active) {
-    try { await active.auth.signOut({scope:'local'}); }
-    finally { await active.auth.stopAutoRefresh(); }
-  }
-}
-
-async function start(demoRequested) {
-  demoMode = demoRequested;
+async function start(mode) {
+  demoMode = mode === 'demo';
   loginBusy(true);
+  $('#retry-session').hidden = true;
   message('#login-error');
+  if (mode === 'restore') {
+    $('#welcome').hidden = true;
+    $('#restoring').hidden = false;
+  }
   try {
     if (demoMode) {
       items = structuredClone(examples.demo);
       library.reset(structuredClone(examples.apps ?? []));
     } else {
-      client = createClient(url,key,{auth:{
-        persistSession:false, detectSessionInUrl:false, autoRefreshToken:true
-      }});
-      const {data,error} = await client.auth.signInWithPassword({
-        email: $('#email').value.trim(), password: $('#password').value
-      });
+      const {data,error} = mode === 'restore'
+        ? await client.auth.getSession()
+        : await client.auth.signInWithPassword({
+          email: $('#email').value.trim(), password: $('#password').value
+        });
       if (error) throw error;
-      const check = await client.from('wl_admins').select('user_id').eq('user_id',data.user.id).maybeSingle();
+      if (!data.session) return;
+      // Supabase RLS checks the authenticated user on every opening, including restores.
+      sessionUser = data.session.user.id;
+      const check = await client.from('wl_admins').select('user_id').eq('user_id',sessionUser).maybeSingle();
       if (check.error) throw check.error;
       if (!check.data) {
+        sessionUser = undefined;
+        await client.auth.signOut({scope:'local'});
         message('#login-error','To konto nie ma uprawnień administratora.',true);
         return;
       }
@@ -431,17 +437,33 @@ async function start(demoRequested) {
       ? 'Tryb demonstracyjny · Zmiany pozostają tylko w tej karcie do chwili wyjścia lub odświeżenia.'
       : 'Edytuj kilka projektów, a na końcu kliknij „Zatwierdź zmiany”. Na stronie widać tylko projekty publiczne.';
     $('#dashboard').hidden = $('#logout').hidden = false;
-    $('#welcome').hidden = true;
   } catch (e) {
+    // A temporary connection failure must not discard a valid session.
+    $('#retry-session').hidden = !(sessionUser || mode === 'restore');
+    $('#logout').hidden = !sessionUser;
     message('#login-error',explain(e),true);
   } finally {
     $('#password').value = '';
-    try { if (!$('#welcome').hidden) await endSession(); }
-    finally { loginBusy(false); }
+    $('#restoring').hidden = true;
+    $('#welcome').hidden = !$('#dashboard').hidden;
+    loginBusy(false);
   }
 }
-$('#login').onsubmit = event => { event.preventDefault(); start(false); };
-if (examples) $('#demo').onclick = () => start(true);
+$('#login').onsubmit = event => { event.preventDefault(); start('login'); };
+$('#retry-session').onclick = () => start('restore');
+if (examples) $('#demo').onclick = () => start('demo');
+client.auth.onAuthStateChange((event,session) => {
+  // Another tab signed out or switched accounts. Discard its private view, including dialogs.
+  if (sessionUser && (event === 'SIGNED_OUT' || (event === 'SIGNED_IN' && session?.user.id !== sessionUser))) {
+    document.body.hidden = true;
+    window.onbeforeunload = null;
+    location.reload();
+  }
+});
+if (!examples) {
+  $('#remember-info').hidden = false;
+  start('restore');
+}
 window.addEventListener('pageshow', event => {
   if (event.persisted && !demoMode) location.reload();
 });
@@ -452,6 +474,8 @@ $('#logout').onclick = async () => {
   $('#welcome').hidden = false;
   $('#mode').textContent = 'Administracja';
   $('#login').reset();
+  $('#retry-session').hidden = true;
+  message('#login-error');
   clearFilters();
   items = [];
   updateTags();
@@ -462,7 +486,8 @@ $('#logout').onclick = async () => {
   message('#save-status');
   render();
   loginBusy(true);
-  try { await endSession(); }
+  sessionUser = undefined;
+  try { if (!demoMode) await client.auth.signOut({scope:'local'}); }
   finally { loginBusy(false); }
 };
 $('.filters').oninput = () => { reviewing = false; render(); };

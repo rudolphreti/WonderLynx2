@@ -15,6 +15,7 @@
   <button id="logout" hidden>Wyloguj</button>
 </div></header>
 <main class="wrap">
+  <p id="restoring" role="status" hidden>Otwieram panel i sprawdzam uprawnienia…</p>
   <section id="welcome">
     <div class="poster"><h1>Panel administratora</h1>
       <p>Opisy zajęć, przygotowanie do realizacji i obserwacje po zajęciach.</p>
@@ -26,7 +27,9 @@
       <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
       <label>Hasło do aplikacji<input id="password" type="password" autocomplete="current-password" required></label>
       <button class="primary">Zaloguj przez Supabase</button>
+      <small id="remember-info" hidden>Ta przeglądarka zapamięta sesję. Na wspólnym komputerze po pracy kliknij „Wyloguj”.</small>
       <p id="login-error" role="alert"></p>
+      <button id="retry-session" type="button" hidden>Spróbuj ponownie bez hasła</button>
       <!--CATALOG-->
       <!--LOCAL-->
       <button id="demo" type="button">Wypróbuj bez logowania</button>

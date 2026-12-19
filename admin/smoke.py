@@ -13,6 +13,8 @@ project = 'https://zthyzpbkqeapkgmmhitb.supabase.co'
 errors = []
 calls = []
 authorized = False
+admin_unavailable = False
+grants = []
 public_queries = []
 patches = []
 extras = []
@@ -68,10 +70,13 @@ def mock(route):
         return route.fulfill(json=[tool],headers=hdr)
     calls.append((req.method,url))
     if url == '/auth/v1/token':
+        grants.append(params['grant_type'][0])
         obj = dict(access_token=jwt, refresh_token='simulated', expires_in=3600, token_type='bearer', user=dict(id=uid, email='user@example.test'))
     elif url == '/auth/v1/logout':
         return route.fulfill(status=204, headers=hdr)
     elif url == '/rest/v1/wl_admins':
+        if admin_unavailable:
+            return route.fulfill(status=400,json=dict(code='unavailable'),headers=hdr)
         obj = [dict(user_id=uid)] if authorized else []
     elif url == '/rest/v1/wl_activities':
         assert authorized
@@ -193,6 +198,40 @@ with sync_playwright() as pw:
     login()
     expect(q('.card')).to_have_count(1)
     if hosted:
+        # Reload and a new browser context with only persistent storage must both
+        # recheck membership, with no password submission.
+        membership = ('GET','/rest/v1/wl_admins')
+        checks_before = calls.count(membership)
+        password_logins = grants.count('password')
+        p.reload()
+        expect(q('.card')).to_have_count(1)
+        assert calls.count(membership) == checks_before + 1
+        state = p.context.storage_state()
+        assert 'synthetic' not in json.dumps(state)
+        stored = next(x for origin in state['origins'] for x in origin['localStorage']
+                      if x['name'] == 'wonderlynx2-admin-session')
+        stored['value'] = json.dumps(dict(json.loads(stored['value']),expires_at=1))
+        reopened = b.new_context(storage_state=state)
+        restored = reopened.new_page()
+        restored.route('**/*',mock)
+        restored.goto(base+'admin/')
+        expect(restored.locator('.card')).to_have_count(1)
+        assert grants[-1] == 'refresh_token'
+        assert calls.count(membership) == checks_before + 2
+        admin_unavailable = True
+        restored.reload()
+        expect(restored.locator('#retry-session')).to_be_visible()
+        expect(restored.locator('#dashboard')).to_be_hidden()
+        admin_unavailable = False
+        restored.locator('#retry-session').click()
+        expect(restored.locator('.card')).to_have_count(1)
+        authorized = False
+        restored.reload()
+        expect(restored.locator('#login-error')).to_contain_text('uprawnień')
+        expect(restored.locator('#dashboard')).to_be_hidden()
+        authorized = True
+        reopened.close()
+        assert grants.count('password') == password_logins
         expect(q('.card img')).to_have_attribute('src', '../images/WL-001.webp')
         assert q('.card img').evaluate('image => image.decode().then(() => image.naturalWidth > 0)')
     expect(q('#cards tr input[type=checkbox]')).to_have_count(4)
@@ -437,8 +476,21 @@ with sync_playwright() as pw:
     assert patches[-1] == (extra_id,dict(visibility='published',readiness='idea'))
     assert extras[0]['visibility']=='published' and not unexpected_dialogs
     expect(public_stat.locator('b')).to_have_text('2')
+    if hosted:
+        other = p.context.new_page()
+        other.route('**/*',mock)
+        other.goto(base+'admin/')
+        expect(other.locator('#dashboard')).to_be_visible()
     q('#logout').click()
     expect(q('#login button').first).to_be_enabled()
+    if hosted:
+        expect(other.locator('#login')).to_be_visible()
+        expect(other.locator('#dashboard')).to_be_hidden()
+        other.close()
+        p.reload()
+        expect(q('#login')).to_be_visible()
+        expect(q('#dashboard')).to_be_hidden()
+        assert grants.count('password') == password_logins
     assert not errors, errors
     print('Auth mock passed', calls)
     b.close()

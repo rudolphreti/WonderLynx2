@@ -85,6 +85,7 @@ jobs:
                grep -q 'id="login"' login.html &&
                grep -q 'id="head-readiness"' login.html &&
                grep -q 'id="commit"' login.html &&
+               grep -q 'id="retry-session"' login.html &&
                ! grep -Eq 'id="(examples|demo)"' login.html; then
               echo "Verified ${PAGE_URL%/}/ and ${PAGE_URL%/}/admin/"
               exit 0
