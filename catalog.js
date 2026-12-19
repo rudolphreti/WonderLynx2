@@ -16,11 +16,17 @@ export function normalize(value) {
     .replace(/\bexperimente\b/g, 'experiment');
 }
 
+// Grade tags are stored with the activity and edited separately from free-form tags.
+export const gradeTags = [1, 2, 3, 4].map(number => number + '. Klasse');
+export const normalTags = tags => tags.filter(t => !gradeTags.includes(t));
+export const gradesOf = tags => gradeTags.filter(t => tags.includes(t));
+
 export function prepare(activity) {
-  const ref = Number(activity.ref.slice(3));
-  const topic = Object.keys(topics).find(key => topics[key][1].includes(ref));
-  const { title, description, materials, tags, summary, benefits } = activity;
-  const text = [title, summary, description, materials, benefits, ...tags, topics[topic]?.[0]].join(' ');
+  const ref = Number(activity.ref?.slice(3));
+  const topic = Object.hasOwn(topics, activity.topic) ? activity.topic :
+    Object.keys(topics).find(key => topics[key][1].includes(ref));
+  const { title, description, steps, materials, tags, summary, benefits } = activity;
+  const text = [title, summary, description, steps, materials, benefits, ...tags, topics[topic]?.[0]].join(' ');
   return { ...activity, topic, search: normalize(text), name: normalize(title) };
 }
 
@@ -39,5 +45,5 @@ export function results(activities, { query = '', topic, tags = [], favorites, s
 }
 
 export function resolveId(activities, id) {
-  return activities.find(a => a.id === id || a.legacyIds.includes(id));
+  return id ? activities.find(a => a.id === id || a.legacyIds.includes(id)) : undefined;
 }

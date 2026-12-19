@@ -126,6 +126,7 @@ h2 { font-size: 1.65rem; letter-spacing: -.033em; line-height: 1.2; font-weight:
 .badge svg { width: 16px; height: 16px; stroke-width: 2.4 }
 h3 { font-weight: 900; line-height: 1.25; letter-spacing: -.018em; overflow-wrap: anywhere; hyphens: auto }
 .caption h3 { font-size: 1.18rem; margin-top: 6px }
+.grade-line { margin-top: 8px; color: var(--muted); font-size: .86rem; font-weight: 750 }
 .circle {
   background: #fffffff5; width: 38px; min-height: 38px; border: 0;
   padding: 0; flex-shrink: 0; box-shadow: var(--shadow);
@@ -164,7 +165,7 @@ dialog .heart { right: 60px }
 .content { padding: 25px 30px 30px }
 .content h2 { font-size: 1.9rem; margin: 8px 0 12px; overflow-wrap: anywhere }
 .content h3 { margin: 18px 0 5px }
-.content p { font-weight: 500; color: #384e59; line-height: 1.65; overflow-wrap: anywhere }
+.content p { font-weight: 500; color: #384e59; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-line }
 .content .summary { font-weight: 750 }
 
 @media (max-width: 1100px) {

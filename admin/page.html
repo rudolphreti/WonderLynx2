@@ -44,10 +44,23 @@
       <label>Gotowość<select id="by-readiness"></select></label>
       <label>Próba z grupą<select id="by-trial_status"></select></label>
       <label>Widoczność<select id="by-visibility"></select></label>
+      <label>Klasa<select id="by-grade"><option value="">Wszystkie</option><option value="unassigned">Nie ustalono</option></select></label>
       <button id="reset">Wyczyść</button>
     </div>
     <div class="row toolbar"><b id="count"></b><span role="status" id="notice"></span><button id="refresh">Odśwież</button></div>
-    <section id="cards" aria-label="Lista projektów"></section>
+    <table id="projects" aria-label="Lista projektów">
+      <colgroup><col><col class="readiness"><col class="trial"><col class="visibility"><col class="grades"></colgroup>
+      <thead><tr>
+        <th scope="col">Projekt</th>
+        <th scope="col" id="head-readiness">Gotowość</th>
+        <th scope="col" id="head-trial_status">Próba z grupą</th>
+        <th scope="col" id="head-visibility">Widoczność</th>
+        <th scope="col">Klasy</th>
+      </tr></thead>
+      <tbody id="cards"></tbody>
+    </table>
+    <p id="no-results" hidden>Brak projektów spełniających te warunki.</p>
+    <div id="save-status" role="status" aria-live="polite"></div>
   </section>
 </main>
 <dialog id="editor" aria-labelledby="edit-title">
@@ -60,6 +73,7 @@
         <label>Próba z grupą<select name="trial_status"></select></label>
         <label>Widoczność<select name="visibility"></select></label>
       </div>
+      <fieldset id="editor-grades"><legend>Klasy</legend></fieldset>
       <label>Opis zajęć *<textarea name="description" rows="5" lang="de-AT" required></textarea></label>
       <label>Przebieg krok po kroku<textarea name="steps" rows="4" lang="de-AT"></textarea></label>
       <label>Materiały<textarea name="materials" rows="2" lang="de-AT"></textarea></label>

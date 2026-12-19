@@ -1,8 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
-import { normalize, topics } from '../catalog.js';
+import { normalize, topics, gradeTags, normalTags, gradesOf } from '../catalog.js';
 
-const url = 'https://zthyzpbkqeapkgmmhitb.supabase.co';
-const key = 'sb_publishable_vBCFOsClTmN3CDr8Li-r6Q_-fgbrdiD';
+import { url, key } from '../supabase.js';
 const $ = selector => document.querySelector(selector);
 const examples = $('#examples') && JSON.parse($('#examples').textContent);
 const states = {
@@ -66,19 +65,161 @@ function thumbnail(img,a) {
 
 function clearFilters() {
   $('#search').value = '';
-  $('#by-tag').value = '';
+  $('#by-tag').value = $('#by-grade').value = '';
   for (const k of statusKeys) $('#by-' + k).value = '';
 }
 
 function updateTags() {
   const filter = $('#by-tag');
   const previous = filter.value;
-  const tags = new Set(items.flatMap(a => a.tags));
+  const tags = new Set(items.flatMap(a => normalTags(a.tags)));
   filter.replaceChildren(new Option('Wszystkie',''));
   for (const tag of [...tags].sort((a,b) => a.localeCompare(b,'de-AT'))) {
     filter.add(new Option(tag,tag));
   }
   if (tags.has(previous)) filter.value = previous;
+}
+
+function gradePicker(title) {
+  const group = element('div', '', 'grade-picker');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Klasy · ' + title);
+  for (const [index,tag] of gradeTags.entries()) {
+    const label = element('label');
+    const box = element('input');
+    box.type = 'checkbox';
+    box.value = tag;
+    box.setAttribute('aria-label','Klasa ' + (index + 1) + ' · ' + title);
+    label.append(box, String(index + 1));
+    group.append(label);
+  }
+  return group;
+}
+
+function checkGrades(group, tags) {
+  for (const box of group.querySelectorAll('input')) box.checked = tags.includes(box.value);
+}
+
+function chosenGrades(group) {
+  return Array.from(group.querySelectorAll('input:checked'), box => box.value);
+}
+
+const editorGrades = gradePicker('Projekt');
+$('#editor-grades').append(editorGrades);
+for (const [i,tag] of gradeTags.entries()) $('#by-grade').add(new Option('Klasa ' + (i+1), tag));
+$('#by-grade').onchange = render;
+
+const rows = new WeakMap();
+const quickJobs = new Map();
+let toastTimer;
+function notify(text, error = false) {
+  clearTimeout(toastTimer);
+  message('#save-status', text, error);
+  toastTimer = setTimeout(() => message('#save-status'), error ? 8500 : 2400);
+}
+
+function makeRow(a) {
+  const row = element('tr');
+  const title = element('th');
+  title.scope = 'row';
+  const button = element('button','','card');
+  const image = element('img');
+  image.alt = '';
+  image.loading = 'lazy';
+  button.append(image, element('span','','name'));
+  button.onclick = () => openEditor(a);
+  title.append(button);
+  row.append(title);
+  for (const key of statusKeys) {
+    const cell = element('td');
+    const label = element('label');
+    const caption = $('#head-' + key).textContent;
+    const select = element('select');
+    select.dataset.field = key;
+    for (const [value,text] of Object.entries(states[key])) select.add(new Option(text,value));
+    select.onchange = () => {
+      if (key === 'visibility' && select.value === 'published' && !confirmPublication(a.title)) {
+        select.value = quickJobs.get(a)?.values.visibility ?? a.visibility;
+        return;
+      }
+      select.className = select.value;
+      queueChange(a, key, select.value);
+    };
+    label.append(element('span',caption,'mobile-label'), select);
+    cell.append(label);
+    row.append(cell);
+  }
+  const cell = element('td');
+  const grades = gradePicker(a.title);
+  grades.onchange = () => queueChange(a,'tags',[...normalTags(a.tags), ...chosenGrades(grades)]);
+  cell.append(element('span','Klasy','mobile-label'), grades);
+  row.append(cell);
+  rows.set(a,row);
+  syncRow(a);
+  return row;
+}
+
+function syncRow(a) {
+  const row = rows.get(a);
+  const title = row.querySelector('.name');
+  title.textContent = a.title;
+  title.prepend(element('small', [a.ref,topics[a.topic]?.[0]].filter(Boolean).join(' · ')));
+  thumbnail(row.querySelector('img'),a);
+  for (const select of row.querySelectorAll('select')) {
+    const key = select.dataset.field;
+    select.setAttribute('aria-label',$('#head-' + key).textContent + ' · ' + a.title);
+    select.value = select.className = a[key];
+  }
+  checkGrades(row.querySelector('.grade-picker'), a.tags);
+}
+
+function confirmPublication(title) {
+  return demoMode || confirm('Opublikować „' + title + '”? Projekt będzie dostępny dla wszystkich na stronie WonderLynx.');
+}
+
+// A single writer per row keeps consecutive checkbox changes in order even on a slow connection.
+function queueChange(a, field, value) {
+  let job = quickJobs.get(a);
+  if (!job) {
+    job = {values:{}, saving:false};
+    quickJobs.set(a,job);
+    rows.get(a).setAttribute('aria-busy','true');
+    rows.get(a).querySelector('button').disabled = true;
+    $('#logout').disabled = $('#refresh').disabled = true;
+  }
+  job.values[field] = value;
+  if (!job.saving) {
+    clearTimeout(job.timer);
+    job.timer = setTimeout(() => flushRow(a,job), field === 'tags' ? 250 : 0);
+  }
+}
+
+async function flushRow(a,job) {
+  job.saving = true;
+  const name = a.ref || a.title;
+  try {
+    while (Object.keys(job.values).length) {
+      const changes = job.values;
+      job.values = {};
+      for (const key in changes) {
+        if (JSON.stringify(changes[key]) === JSON.stringify(a[key])) delete changes[key];
+      }
+      if (!Object.keys(changes).length) continue;
+      Object.assign(a, await saveActivity(a,changes));
+    }
+    notify(name + (demoMode ? ' · Zapisano w demo' : ' · Zapisano'));
+  } catch (e) {
+    notify(name + ' · ' + explain(e),true);
+  } finally {
+    quickJobs.delete(a);
+    const row = rows.get(a);
+    row.removeAttribute('aria-busy');
+    row.querySelector('button').disabled = false;
+    $('#logout').disabled = $('#refresh').disabled = quickJobs.size > 0;
+    syncRow(a);
+    updateTags();
+    render();
+  }
 }
 
 function render() {
@@ -99,7 +240,9 @@ function render() {
   }
   const terms = normalize($('#search').value).split(' ');
   const tag = $('#by-tag').value;
+  const grade = $('#by-grade').value;
   const matches = items.filter(a => {
+    if (grade === 'unassigned' ? gradesOf(a.tags).length : grade && !a.tags.includes(grade)) return false;
     if (tag && !a.tags.includes(tag)) return false;
     const text = normalize([a.ref,a.title,a.description,...a.tags].join(' '));
     return terms.every(t=>text.includes(t)) && statusKeys.every(k => {
@@ -108,21 +251,13 @@ function render() {
     });
   });
   $('#count').textContent = 'Wyniki: ' + matches.length;
-  $('#cards').replaceChildren(...matches.map(a=>{
-    const button = element('button','','card');
-    const image = element('img');
-    image.alt = '';
-    image.loading = 'lazy';
-    thumbnail(image,a);
-    const name = element('span',a.title,'name');
-    name.prepend(element('small', [a.ref,topics[a.topic]?.[0]].filter(Boolean).join(' · ')));
-    button.append(image,name);
-    for (const k of statusKeys) button.append(element('span',states[k][a[k]],'pill ' + a[k]));
-    button.append(element('span','›'));
-    button.onclick = () => openEditor(a);
-    return button;
-  }));
-  if (!matches.length) $('#cards').textContent = 'Brak projektów spełniających te warunki.';
+  const body = $('#cards');
+  const next = matches.map(a => rows.get(a) || makeRow(a));
+  // Leave other focused inputs in place during autosave.
+  if (body.childElementCount !== next.length || next.some((row,i) => row !== body.children[i])) {
+    body.replaceChildren(...next);
+  }
+  $('#no-results').hidden = !!matches.length;
 }
 
 async function load() {
@@ -175,11 +310,11 @@ async function start(demoRequested) {
     $('#mode').textContent = demoMode ? 'Demo' : 'Supabase';
     $('#publication').textContent = demoMode
       ? 'Tryb demonstracyjny. Zapis i zmiana widoczności działają tylko w tej karcie.'
-      : 'Po publikacji w bazie powyższe pola będą publiczne. Nie wpisuj danych dzieci.';
+      : 'Po publikacji treść projektu będzie widoczna na stronie. Nie wpisuj danych dzieci.';
     $('#logout').textContent = demoMode ? 'Wyjdź' : 'Wyloguj';
     $('#info').textContent = demoMode
       ? 'Tryb demonstracyjny · Zmiany pozostają tylko w tej karcie do chwili wyjścia lub odświeżenia.'
-      : 'Połączono z Supabase. Zapisy zmieniają bazę. Strona na GitHub Pages wciąż korzysta z osobnego katalogu.';
+      : 'Zmiany w tabeli zapisują się automatycznie. Na stronie widać tylko projekty oznaczone jako „Publiczny”.';
     $('#dashboard').hidden = $('#logout').hidden = false;
     $('#welcome').hidden = true;
   } catch (e) {
@@ -205,6 +340,7 @@ $('#logout').onclick = async () => {
   updateTags();
   notes.clear();
   message('#notice');
+  message('#save-status');
   render();
   loginBusy(true);
   try { await endSession(); }
@@ -222,7 +358,7 @@ $('#refresh').onclick = async () => {
 };
 
 function snapshot() {
-  return Object.fromEntries(editable.map(k=>[k,fields[k].value]));
+  return { ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), grades: chosenGrades(editorGrades) };
 }
 function dirty() {
   return dialog.open && (JSON.stringify(original)!==JSON.stringify(snapshot()) ||
@@ -236,7 +372,7 @@ function close() {
   note.value = '';
 }
 window.onbeforeunload = event => {
-  if (pending || dirty()) { event.preventDefault(); event.returnValue = true; }
+  if (pending || quickJobs.size || dirty()) { event.preventDefault(); event.returnValue = true; }
 };
 dialog.oncancel = event => { event.preventDefault(); close(); };
 $('#close').onclick = $('#cancel').onclick = close;
@@ -252,8 +388,7 @@ async function openEditor(a) {
   message('#note-result');
   $('#edit-title').textContent = a.id ? 'Edycja projektu' : 'Nowy projekt';
   thumbnail($('#image'),a);
-  for (const k of editable) fields[k].value = k === 'tags' ? a.tags.join(', ') : a[k] ?? '';
-  original = snapshot();
+  fillForm(a);
   note.value = '';
   oldNote = undefined;
   busy(false);
@@ -282,6 +417,49 @@ async function loadNote(a) {
   }
 }
 
+async function saveActivity(a, changes) {
+  if (demoMode) return {...a, ...changes, id:a.id ?? crypto.randomUUID()};
+  const table = client.from('wl_activities');
+  let query;
+  if (!a.id) {
+    query = table.insert(changes);
+  } else {
+    // Check text in memory. Guard status and grade changes in the UPDATE itself.
+    const publishing = changes.visibility === 'published';
+    const compare = publishing ? editable : Object.keys(changes).filter(k => !statusKeys.includes(k) && k !== 'tags');
+    if (compare.length) {
+      const current = await table.select('*').eq('id',a.id).single();
+      if (current.error) throw current.error;
+      if (compare.some(k => JSON.stringify(current.data[k]) !== JSON.stringify(a[k]))) {
+        throw {code:'PGRST116'};
+      }
+    }
+    query = table.update(changes).eq('id',a.id).eq('visibility',a.visibility);
+    for (const key of ['readiness','trial_status']) {
+      if (publishing || key in changes) query = query.eq(key,a[key]);
+    }
+    if (publishing || 'tags' in changes) {
+      // PostgreSQL array literal. Preserve tags added by another editor.
+      const tags = a.tags.map(tag => JSON.stringify(tag)).join(',');
+      query = query.eq('tags','{' + tags + '}');
+    }
+  }
+  const {data,error} = await query.select().single();
+  if (error) throw error;
+  if ('BroadcastChannel' in window && (a.visibility === 'published' || data.visibility === 'published')) {
+    const channel = new BroadcastChannel('wonderlynx-catalog');
+    channel.postMessage('refresh');
+    channel.close();
+  }
+  return data;
+}
+
+function fillForm(a) {
+  for (const k of editable) fields[k].value = k === 'tags' ? normalTags(a.tags).join(', ') : a[k] ?? '';
+  checkGrades(editorGrades, a.tags);
+  original = snapshot();
+}
+
 $('#details').onsubmit = async event => {
   event.preventDefault();
   const values = snapshot();
@@ -292,46 +470,27 @@ $('#details').onsubmit = async event => {
   const creating = !selected.id;
   const changes = {};
   for (const k of editable) {
-    if (!creating && values[k] === original[k]) continue;
-    changes[k] = k === 'tags'
-      ? [...new Set(values[k].split(',').map(t=>t.trim()).filter(Boolean))]
-      : values[k].trim() || null;
+    if (k === 'tags') {
+      const changedTags = creating || values.tags !== original.tags;
+      if (!changedTags && JSON.stringify(values.grades) === JSON.stringify(original.grades)) continue;
+      const tags = changedTags ? [...new Set(values.tags.split(',').map(t=>t.trim()).filter(Boolean))]
+        : normalTags(selected.tags);
+      if (gradesOf(tags).length) return message('#result','Wybierz klasy za pomocą pól wyboru nad opisem.',true);
+      changes.tags = [...tags,...values.grades];
+    } else if (creating || values[k] !== original[k]) {
+      changes[k] = values[k].trim() || null;
+    }
   }
   if (!Object.keys(changes).length) return message('#result','Brak zmian w projekcie.');
-  if (!demoMode && values.visibility === 'published' && !confirm('Zapis udostępni treść projektu w publicznym API bazy. Kontynuować?')) return;
+  if (values.visibility === 'published' && !confirmPublication(values.title)) return;
   busy(true);
   message('#result','Zapisywanie…');
   try {
-    let saved;
-    if (demoMode) {
-      saved = {...selected,...changes,id:selected.id ?? crypto.randomUUID()};
-    } else {
-      const table = client.from('wl_activities');
-      let query;
-      if (creating) {
-        query = table.insert(changes);
-      } else {
-        // Compare long text and arrays in memory. Keep them out of URLs and request logs.
-        const current = await table.select('*').eq('id',selected.id).single();
-        if (current.error) throw current.error;
-        const edited = values.visibility === 'published' ? editable : Object.keys(changes);
-        if (edited.some(k => JSON.stringify(current.data[k]) !== JSON.stringify(selected[k]))) {
-          throw {code:'PGRST116'};
-        }
-        query = table.update(changes).eq('id',selected.id).eq('visibility',selected.visibility);
-        for (const k of ['readiness','trial_status']) {
-          if (changes[k] !== undefined) query = query.eq(k,selected[k]);
-        }
-      }
-      const {data,error} = await query.select().single();
-      if (error) throw error;
-      saved = data;
-    }
+    const saved = await saveActivity(selected,changes);
     if (creating) items.push(saved);
     else items[items.indexOf(selected)] = saved;
     selected = saved;
-    for (const k of editable) fields[k].value = k === 'tags' ? saved.tags.join(', ') : saved[k] ?? '';
-    original = snapshot();
+    fillForm(saved);
     items.sort((a,b)=>a.title.localeCompare(b.title,'de-AT'));
     updateTags();
     render();

@@ -38,10 +38,20 @@ jobs:
       - name: Collect public site files
         run: |
           mkdir -p _site/images _site/fonts
-          cp index.html styles.css script.js catalog.js data.json _site/
+          cp index.html styles.css script.js catalog.js supabase.js _site/
+          sed -i "s|src=\"script.js\"|src=\"script.js?v=$GITHUB_SHA\"|;s|href=\"styles.css\"|href=\"styles.css?v=$GITHUB_SHA\"|" _site/index.html
+          sed -i "s|\./catalog.js'|./catalog.js?v=$GITHUB_SHA'|;s|\./supabase.js'|./supabase.js?v=$GITHUB_SHA'|" _site/script.js
           cp images/mark.svg images/lynx.webp images/WL-*.webp _site/images/
           cp fonts/nunito.woff2 fonts/OFL.txt _site/fonts/
           grep -q 'href="admin/"' _site/index.html
+          test ! -f _site/data.json
+      - name: Check anonymous read of the published catalog
+        run: |
+          node --input-type=module <<'JS'
+          import { publishedActivities } from './supabase.js';
+          const activities = await publishedActivities();
+          console.log('Published activities accessible on Supabase:', activities.length);
+          JS
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
@@ -66,8 +76,10 @@ jobs:
           for attempt in {1..12}; do
             if curl -fsSL --max-time 15 "${PAGE_URL%/}/?v=$GITHUB_SHA" -o home.html &&
                grep -q 'href="admin/"' home.html &&
+               grep -q "script.js?v=$GITHUB_SHA" home.html &&
                curl -fsSL --max-time 15 "${PAGE_URL%/}/admin/?v=$GITHUB_SHA" -o login.html &&
                grep -q 'id="login"' login.html &&
+               grep -q 'id="head-readiness"' login.html &&
                ! grep -Eq 'id="(examples|demo)"' login.html; then
               echo "Verified ${PAGE_URL%/}/ and ${PAGE_URL%/}/admin/"
               exit 0

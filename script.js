@@ -1,4 +1,4 @@
-import { normalize, prepare, resolveId, results, topics } from './catalog.js';
+import { gradesOf, normalize, prepare, resolveId, results, topics } from './catalog.js';
 
 const $ = selector => document.querySelector(selector);
 const paths = {
@@ -33,7 +33,8 @@ const dialog = $('#detail');
 const filters = $('#filters');
 const search = $('#search-input');
 const state = { topic: '', tags: [], pilot: false, saved: false };
-let activities, visible, tags, favorites, storageKey, media;
+let activities = [], visible = [], tags = [], favorites = new Set(), storageKey, media;
+let loading = false, reloadRequested = false, failed = false;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -54,7 +55,8 @@ function picture(a) {
   const img = element('img');
   img.alt = '';
   img.loading = 'lazy';
-  img.src = media?.[a.ref] ?? 'images/' + a.images[0];
+  const file = a.images?.[0];
+  img.src = media?.[a.ref] ?? (/^WL-\d{3,}\.webp$/.test(file) ? 'images/' + file : 'images/lynx.webp');
   img.onerror = () => { img.onerror = null; img.src = $('img[fetchpriority]').src; };
   return img;
 }
@@ -80,7 +82,7 @@ function heart(a) {
     else {
       const card = document.getElementById(a.id);
       if (card) mark(card.querySelector('.heart'), a);
-      $('#saved-count').textContent = favorites.size;
+      $('#saved-count').textContent = activities.filter(item => favorites.has(item.id)).length;
     }
   }, 'heart');
   mark(button, a);
@@ -106,6 +108,8 @@ function card(a) {
   };
   const caption = element('div', '', 'caption');
   caption.append(badge(a), element('h3', a.title));
+  const grades = gradesOf(a.tags);
+  if (grades.length) caption.append(element('p', grades.join(' · '), 'grade-line'));
   link.append(picture(a), caption);
   item.append(link, heart(a));
   return item;
@@ -127,7 +131,8 @@ function reset(saved = false) {
 
 function render() {
   visible = find();
-  $('#saved-count').textContent = favorites.size;
+  const availableSaved = activities.filter(a => favorites.has(a.id)).length;
+  $('#saved-count').textContent = availableSaved;
   $('#discover').setAttribute('aria-pressed', !state.saved);
   $('#saved').setAttribute('aria-pressed', state.saved);
   $('#heading').textContent = state.saved ? 'Merkliste' :
@@ -149,7 +154,14 @@ function render() {
   grid.replaceChildren(...visible.map(card));
   grid.setAttribute('aria-busy', 'false');
   $('#empty').hidden = !!visible.length;
-  const noSaved = state.saved && !favorites.size;
+  if (!activities.length && !media) {
+    $('#empty h3').textContent = failed ? 'Der Katalog konnte nicht geladen werden.' :
+      'Noch keine Aktivitäten veröffentlicht.';
+    $('#empty button').textContent = 'Erneut laden';
+    $('#empty button').onclick = refreshCatalog;
+    return;
+  }
+  const noSaved = state.saved && !availableSaved;
   $('#empty h3').textContent = noSaved ? 'Deine Merkliste ist noch leer.' : 'Keine passenden Aktivitäten gefunden.';
   $('#empty button').textContent = noSaved ? 'Aktivitäten entdecken' : 'Alle Filter zurücksetzen';
   $('#empty button').onclick = () => reset(state.saved && !noSaved);
@@ -225,7 +237,10 @@ function display(a) {
   title.id = 'detail-title';
   content.append(badge(a), title);
   if (a.summary) content.append(element('p', a.summary, 'summary'));
-  for (const [heading, value] of [['Beschreibung', a.description], ['Materialien', a.materials], ['Lernziele', a.benefits]]) {
+  for (const [heading, value] of [
+    ['Klassenstufen', gradesOf(a.tags).join(' · ')], ['Beschreibung', a.description],
+    ['Materialien', a.materials], ['Ablauf', a.steps], ['Lernziele', a.benefits], ['Sicherheit', a.safety]
+  ]) {
     if (value) content.append(element('h3', heading), element('p', value));
   }
   const links = element('div', '', 'links');
@@ -258,18 +273,47 @@ function syncUrl() {
   else dialog.close();
 }
 
+function setActivities(rows) {
+  activities = rows.map(prepare);
+  tags = [...new Set(activities.flatMap(a => a.tags))].sort((a,b) => a.localeCompare(b, 'de-AT'));
+  state.tags = state.tags.filter(tag => tags.includes(tag));
+  $('#pilot-option').hidden = !activities.some(a => a.pilot);
+}
+
+async function refreshCatalog() {
+  if (loading) { reloadRequested = true; return; }
+  loading = true;
+  grid.setAttribute('aria-busy','true');
+  $('#empty button').disabled = true;
+  try {
+    const { publishedActivities } = await import('./supabase.js');
+    setActivities(await publishedActivities());
+    failed = false;
+  } catch (error) {
+    console.error(error);
+    setActivities([]);
+    failed = true;
+  } finally {
+    loading = false;
+    $('#empty button').disabled = false;
+  }
+  if (filters.open) filters.close();
+  render();
+  syncUrl();
+  if (reloadRequested) {
+    reloadRequested = false;
+    await refreshCatalog();
+  }
+}
+
 async function start() {
   const embedded = $('#catalog-data');
-  const data = embedded ? JSON.parse(embedded.textContent) :
-    await fetch('data.json').then(response => response.json());
+  const data = embedded ? JSON.parse(embedded.textContent) : {};
   media = data.media;
-  activities = data.activities.map(prepare);
-  tags = [...new Set(activities.flatMap(a => a.tags))].sort((a,b) => a.localeCompare(b, 'de-AT'));
   storageKey = data.private ? 'wonderlynx:preview' : 'wonderlynx:favorites';
   let saved;
   try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
-  favorites = new Set(activities.filter(a => Array.isArray(saved) && saved.includes(a.id)).map(a => a.id));
-  $('#pilot-option').hidden = !activities.some(a => a.pilot);
+  favorites = new Set(Array.isArray(saved) ? saved : []);
   if (data.private) {
     document.title = 'WonderLynx · Private Vorschau';
     document.body.classList.add('preview');
@@ -310,11 +354,25 @@ async function start() {
   }
   $('footer a').onclick = event => { event.preventDefault(); window.scrollTo(0, 0); };
   window.onpopstate = syncUrl;
-  render();
-  syncUrl();
+  if (embedded) {
+    setActivities(data.activities);
+    render();
+    syncUrl();
+  } else {
+    $('#random').disabled = true;
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshCatalog();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) refreshCatalog(); });
+    if ('BroadcastChannel' in window) {
+      const channel = new BroadcastChannel('wonderlynx-catalog');
+      channel.onmessage = () => { if (!document.hidden) refreshCatalog(); };
+    }
+    await refreshCatalog();
+  }
 }
 
 start().catch(error => {
   console.error(error);
-  $('#message').textContent = 'Katalog konnte nicht geladen werden. Bitte öffne die Website über einen Webserver oder verwende die Offline-Datei.';
+  $('#message').textContent = 'Katalog konnte nicht geladen werden. Bitte lade die Seite erneut.';
 });
