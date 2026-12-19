@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://zthyzpbkqeapkgmmhitb.supabase.co; form-action 'none'; base-uri 'none'">
+  <title>WonderLynx · Panel administratora</title>
+  <style>STYLE</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <strong class="brand"><img src="data:image/svg+xml;base64,MARK" alt="">WonderLynx</strong>
+  <span class="mode" id="mode">Administracja</span>
+  <button id="logout" hidden>Wyloguj</button>
+</div></header>
+<main class="wrap">
+  <section id="welcome">
+    <div class="poster"><h1>Panel administratora</h1>
+      <p>Opisy zajęć, przygotowanie do realizacji i obserwacje po zajęciach.</p>
+      <img src="data:image/webp;base64,LYNX" alt="">
+    </div>
+    <form id="login">
+      <h2>Zaloguj się</h2>
+      <p>Użyj konta z Authentication → Users w projekcie WonderLynx2.</p>
+      <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+      <label>Hasło do aplikacji<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary">Zaloguj przez Supabase</button>
+      <p id="login-error" role="alert"></p>
+      <button id="demo" type="button">Wypróbuj bez logowania</button>
+      <small>Wersja demonstracyjna działa lokalnie i traci zmiany po zamknięciu.</small>
+    </form>
+  </section>
+  <section id="dashboard" hidden>
+    <p id="info"></p>
+    <div class="row heading"><h1>Projekty</h1><button id="new" class="primary">＋ Nowy projekt</button></div>
+    <div id="stats"></div>
+    <div class="filters">
+      <label>Szukaj<input type="search" id="search" placeholder="Nazwa, opis, tag, WL…"></label>
+      <label>Tag<select id="by-tag"><option value="">Wszystkie</option></select></label>
+      <label>Gotowość<select id="by-readiness"></select></label>
+      <label>Próba z grupą<select id="by-trial_status"></select></label>
+      <label>Widoczność<select id="by-visibility"></select></label>
+      <button id="reset">Wyczyść</button>
+    </div>
+    <div class="row toolbar"><b id="count"></b><span role="status" id="notice"></span><button id="refresh">Odśwież</button></div>
+    <section id="cards" aria-label="Lista projektów"></section>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="edit-title">
+  <div class="row dialog-title"><h2 id="edit-title">Edycja projektu</h2><button id="close" aria-label="Zamknij">✕</button></div>
+  <form id="details">
+    <fieldset>
+      <div class="row intro"><img id="image" alt=""><label>Tytuł po niemiecku<input name="title" lang="de-AT" required></label></div>
+      <div class="columns">
+        <label>Gotowość<select name="readiness"></select></label>
+        <label>Próba z grupą<select name="trial_status"></select></label>
+        <label>Widoczność<select name="visibility"></select></label>
+      </div>
+      <label>Opis zajęć *<textarea name="description" rows="5" lang="de-AT" required></textarea></label>
+      <label>Przebieg krok po kroku<textarea name="steps" rows="4" lang="de-AT"></textarea></label>
+      <label>Materiały<textarea name="materials" rows="2" lang="de-AT"></textarea></label>
+      <label>Cele i korzyści<textarea name="benefits" rows="2" lang="de-AT"></textarea></label>
+      <label>Bezpieczeństwo<textarea name="safety" rows="2" lang="de-AT"></textarea></label>
+      <label>Kategoria<select name="topic" required></select></label>
+      <label>Tagi po niemiecku, oddzielone przecinkami<input name="tags" placeholder="Experiment, Natur"></label>
+      <small id="publication"></small>
+      <div class="row actions"><button class="primary" id="save">Zapisz projekt</button><button type="button" id="cancel">Anuluj</button></div>
+      <p id="result" role="status"></p>
+    </fieldset>
+  </form>
+  <form id="private" hidden>
+    <h3>Prywatna notatka administratora</h3>
+    <label>Obserwacje i pomysły na poprawę<textarea id="body" rows="3" disabled></textarea></label>
+    <small>Zapisywana oddzielnie. Unikaj danych osobowych.</small>
+    <button id="save-note" disabled>Zapisz notatkę</button>
+    <p id="note-result" role="status"></p>
+  </form>
+</dialog>
+<script type="application/json" id="examples">EXAMPLES</script>
+<script>APP_JS</script>
+</body></html>
