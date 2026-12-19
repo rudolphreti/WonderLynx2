@@ -1,6 +1,11 @@
 {
   "activities": [
     {
+      "ref": "WL-077",
+      "id": "68509210-75bf-5f11-9b11-f5d0c8900135",
+      "legacyIds": [
+        "activity-naturverbindung-0"
+      ],
       "title": "Naturverbindung",
       "description": "Regelmäßige Ausflüge in die natürliche Umgebung (Wald, Wiese, Park), wo Kinder ihre angeborene Verbindung zur Natur stärken können. Die Kinder lernen, dass die Natur unsere ursprüngliche Heimat ist, die wir seit Millionen von Jahren im Blut haben, während Zivilisation mit seiner Technologien vergleichsweise jung ist. Wir verwenden alle Impulse aus der Natur zum Lernen, dokumentieren unsere Beobachtungen, machen Fotos, Notizen, versuchen verschiedene Phänomene zu verstehen, sammeln Fragen und forschen gemeinsam. Wir benutzen alle unsere Sinne: Sehen, Hören, Riechen, Tasten, manchmal sogar Schmecken. Die Natur inspiriert uns zu Kunstwerken, Musikstücken, Gedichten und hilft uns, unsere Gefühle auszudrücken. Wir setzen Technologie in einer durchdachten Art und Weise ein, um die Natur besser kennenzulernen, z.B. Objekterkennungs-Apps, alles unter der Kontrolle eines Pädagogen, um diese Exkursionen nicht zu intellektualisieren und ihr Potenzial auch zu Entspannungszwecken zu nutzen.",
       "materials": "Lupe, Fernglas, Decken, Matten, Notizbücher, Kameras, Sammelboxen, Bestimmungsbücher, Tablets oder Smartphones mit Naturerkennungs-Apps",
@@ -11,19 +16,40 @@
         "Kreativität",
         "Analyse",
         "Digitales Lernen",
-        "Psychologie", "Forschung"
+        "Psychologie",
+        "Forschung"
       ],
-      "images": ["wald.jpeg"]
+      "images": [
+        "WL-077.webp"
+      ]
     },
     {
+      "ref": "WL-119",
+      "id": "b61c8cfe-2857-579a-a97b-dac11ce6ce0f",
+      "legacyIds": [
+        "activity-wissenschaftliche-experimente-fr-kinder-1"
+      ],
       "title": "Wissenschaftliche Experimente für Kinder",
       "description": "Sichere wissenschaftliche Versuche mit einfachen Erklärungen und aktiver Beteiligung.",
       "materials": "Ungefährliche Haushaltschemikalien, kindgerechte Messgeräte, bildgestützte Protokollbögen",
       "benefits": "Wissenschaftliches Grundverständnis, Beobachtungsgabe, Dokumentationsfähigkeit",
-      "tags": ["Natur", "Chemie", "Physik", "Biologie", "Forschung"],
-      "images": ["experiments.jpg"]
+      "tags": [
+        "Natur",
+        "Chemie",
+        "Physik",
+        "Biologie",
+        "Forschung"
+      ],
+      "images": [
+        "WL-119.webp"
+      ]
     },
     {
+      "ref": "WL-022",
+      "id": "aecd6b84-ce99-5647-804c-db7101f2475d",
+      "legacyIds": [
+        "activity-einfache-tischlerarbeiten-2"
+      ],
       "title": "Einfache Tischlerarbeiten",
       "description": "Man kann Schlösser, Brücken, Katzenbäume, Vogelfutterhäuschen, Kisten, Möbel, Spielzeuge, Bilderrahmen, Keilrahmen usw. bauen.  Man kann mit Schritt-für-Schritt-Anleitungen, allgemeinen Plänen arbeiten oder improvisieren.  ",
       "materials": "Auf Baustellen fallen viele Holzabfälle an, daher sind die Kosten hier vernachlässigbar.",
@@ -36,17 +62,35 @@
         "Holzarbeit",
         "Basteln"
       ],
-      "images": ["holz.jpeg"]
+      "images": [
+        "WL-022.webp"
+      ]
     },
     {
+      "ref": "WL-105",
+      "id": "4607a6e6-90e4-5180-b0ad-429557c0d3a8",
+      "legacyIds": [
+        "activity-sternenhimmel-gestalten-3"
+      ],
       "title": "Sternenhimmel gestalten",
       "description": "Astronomie-Kunstprojekt mit Erstellung realistischer Sternbilder und altersgerechter Erklärung astronomischer Grundlagen. Im Hort können Himmelsregionen in der Stellarium-App ausgewählt, ausgedruckt und zur Heimdekoration vorbereitet werden.",
       "materials": "Stellarium-App, A3/A4-Ausdrucke von Sternbildern, beidseitiger Kleber, fluoreszierender Kunststoff für Sterne, Lochzange",
       "benefits": "Grundlegendes astronomisches Wissen, Verbindung von Wissenschaft und Kunst, Genauigkeit, Naturverbundenheit, Eltern-Kind-Aktivität",
-      "tags": ["Astronomie", "Kreativität", "Handwerk"],
-      "images": ["sky.jpg"]
+      "tags": [
+        "Astronomie",
+        "Kreativität",
+        "Handwerk"
+      ],
+      "images": [
+        "WL-105.webp"
+      ]
     },
     {
+      "ref": "WL-024",
+      "id": "3403b27b-3b22-513d-ad36-0e014240349d",
+      "legacyIds": [
+        "activity-elektronik-entdecken-4"
+      ],
       "title": "Elektronik entdecken",
       "description": "Einfache elektrische Schaltungen mit kindersicheren Bausätzen und verständlichen Erklärungen.",
       "materials": "Kindgerechte Elektronik-Lernbaukästen, batteriebasierte Komponenten, Bildanleitungen",
@@ -54,35 +98,79 @@
       "tags": [
         "Elektronik",
         "Logisches Denken",
-        "Experimente", "Forschung"
+        "Experimente",
+        "Forschung"
       ],
-      "images": ["sekrety.jpg"]
+      "images": [
+        "WL-024.webp"
+      ]
     },
     {
+      "ref": "WL-062",
+      "id": "7639e484-239b-57b7-a1ef-b73856e5f0ca",
+      "legacyIds": [
+        "activity-lego-konstruktionsherausforderungen-5"
+      ],
       "title": "LEGO-Konstruktionsherausforderungen",
       "description": "Bau-Projekte mit LEGO, von einfachen Konstruktionen bis zu ersten mechanischen Modellen.",
       "materials": "Altersgerechte LEGO-Sets, Aufgabenkarten mit Bildern, einfache technische Erklärungen",
       "benefits": "Räumliches Denken, technische Grundkenntnisse, Teamarbeit, Kreativität",
-      "tags": ["Teamarbeit", "Räumliches Denken", "Kreativität", "Maschinenbau"],
-      "images": ["armbrust.jfif"]
+      "tags": [
+        "Teamarbeit",
+        "Räumliches Denken",
+        "Kreativität",
+        "Maschinenbau"
+      ],
+      "images": [
+        "WL-062.webp"
+      ]
     },
     {
+      "ref": "WL-021",
+      "id": "4c110f47-34ca-5196-8308-0b123bae8572",
+      "legacyIds": [
+        "activity-eigene-zeichentrickfilme-erstellen-6"
+      ],
       "title": "Eigene Zeichentrickfilme erstellen",
       "description": "Kinder lernen die Grundlagen der Animation kennen und erstellen ihre eigenen kurzen Zeichentrickfilme. Wir beginnen mit einer einfachen Einführung in das Prinzip der Animation: Wie entsteht die Illusion von Bewegung durch schnell wechselnde Bilder? Danach erkunden wir verschiedene Techniken wie Daumenkino, Stop-Motion mit LEGO-Figuren oder anderen Spielzeugen, einfache Papieranimationen und digitale Zeichentrickmethoden. Die Kinder entwickeln kurze Geschichten, gestalten Figuren und Hintergründe und setzen ihre Ideen mit Unterstützung um. Mit kindgerechten Apps und einfachen Kameras entstehen spannende Kurzfilme, die gemeinsam angeschaut und gewürdigt werden.",
       "materials": "Tablets oder Smartphones mit einfacher Stop-Motion-App, LEGO-Figuren und andere Spielzeuge für Stop-Motion, Papier und Stifte für Zeichnungen, kleine Stative oder Halterungen für Geräte, ausreichend Licht, Beispielvideos verschiedener Animationstechniken, einfache Drehbuchvorlagen",
       "benefits": "Medienkompetenz, Kreativität, Geduld und Ausdauer, Geschichtenentwicklung, Planung und Durchführung eigener Projekte, technisches Grundverständnis, Teamarbeit, Präsentationsfähigkeiten",
-      "tags": ["Kreativität", "Kausalkette", "Digitales Lernen", "Analyse"],
-      "images": ["zeichentrickfilme.png"]
+      "tags": [
+        "Kreativität",
+        "Kausalkette",
+        "Digitales Lernen",
+        "Analyse"
+      ],
+      "images": [
+        "WL-021.webp"
+      ]
     },
     {
+      "ref": "WL-078",
+      "id": "e465c647-b899-50e0-b784-bfd8c39e1c2c",
+      "legacyIds": [
+        "activity-offenes-kunstatelier-7"
+      ],
       "title": "Offenes Kunstatelier",
       "description": "Kreativer Freiraum, wo Kinder nach eigenem Rhythmus mit verschiedenen künstlerischen Techniken experimentieren können.",
       "materials": "Altersgerechte Kunstmaterialien, Malutensilien, strukturiertere Anleitungen für komplexere Techniken bei Bedarf",
       "benefits": "Selbstausdruck, Eigenverantwortung, Entscheidungsfindung, künstlerische Grundfertigkeiten",
-      "tags": ["Kunst", "Kreativität", "Selbstausdruck", "Experimente"],
-      "images": ["kunst.png"]
+      "tags": [
+        "Kunst",
+        "Kreativität",
+        "Selbstausdruck",
+        "Experimente"
+      ],
+      "images": [
+        "WL-078.webp"
+      ]
     },
     {
+      "ref": "WL-114",
+      "id": "96594dc3-3257-5d80-a81f-0fba20523d01",
+      "legacyIds": [
+        "activity-visuelles-tagebuch-8"
+      ],
       "title": "Visuelles Tagebuch",
       "description": "In dieser Aktivität erforschen Kinder abstrakte Konzepte, Gefühle und Gedanken durch die Entwicklung ihrer eigenen symbolischen Bildsprache. Sie werden ermutigt, einfache Formen, Linien, Farben und Figuren zu verwenden, um komplexe Ideen oder emotionale Zustände darzustellen. Die Kinder können auf verschiedenen Hintergründen und mit unterschiedlichen Materialien arbeiten, je nach persönlicher Präferenz. Während des kreativen Prozesses reflektieren sie, wie abstrakte Konzepte wie Verbindungen, Beziehungen, Zeit oder Gefühle visuell dargestellt werden können. Dieser Ansatz kombiniert Elemente aus Art Brut, Minimalismus, Symbolismus und Konzeptkunst, wobei der Fokus auf dem Ausdruck persönlicher Gedankenwelten liegt, nicht auf technischer Perfektion. Die entstehenden Werke dienen als visuelle Tagebücher und Reflexionsmedien, die im Laufe der Zeit eine Entwicklung des Denkens und der persönlichen Symbolsprache dokumentieren können.",
       "materials": "Verschiedene Papierarten und -farben, Marker, Buntstifte, Wasserfarben, Kreiden, digitale Zeichentools (optional), einfache Zeichenmaterialien, Schablonen (optional), persönliche Sammelmappe für die entstehenden Werke",
@@ -94,41 +182,94 @@
         "Selbstausdruck",
         "Psychologie"
       ],
-      "images": ["gefuele.jpg"]
+      "images": [
+        "WL-114.webp"
+      ]
     },
     {
+      "ref": "WL-059",
+      "id": "086f3ac9-f43e-5a8d-8a7b-5bb5b83b91ed",
+      "legacyIds": [
+        "activity-kreative-kartonprojekte-9"
+      ],
       "title": "Kreative Kartonprojekte",
       "description": "Konstruktionsprojekte mit Kartons, die bereits grundlegende Planungsphasen einbeziehen und zu komplexeren Bauwerken führen.",
       "materials": "Verschiedene Kartons, sichere Schneidewerkzeuge, Klebeband, Farben zum Verzieren",
       "benefits": "Räumliches Denken, erste Planungsprozesse, Teamarbeit, kreative Problemlösung",
-      "tags": ["Basteln", "Räumliches Denken", "Upcycling", "Teamarbeit"],
-      "images": ["schloss.webp"]
+      "tags": [
+        "Basteln",
+        "Räumliches Denken",
+        "Upcycling",
+        "Teamarbeit"
+      ],
+      "images": [
+        "WL-059.webp"
+      ]
     },
     {
+      "ref": "WL-014",
+      "id": "969d0ad8-224c-5f78-8b4e-ac4dd799b4f3",
+      "legacyIds": [
+        "activity-bilder-mit-linify-technik-gestalten-10"
+      ],
       "title": "Bilder mit Linify-Technik gestalten",
       "description": "Kinder entdecken die faszinierende Linify-Technik, bei der Bilder nur mit geraden Linien nachgebildet werden. Wir beginnen mit einfachen Zeichenübungen, bei denen wir versuchen, Schatten und Formen nur durch das Überkreuzen von Linien darzustellen. Danach nutzen wir die Linify-Webanwendung, um eigene Fotos oder einfache Bilder in beeindruckende Linienkunstwerke zu verwandeln. Die Kinder können experimentieren, wie sich die Anzahl der Linien, Farben und andere Parameter auf das Endergebnis auswirken. Eine spannende Verbindung zwischen Kunst, Mathematik und digitaler Bildbearbeitung, die zeigt, wie komplexe Bilder aus einfachen Elementen entstehen können.",
       "materials": "Papier und Stifte, Computer oder Tablets mit Internetverbindung für die Linify-Webanwendung, vorbereitete einfache Bildvorlagen, optional: Drucker für die fertigen Kunstwerke",
       "benefits": "Verständnis für digitale Bildverarbeitung, Visualisierung von Algorithmen, kreatives Denken, Geduld und Genauigkeit, Erkennen von Mustern, Wertschätzung für die Verbindung von Technologie und Kunst",
-      "tags": ["Kunst", "Mathematik", "Kreativität", "Digitales Lernen"],
-      "images": ["linify.png"]
+      "tags": [
+        "Kunst",
+        "Mathematik",
+        "Kreativität",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-014.webp"
+      ]
     },
     {
+      "ref": "WL-124",
+      "id": "00ab12f8-9dcb-5899-9e67-4a2434ee92a7",
+      "legacyIds": [
+        "activity-zeitreise-durch-die-kunstgeschichte-11"
+      ],
       "title": "Zeitreise durch die Kunstgeschichte",
       "description": "Kinder erkunden die wichtigsten Kunststile und Epochen in einer interaktiven Entdeckungsreise. Wir betrachten berühmte Kunstwerke verschiedener Perioden – von prähistorischer Höhlenmalerei über Renaissance, Impressionismus und Kubismus bis hin zu zeitgenössischer Kunst. Zu jedem Stil gibt es kindgerechte Erklärungen und praktische Übungen, bei denen die Kinder selbst im Stil der jeweiligen Epoche kreativ werden. Sie können wie Monet mit Licht und Farbe experimentieren, abstrakte Kunstwerke wie Kandinsky gestalten oder Skulpturen im Stil von Giacometti erschaffen. Die Aktivität vermittelt nicht nur Kunstwissen, sondern fördert auch Offenheit für verschiedene Ausdrucksformen und ein Verständnis dafür, wie Kunst gesellschaftliche Entwicklungen widerspiegelt.",
       "materials": "Bildkarten mit berühmten Kunstwerken, verschiedene Mal- und Bastelutensilien für unterschiedliche Techniken (Wasserfarben, Ölpastellkreiden, Collagematerialien), vereinfachte Zeitleiste der Kunstepochen, kindgerechte Kunstbücher als Inspiration",
       "benefits": "Kulturelles Grundwissen, historisches Verständnis, Wertschätzung verschiedener Kunststile, Erweiterung des eigenen kreativen Ausdrucks, Entwicklung ästhetischen Empfindens, Erkennen von Zusammenhängen zwischen Kunst und Geschichte",
-      "tags": ["Kunst", "Geschichte", "Kreativität"],
-      "images": ["arthistory.jpg"]
+      "tags": [
+        "Kunst",
+        "Geschichte",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-124.webp"
+      ]
     },
     {
+      "ref": "WL-035",
+      "id": "32ad7198-009d-5c37-951b-a89255cd149f",
+      "legacyIds": [
+        "activity-gemeinsames-singen-12"
+      ],
       "title": "Gemeinsames Singen",
       "description": "Kinder singen Lieder, die SIE lieben (natürlich wenn pädagogisch geeignet sind). Besonders wichtig ist das Verständnis der Liedtexte - das Singen mit Textverständnis ist immer wertvoller als ohne. Wir nehmen uns Zeit, die Bedeutung der Texte zu besprechen. Ich bevorzuge es, in verschiedenen Sprachen zu singen, habe Erfahrung mit Deutsch, Englisch, Polnisch, Italienisch, Französisch und Latein. Wer möchte, kann versuchen, Melodien oder Motive aus Liedern auf den vorhandenen Instrumenten nachzuspielen.",
       "materials": "Selbst erstellte Liedermappen mit einfachen Noten und Texten, Computer mit Internetzugang",
       "benefits": "Rhythmusgefühl, Gemeinschaftserlebnis, sprachliche Entwicklung, Textverständnis, kritisches Denken, musikalisches Grundverständnis, Fremdsprachenerwerb, Entspannung, Erholung, Spaß",
-      "tags": ["Musik", "Sprache", "Mehrsprachigkeit"],
-      "images": ["singen.jpeg"]
+      "tags": [
+        "Musik",
+        "Sprache",
+        "Mehrsprachigkeit"
+      ],
+      "images": [
+        "WL-035.webp"
+      ]
     },
     {
+      "ref": "WL-046",
+      "id": "241421fc-52b4-58d3-9be3-d4de6af0df69",
+      "legacyIds": [
+        "activity-instrumente-spielen-13"
+      ],
       "title": "Instrumente spielen",
       "description": "Kinder lernen Orff-Instrumente zu spielen und einfache Melodien ihrer Lieblingsmusikstücke. Die Arrangements werden entsprechend dem Niveau des Kindes oder der Gruppe angepasst. Der Schwerpunkt liegt auf dem gemeinsamen Musizieren, was sowohl die musikalische Entwicklung als auch soziale Fähigkeiten fördert.",
       "materials": "Orff-Instrumente, vereinfachte Notenblätter",
@@ -140,97 +281,230 @@
         "Teamarbeit",
         "Konzentration"
       ],
-      "images": ["orff.jpg"]
+      "images": [
+        "WL-046.webp"
+      ]
     },
     {
+      "ref": "WL-063",
+      "id": "4ac4c7c8-ef95-5ba9-9026-a1308b3a3507",
+      "legacyIds": [
+        "activity-lieblingsmusik-analysieren-14"
+      ],
       "title": "Lieblingsmusik analysieren",
       "description": "Anhören und Analysieren der Lieblingsmusik der Kinder. Wir untersuchen verschiedene Aspekte: verwendete Instrumente, Musiknoten, Visualisierungen Piano-Roll, falls vorhanden, Entstehungsjahr, Schöpfer/Komponist, Band/Kapelle, Epoche, Genre, Gattung, Stil, Metrum, charakteristische Merkmale, Textbedeutung und Struktur (Intro, Verse, Chorus, Bridge, Outro, Solo), Tonspektrum... Die Analyse wird altersgerecht und spielerisch gestaltet, um Kinder für die vielfältigen Details in der Musik zu sensibilisieren.",
       "materials": "Musikabspielgeräte, Computer mit Internetzugang für Recherche, Kopfhörer, einfache Analyseschablonen für verschiedene Musikaspekte, Visualisierungen von Musikstrukturen",
       "benefits": "Musikverständnis, Gehörbildung, Harmonie, Musikgeschichte, aktives Zuhören, analytisches Denken, Strukturverständnis, musikalische Bildung, Genrekenntnisse, kulturhistorisches Wissen",
-      "tags": ["Musik", "Analyse", "Digitales Lernen"],
-      "images": ["holst.jpg"]
+      "tags": [
+        "Musik",
+        "Analyse",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-063.webp"
+      ]
     },
     {
+      "ref": "WL-075",
+      "id": "2b22d924-32ae-59be-99ba-a539241efbe5",
+      "legacyIds": [
+        "activity-musikgeschichte-erleben-15"
+      ],
       "title": "Musikgeschichte erleben",
       "description": "Gespräche über verschiedene Musikepochen mit Berücksichtigung der nicht-europäischen Perspektive, Entwicklung eines Verständnisses für die Entwicklung der Musik durch die chronologische Anordnung von Musikwerken. Die Kinder lernen zu erkennen, was für jede Epoche charakteristisch war: bestimmte Genres, Kompositionstechniken, typische Instrumente, wichtige Orte und Persönlichkeiten sowie die zugrunde liegende Philosophie und kulturelle Trends. Musikalische Werke werden mit Notenblättern und Visualisierungen von Klavierrollen vorgestellt. Welche Komponisten wurden mit Wien in Verbindung gebracht? Wo befinden sich die Gräber einiger Komponisten oder mit ihnen verbundene Orte in der Nähe? Welche sind meine Lieblingskomponisten?",
       "materials": "Lehrbücher zur Musikgeschichte, Grammophon, Schallplatten, Computer mit Internetanschluss, Bildkarten mit Komponisten und Instrumenten, Timagio-Software für die Erstellung von Lernmaterialien, Plakate/Anzeigentafeln zur Entwicklung der Musik",
       "benefits": "Kulturelles Verständnis, musikhistorisches Grundwissen, Offenheit für verschiedene Musikstile, Verbindung zur Montessori-Pädagogik, Historisches Bewusstsein",
-      "tags": ["Musik", "Geschichte", "Digitales Lernen"],
-      "images": ["graphicnotation.webp"]
+      "tags": [
+        "Musik",
+        "Geschichte",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-075.webp"
+      ]
     },
     {
+      "ref": "WL-003",
+      "id": "fc0141a8-32d7-56f5-98b0-8f91a1e8143d",
+      "legacyIds": [
+        "activity-alte-medien-entdecken-16"
+      ],
       "title": "Alte Medien entdecken",
       "description": "Die Kinder lernen alte Methoden des Musikhörens kennen und erfahren den Unterschied zwischen analogen und digitalen Medien.",
       "materials": "Plattenspieler, Kassettenrekorder, Walkman, Schallplatten, Kassetten, Vergleich mit digitalen Abspielgeräten",
       "benefits": "Medienkompetenz, technisches Grundverständnis, Wertschätzung analoger Klangqualität",
-      "tags": ["Musik", "Elektronik", "Geschichte"],
-      "images": ["gramophone.avif"]
+      "tags": [
+        "Musik",
+        "Elektronik",
+        "Geschichte"
+      ],
+      "images": [
+        "WL-003.webp"
+      ]
     },
     {
+      "ref": "WL-073",
+      "id": "f58e2580-be89-5305-ab52-0c5945bf1493",
+      "legacyIds": [
+        "activity-musik-aufzeichnen-und-produzieren-17"
+      ],
       "title": "Musik aufzeichnen und produzieren",
       "description": "Kinder lernen die Grundlagen der Musikproduktion mit einfacher DAW-Software (Digital Audio Workstation) und erstellen eigene Musikstücke oder Klangcollagen.",
       "materials": "Computer mit kinderfreundlicher Musiksoftware, einfache Aufnahmegeräte, MIDI-Keyboard",
       "benefits": "Kreativität, technisches Verständnis, Kompositionsgrundlagen, digitale Medienkompetenz",
-      "tags": ["Musik", "Kreativität", "Digitales Lernen", "Experimente"],
-      "images": ["studio.jfif"]
+      "tags": [
+        "Musik",
+        "Kreativität",
+        "Digitales Lernen",
+        "Experimente"
+      ],
+      "images": [
+        "WL-073.webp"
+      ]
     },
     {
+      "ref": "WL-020",
+      "id": "988cac3a-a2fd-5a30-86ed-388aa4b677c3",
+      "legacyIds": [
+        "activity-eigene-musik-verffentlichen-18"
+      ],
       "title": "Eigene Musik veröffentlichen",
       "description": "Children learn how to share their self-created music on platforms such as Soundcloud or YouTube.",
       "materials": "Computer mit Internetzugang, zuvor produzierte Musikstücke, einfache Grafikprogramme für Cover-Designs",
       "benefits": "Stolz auf eigene Kreationen, Medienkompetenz, Verständnis für digitales Publizieren, Urheberrecht",
-      "tags": ["Musik", "Präsentation", "Kreativität"],
-      "images": ["meinmusik.jpg"]
+      "tags": [
+        "Musik",
+        "Präsentation",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-020.webp"
+      ]
     },
     {
+      "ref": "WL-053",
+      "id": "160db2ca-c01f-5929-a249-bcca3732a2b4",
+      "legacyIds": [
+        "activity-ki-musikgeneratoren-erkunden-19"
+      ],
       "title": "KI-Musikgeneratoren erkunden",
       "description": "Kinder lernen, wie man Prompts für KI-Musikgeneratoren erstellt und entdecken Musikstrukturen (Chorus, Verse, Bridge, Solo) sowie verschiedene Musikstile und -genres.",
       "materials": "Kindersichere KI-Musikgeneratoren, Arbeitsblätter zu Musikstrukturen, Hörbeispiele verschiedener Musikstile",
       "benefits": "Kreativität, musikalisches Grundverständnis, kritischer Umgang mit KI, Medienkompetenz",
-      "tags": ["Musik", "KI", "Kreativität", "Digitales Lernen", "Analyse"],
-      "images": ["suno.jfif"]
+      "tags": [
+        "Musik",
+        "KI",
+        "Kreativität",
+        "Digitales Lernen",
+        "Analyse"
+      ],
+      "images": [
+        "WL-053.webp"
+      ]
     },
     {
+      "ref": "WL-088",
+      "id": "7f0fc86e-4599-5d87-abae-f8067580990d",
+      "legacyIds": [
+        "activity-rhythmusgefhl-spielerisch-entwickeln-20"
+      ],
       "title": "Rhythmusgefühl spielerisch entwickeln",
       "description": "Diese Aktivität hilft Kindern, die Instrumente spielen möchten, aber noch Schwierigkeiten mit dem Rhythmusgefühl haben. Wir beginnen mit rhythmischen Gedichten und Sprechversen, die wir gemeinsam sprechen und mit Körperpercussion (Klatschen, Stampfen, Schnipsen) begleiten. Zur Unterstützung setzen wir kindgerechte Metronom-Apps ein, die mit visuellen Effekten das Taktgefühl stärken. Schrittweise führen wir einfache Rhythmusinstrumente wie Klanghölzer, Trommeln oder Rasseln ein, mit denen die bereits vertrauten Sprechrhythmen begleitet werden. Die Übungen werden langsam komplexer und führen die Kinder behutsam an ein sicheres Rhythmusgefühl heran. Die Metronom-App wird dabei zunehmend differenzierter eingesetzt, von einfachen Grundschlägen bis hin zu komplexeren Taktarten. So entsteht eine natürliche Brücke zum Instrumentalspiel, da die Kinder Rhythmen erst sprachlich und körperlich verinnerlichen, bevor sie diese auf Instrumente übertragen.",
       "materials": "Rhythmische Gedichte und Sprechverse, einfache Percussion-Instrumente (Klanghölzer, Trommeln, Rasseln), bildhafte Rhythmusnotationen für Kinder, Tablets oder Smartphones mit kindgerechten Metronom-Apps, Audio-Aufnahmen zum Mitspielen, Notizblätter zum Festhalten eigener Rhythmen",
       "benefits": "Entwicklung von Rhythmusgefühl, musikalisches Grundverständnis, Koordination, Konzentration, musikalisches Selbstvertrauen, sprachliche Entwicklung, Vorbereitung auf das Instrumentalspiel, Erfolgserlebnisse durch schrittweisen Aufbau",
-      "tags": ["Musik", "Rhythmus", "Sprache"],
-      "images": ["rhythm_training.jpg"]
+      "tags": [
+        "Musik",
+        "Rhythmus",
+        "Sprache"
+      ],
+      "images": [
+        "WL-088.webp"
+      ]
     },
     {
+      "ref": "WL-087",
+      "id": "e10a07d6-f018-53db-85cb-c98a5f060239",
+      "legacyIds": [
+        "activity-rhythmen-berall-entdecken-21"
+      ],
       "title": "Rhythmen überall entdecken",
       "description": "Diese Aktivität eröffnet Kindern ein tieferes Verständnis für Rhythmus als universelles Phänomen. Wir beginnen mit der grundlegenden Frage: Was ist eigentlich ein Rhythmus? Dann erforschen wir, wo Rhythmen überall zu finden sind: Im eigenen Körper (Herzschlag, Atmung), in der Natur (Gezeiten, Jahreszeiten, Tag-Nacht-Wechsel), in Bewegungen (Gehen, Laufen, Marschieren, Tanzen), im Kosmos (Planetenbewegungen), in der Arbeitswelt (Hämmern, Schnitzel klopfen - inspiriert von der berühmten Szene aus dem polnischen Film 'Sonata') und in Maschinen. Wir hören uns Beispiele an, wie Künstler Alltagsrhythmen in Musik umgesetzt haben: Das Ticken der Uhr in Pink Floyds 'Time' oder den Herzschlag im Stück 'Hearth' vom Motion Trio. Durch verschiedene interaktive Stationen können die Kinder Rhythmen hören, sehen, fühlen und selbst erzeugen. Wir diskutieren auch die spannende Frage: Kann Musik ohne Rhythmus existieren? Diese Entdeckungsreise sensibilisiert die Kinder für die rhythmischen Muster, die unser Leben durchziehen, und schafft eine Verbindung zwischen Musik, Naturwissenschaft und Alltagserfahrungen.",
       "materials": "Stethoskope zum Hören des Herzschlags, Metronome und Pendel zur Visualisierung rhythmischer Bewegung, verschiedene Alltagsgegenstände zum Erzeugen von Rhythmen (Töpfe, Löffel, etc.), Aufnahmen von Naturgeräuschen, kurze Videoausschnitte aus dem Film 'Sonata' (Schnitzel-Klopf-Szene), Musikbeispiele (Pink Floyds 'Time', Motion Trios 'Hearth'), Planetenmodell, Aufnahmen experimenteller Musik ohne klaren Rhythmus",
       "benefits": "Umfassendes Verständnis für Rhythmus, Verbindung zwischen Musik und anderen Lebensbereichen, Sensibilisierung für rhythmische Muster in der Umwelt, kulturelles Wissen, interdisziplinäres Denken zwischen Musik, Naturwissenschaft und Alltag, tieferes Musikverständnis",
-      "tags": ["Musik", "Natur", "Interdisziplinär"],
-      "images": ["rhythm.webp"]
+      "tags": [
+        "Musik",
+        "Natur",
+        "Interdisziplinär"
+      ],
+      "images": [
+        "WL-087.webp"
+      ]
     },
     {
+      "ref": "WL-049",
+      "id": "76e50fc0-9616-50ea-9626-729af6ee343a",
+      "legacyIds": [
+        "activity-ki-verantwortungsvoll-nutzen-22"
+      ],
       "title": "KI verantwortungsvoll nutzen",
       "description": "Mit dem Roboter schriftlich und mündlich sprechen: Fragen stellen, Befehle geben, Geschichten erzählen, ihn bitten, einen Geschichtenplan zu schreiben und eine Geschichte auf der Grundlage des Plans zu erstellen, ein Bild erstellen, testen, ob der Roboter lesen kann, testen, was der Roboter sehen kann, testen, ob der Roboter Aufgaben lösen kann, testen, ob der Roboter verschiedene Sprachen kennt, im Internet nach Informationen suchen.... Warnen Sie die Kinder davor, sich vollständig auf das zu verlassen, was der Roboter sagt, denn er könnte falsch liegen oder sogar Dinge erfinden. Beantwortung von Fragen: Ist der Roboter perfekt? Welche Schwächen hat er? Was kann er gut, was kann er durchschnittlich und was kann er schlecht? Wer trägt die Verantwortung für die Nutzung der vom Roboter erstellten Inhalte? Über die Zukunft nachdenken: Wie wird die Welt in 5, 15, 50, 100 Jahren aussehen? ",
       "materials": "PC, Smartphones, Diskussionskarten",
       "benefits": "Grundlegende Medienkompetenz, kritisches Denken, ethisches Grundverständnis, kreative Nutzung neuer Technologien",
-      "tags": ["KI", "Ethik", "Kritisches Denken"],
-      "images": ["robot.jpeg"]
+      "tags": [
+        "KI",
+        "Ethik",
+        "Kritisches Denken"
+      ],
+      "images": [
+        "WL-049.webp"
+      ]
     },
     {
+      "ref": "WL-067",
+      "id": "457c2515-bccf-57e3-867c-48bc2b20caec",
+      "legacyIds": [
+        "activity-mehrsprachige-stze-mit-ki-23"
+      ],
       "title": "Mehrsprachige Sätze mit KI",
       "description": "Kinder lernen, wie sie mithilfe von KI-Tools einen Satz in verschiedene Sprachen übersetzen können. Gleichbedeutende Wörter in verschiedenen Sprachen werden mit denselben Farben markiert, um Sprachstrukturen zu verdeutlichen.",
       "materials": "Kinderfreundliche KI-Übersetzungstools, farbige Stifte, Arbeitsblätter für mehrsprachige Sätze, Sprachkarten",
       "benefits": "Sprachbewusstsein, interkulturelles Verständnis, Sprachvergleich, Kennenlernen verschiedener Sprachfamilien",
-      "tags": ["Sprache", "KI", "Interkulturelles Lernen"],
-      "images": ["mehrsprachigkeit.jpg"]
+      "tags": [
+        "Sprache",
+        "KI",
+        "Interkulturelles Lernen"
+      ],
+      "images": [
+        "WL-067.webp"
+      ]
     },
     {
+      "ref": "WL-093",
+      "id": "d4c2ad24-71c7-5a6b-87b7-bcbe27767793",
+      "legacyIds": [
+        "activity-schachspiel-schritt-fr-schritt-24"
+      ],
       "title": "Schachspiel Schritt für Schritt",
       "description": "Kinder lernen die Grundregeln des Schachs mithilfe einer App kennen. Nach Beherrschung der digitalen Version wird zum echten Schachspiel übergegangen.",
       "materials": "Tablets mit kindgerechter Schach-Lern-App, echte Schachbretter und -figuren, einfache Strategiekarten",
       "benefits": "Logisches Denken, Konzentration, strategisches Planen, Verbindung von digitalem und analogem Spiel",
-      "tags": ["Logisches Denken", "Strategie", "Konzentration", "Spiel", "Digitales Lernen"],
-      "images": ["chess.jpg"]
+      "tags": [
+        "Logisches Denken",
+        "Strategie",
+        "Konzentration",
+        "Spiel",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-093.webp"
+      ]
     },
     {
+      "ref": "WL-100",
+      "id": "36d9d440-cca4-56ca-ae84-8c628ccbcb5b",
+      "legacyIds": [
+        "activity-scratch-programmierung-25"
+      ],
       "title": "Scratch-Programmierung",
       "description": "Einführung in Scratch mit einfachen Projekten wie Animationen und interaktiven Geschichten.",
       "materials": "Computer mit Scratch, vorbereitete Beispielprojekte, Schritt-für-Schritt-Anleitungen",
@@ -241,105 +515,253 @@
         "Kreativität",
         "Digitales Lernen"
       ],
-      "images": ["scratch.jpg"]
+      "images": [
+        "WL-100.webp"
+      ]
     },
     {
+      "ref": "WL-121",
+      "id": "233bbcec-984c-5d06-bda3-b0997670de33",
+      "legacyIds": [
+        "activity-wonderlynx-projektbeteiligung-26",
+        "activity-wonderlynx-projektbeteiligung-50"
+      ],
       "title": "WonderLynx-Projektbeteiligung",
       "description": "Kinder lernen, wie eine App entsteht, und beteiligen sich am Entwicklungsprozess durch Testen und Feedback zu einem kindgerechten digitalen Katalog für pädagogische Ressourcen. Der Katalog würde online verfügbar sein. Es würde verschiedene Links zu pädagogischen Ideen, Büchern, Filmen, Musik und Websites enthalten: ....  Es könnte leicht nach Kategorien, Schlagwörtern und der Art des Links gefiltert werden. Die ersten Zeilen des Codes sind bereits geschrieben worden. Das Repository ist hier zu finden: https://github.com/rudolphreti/WonderLynx",
       "materials": "Computer, vereinfachte Testumgebung, bildbasierte Feedback-Formulare, einfache Erklärungen zum App-Entwicklungsprozess",
       "benefits": "Partizipation, Feedback-Fähigkeit, Umgang mit digitalen Ressourcen, Verständnis für Technikentwicklung, Verantwortungsbewusstsein",
-      "tags": ["Digitales Lernen", "Teamarbeit"],
-      "images": ["wonderlynx.jpeg"]
+      "tags": [
+        "Digitales Lernen",
+        "Teamarbeit",
+        "Projektarbeit",
+        "Kreativität",
+        "IT",
+        "Programmieren",
+        "Produktentwicklung"
+      ],
+      "images": [
+        "WL-121.webp"
+      ]
     },
     {
+      "ref": "WL-037",
+      "id": "679d5a07-568c-5dfe-84de-433a2adb2034",
+      "legacyIds": [
+        "activity-gestaltung-von-lesematerialien-mit-timagio-27"
+      ],
       "title": "Gestaltung von Lesematerialien mit Timagio",
       "description": "Kinder lernen die Grundfunktionen der Timagio-Software kennen und gestalten unter Anleitung eigene Lesematerialien.",
       "materials": "Computer mit Internezugriff, vorbereitete Bildauswahl, Drucker",
       "benefits": "Digitale Grundkompetenz, Sprachentwicklung, Kreativität, Erfolgserlebnisse",
-      "tags": ["Digitales Lernen", "Lesen", "Kreativität", "Montessori"],
-      "images": ["timagio.png"]
+      "tags": [
+        "Digitales Lernen",
+        "Lesen",
+        "Kreativität",
+        "Montessori"
+      ],
+      "images": [
+        "WL-037.webp"
+      ]
     },
     {
+      "ref": "WL-018",
+      "id": "8ce57fab-d09f-510e-84fd-bc8508cd558d",
+      "legacyIds": [
+        "activity-die-schnheit-der-mathematik-28"
+      ],
       "title": "Die Schönheit der Mathematik",
       "description": "Dieses Wissen soll Kindern die Schönheit der Welt der Zahlen zeigen und sie zu eigenen Entdeckungen anregen. Wir lernen über den Goldenen Schnitt, die Familie der goldenen Reihen einschließlich der berühmten Fibonacci- und Lucas-Zahlen die unheimlichen Zusammenhänge mit anderen mathematischen. Wir untersuchen Fraktale, Primzahlen und die besondere Bedeutung hexagonaler Strukturen (Bienenwaben, eine große Flecke auf dem Saturn). Wir suchen nach Verbindungen zwischen Mathematik und verschiedenen Bereiche wie Natur, Kunst, Technoligie, Physik... Wir unterstützen die Kreativität unserer Forschung mit Hilfe von Tabellenkalkulationen, Programmierung und großen KI-Sprachmodellen.",
       "materials": "Bücher, Computer mit Internetanschluss",
       "benefits": "Entwicklung von analytischem und kreativem Denken, Lernen durch Neugierde und Staunen, IT-Kompetenz, interdisziplinäres Denken",
-      "tags": ["Mathematik", "Forschung", "Interdisziplinär", "Kreativität"],
-      "images": ["pyramide.jpg"]
+      "tags": [
+        "Mathematik",
+        "Forschung",
+        "Interdisziplinär",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-018.webp"
+      ]
     },
     {
+      "ref": "WL-025",
+      "id": "4772c391-8eeb-50d5-996c-1f00ee8ae4ec",
+      "legacyIds": [
+        "activity-excel-29"
+      ],
       "title": "Excel",
       "description": "Sehr einfache Einführung in Tabellenkalkulation mit grundlegenden Operationen und kindgerechten Beispielen.",
       "materials": "Computer mit Tabellenkalkulation-Tool",
       "benefits": "Grundlegendes Zahlenverständnis, erste Erfahrung mit Datenvisualisierung, praktische Anwendung von einfachen Rechenoperationen",
-      "tags": ["Mathematik", "Digitales Lernen", "Datenvisualisierung"],
-      "images": ["excel.jpg"]
+      "tags": [
+        "Mathematik",
+        "Digitales Lernen",
+        "Datenvisualisierung"
+      ],
+      "images": [
+        "WL-025.webp"
+      ]
     },
     {
+      "ref": "WL-113",
+      "id": "8e543e9f-0d4f-5901-95da-a8bb18a6738e",
+      "legacyIds": [
+        "activity-vier-farben-theorem-erforschen-30"
+      ],
       "title": "Vier-Farben-Theorem erforschen",
       "description": "Kinder lernen spielerisch das Vier-Farben-Theorem kennen: Jede Landkarte kann mit nur vier Farben so eingefärbt werden, dass keine angrenzenden Regionen die gleiche Farbe haben. Wir erstellen zusammen einfache Landkarten auf Papier und versuchen, sie korrekt einzufärben. Anschließend können wir eine interaktive App nutzen, um komplexere Karten zu färben und das Theorem zu testen. Diese Aktivität verbindet Mathematik, Geografie und Kunst auf eine unterhaltsame Weise.",
       "materials": "Großformatiges Papier, bunte Stifte oder Marker in vier Farben, selbst entwickelte oder vorbereitete Kartenskizzen, Tablet oder Computer mit Vier-Farben-App, Weltkarte oder Atlanten als Inspiration",
       "benefits": "Logisches Denken, räumliches Vorstellungsvermögen, Problemlösungskompetenz, Grundverständnis mathematischer Konzepte, Farberkennung und -unterscheidung, Konzentration, Geduld, Verknüpfung von Mathematik mit realen Anwendungen",
-      "tags": ["Mathematik", "Geografie", "Kunst", "Digitales Lernen"],
-      "images": ["4color.png"]
+      "tags": [
+        "Mathematik",
+        "Geografie",
+        "Kunst",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-113.webp"
+      ]
     },
     {
+      "ref": "WL-060",
+      "id": "a1ebb90c-8ffb-5ab9-920c-cd45ce0f90c2",
+      "legacyIds": [
+        "activity-kreative-mathematik-uhren-gestalten-31"
+      ],
       "title": "Kreative Mathematik-Uhren gestalten",
       "description": "Kinder entwerfen ihre eigenen kreativen Zifferblätter, bei denen die Zahlen 1-12 durch verschiedene mathematische Ausdrücke ersetzt werden. Je nach Alter und mathematischem Verständnis werden unterschiedliche Konzepte erkundet.",
       "materials": "Uhren-Vorlagen aus Karton, Stifte und Bastelmaterialien, Arbeitsblätter mit mathematischen Ausdrücken für verschiedene Schwierigkeitsgrade, Tablets oder Computer mit kindgerechter Programmierumgebung für digitale Uhren, Beispiele verschiedener Zahlensysteme, Taschenrechner für komplexere Berechnungen",
       "benefits": "Kreative Auseinandersetzung mit mathematischen Ausdrücken, Verständnis für verschiedene mathematische Operationen und Konstanten (wie π und e), Kennenlernen verschiedener Zahlensysteme, interdisziplinäres Denken zwischen Mathematik, Kunst und Programmierung, spielerischer Umgang mit abstrakten mathematischen Konzepten, Förderung mathematischer Neugier und Entdeckergeist",
-      "tags": ["Mathematik", "Kreativität", "Basteln"],
-      "images": ["4uhr.jpg"]
+      "tags": [
+        "Mathematik",
+        "Kreativität",
+        "Basteln"
+      ],
+      "images": [
+        "WL-060.webp"
+      ]
     },
     {
+      "ref": "WL-002",
+      "id": "fa470d2f-dae8-5027-b0ed-abe88f53df02",
+      "legacyIds": [
+        "activity-algorithmische-kunst-erschaffen-32"
+      ],
       "title": "Algorithmische Kunst erschaffen",
       "description": "Kinder entdecken die faszinierende Verbindung zwischen Mathematik, Programmierung und Kunst. Sie lernen, wie einfache Regeln und Algorithmen zu komplexen, schönen visuellen Mustern führen können. Die Aktivität beginnt mit analogen Übungen, bei denen die Kinder einfachen 'Zeichenalgorithmen' folgen (z.B. 'Zeichne eine Linie, drehe dich um 45 Grad, zeichne eine kürzere Linie...'). Anschließend werden diese Konzepte in Scratch oder ähnlichen visuellen Programmierumgebungen umgesetzt, um generative Kunstwerke zu erstellen. Wir experimentieren mit Fraktalen (z.B. Koch-Schneeflocke, Sierpinski-Dreiecke), L-Systemen, Rekursion und Zufallsvariablen. Die Kinder können ihre eigenen Algorithmen entwickeln und Parameter verändern, um einzigartige Kunstwerke zu schaffen, die sie als Druck oder digitale Galerie präsentieren können.",
       "materials": "Papier und Stifte, Lineale und Winkelmesser, Computer oder Tablets mit Scratch oder ähnlicher kindgerechter Programmierumgebung, vorgefertigte Beispiel-Algorithmen für verschiedene Schwierigkeitsgrade, Drucker für Ausdrucke der digitalen Kunstwerke, Inspirationsbilder algorithmischer Kunst",
       "benefits": "Verständnis grundlegender Programmierkonzepte, mathematisches Denken (Geometrie, Muster, Rekursion), Kreativität, logisches Denken, ästhetisches Empfinden, Verknüpfung zwischen MINT-Fächern und Kunst, algorithmisches Denken, Präzision und Sorgfalt, Experimentierfreude, Erfahrung mit digitalen Werkzeugen, Motivationssteigerung durch visuelle Erfolgserlebnisse",
-      "tags": ["Programmieren", "Kunst", "Mathematik", "Logisches Denken", "Experimente", "Selbstausdruck", "Digitales Lernen", "Interdisziplinär"],
-      "images": ["engel.jpg"]
+      "tags": [
+        "Programmieren",
+        "Kunst",
+        "Mathematik",
+        "Logisches Denken",
+        "Experimente",
+        "Selbstausdruck",
+        "Digitales Lernen",
+        "Interdisziplinär"
+      ],
+      "images": [
+        "WL-002.webp"
+      ]
     },
     {
+      "ref": "WL-047",
+      "id": "fd3dcc3e-fba8-5b6c-a71d-826e3b43772f",
+      "legacyIds": [
+        "activity-internationale-kchenwerkstatt-33"
+      ],
       "title": "Internationale Küchenwerkstatt",
       "description": "Kinder bereiten einfache internationale Gerichte zu und lernen dabei über verschiedene Kulturen und ihre Essgewohnheiten. Besondere Rezeptideen: Mayonnaise, polnischer Gemüsesalat, verschiedene Sandwiches, Palatschinken ohne Milch (nur mit Wasser), Kaiserschmarrn...",
       "materials": "Kindersichere Küchenutensilien, bildgestützte Rezeptkarten, vorbereitete Zutaten, Dekoriermaterialien für Teller",
       "benefits": "Grundlegende Kochfertigkeiten, kulturelles Verständnis, Sinneserfahrung, Selbständigkeit, ästhetische Präsentation",
-      "tags": ["Kochen", "Selbständigkeit"],
-      "images": ["salatka.jpg"]
+      "tags": [
+        "Kochen",
+        "Selbständigkeit"
+      ],
+      "images": [
+        "WL-047.webp"
+      ]
     },
     {
+      "ref": "WL-115",
+      "id": "8f6b2c5e-9571-55ab-94c6-c22d05b2c96d",
+      "legacyIds": [
+        "activity-vom-samen-zum-teller-34"
+      ],
       "title": "Vom Samen zum Teller",
       "description": "Gartenprojekt mit schnellwachsenden Pflanzen und einfachen Zubereitungsmöglichkeiten.",
       "materials": "Kindgerechte Gartengeräte, robuste Pflanzen mit kurzer Wachstumszeit, einfache Rezepte",
       "benefits": "Naturverständnis, Verantwortungsbewusstsein, Geduld, Wertschätzung für Lebensmittel",
-      "tags": ["Natur", "Kochen", "Forschung", "Experimente"],
-      "images": ["garten.jpg"]
+      "tags": [
+        "Natur",
+        "Kochen",
+        "Forschung",
+        "Experimente"
+      ],
+      "images": [
+        "WL-115.webp"
+      ]
     },
     {
+      "ref": "WL-108",
+      "id": "4e5e6342-30e9-51dc-8786-1e443cf14a7b",
+      "legacyIds": [
+        "activity-tiefes-atmen-35"
+      ],
       "title": "Tiefes Atmen",
       "description": "Tiefes Atmen als Technik zur Entspannung und zum Stressabbau.",
       "materials": "Kindgerechte Entspannungsgeschichten, weiche Matten, Sandsäckchen, ruhige Musik",
       "benefits": "Stressregulation, Konzentrationsfähigkeit, Körperwahrnehmung, Ruhekompetenz",
-      "tags": ["Entspannung", "Psychologie"],
-      "images": ["relax.jpeg"]
+      "tags": [
+        "Entspannung",
+        "Psychologie"
+      ],
+      "images": [
+        "WL-108.webp"
+      ]
     },
     {
+      "ref": "WL-102",
+      "id": "4607b229-c70b-52d3-bd1e-fca61ab8082f",
+      "legacyIds": [
+        "activity-sichere-fitness-fr-kinder-36"
+      ],
       "title": "Sichere Fitness für Kinder",
       "description": "Altersgerechte Kraft- und Koordinationsübungen mit Fokus auf korrekter Ausführung und Spaß.",
       "materials": "Leichte, kindgerechte Trainingsgeräte, Übungskarten mit Bildern, motivierende Spiele",
       "benefits": "Körperkraft, richtige Körperhaltung, Bewegungsfreude, Gesundheitsbewusstsein",
-      "tags": ["Bewegung", "Gesundheit"],
-      "images": ["fitness.webp"]
+      "tags": [
+        "Bewegung",
+        "Gesundheit"
+      ],
+      "images": [
+        "WL-102.webp"
+      ]
     },
     {
+      "ref": "WL-103",
+      "id": "82f93c07-5596-55e1-b28c-22c0cf9f806e",
+      "legacyIds": [
+        "activity-spielerisches-schwertkampftraining-37"
+      ],
       "title": "Spielerisches Schwertkampftraining",
       "description": "Training mit selbstgebauten, weichen Schwertern, Fokus auf Regeln, Respekt und kontrollierte Bewegungen.",
       "materials": "Kindersichere weiche Schwerter aus Schaumstoff, einfache Regelplakate, Sicherheitsausrüstung",
       "benefits": "Koordination, Reaktionsfähigkeit, Regelverständnis, sportliches Fairplay",
-      "tags": ["Bewegung"],
-      "images": ["spongeswords.jpg"]
+      "tags": [
+        "Bewegung"
+      ],
+      "images": [
+        "WL-103.webp"
+      ]
     },
     {
+      "ref": "WL-086",
+      "id": "0d170be5-1cb4-5b5d-be56-cd930069d783",
+      "legacyIds": [
+        "activity-reiseberichte-und-kulturaustausch-38"
+      ],
       "title": "Reiseberichte und Kulturaustausch",
       "description": "Kinder berichten von eigenen Reiseerfahrungen oder ihrer Herkunftskultur in einem altersgerechten Format.",
       "materials": "Einfache Präsentationsvorlagen, Reisefotos, Landkarten zum Markieren",
@@ -350,17 +772,33 @@
         "Geografie",
         "Interkulturelles Lernen"
       ],
-      "images": ["travels.jpg"]
+      "images": [
+        "WL-086.webp"
+      ]
     },
     {
+      "ref": "WL-029",
+      "id": "8f57e9d2-9d0b-5220-9e4c-c6eac07c33b1",
+      "legacyIds": [
+        "activity-fragenbox-39"
+      ],
       "title": "Fragenbox",
       "description": "Format für Kinderfragen zu allen Themen, die gemeinsam erforscht und kindgerecht beantwortet werden.",
       "materials": "Gestaltete Fragenbox, Karteikarten, kindgerechte Sachbücher und Nachschlagewerke",
       "benefits": "Neugier, Forschungsgeist, Formulieren von Fragen, gemeinschaftliches Lernen",
-      "tags": ["Kommunikation"],
-      "images": ["fragen.jpeg"]
+      "tags": [
+        "Kommunikation"
+      ],
+      "images": [
+        "WL-029.webp"
+      ]
     },
     {
+      "ref": "WL-082",
+      "id": "aaef0822-2e64-5149-8a27-b85d3d318945",
+      "legacyIds": [
+        "activity-philosophieren-mit-kindern-40"
+      ],
       "title": "Philosophieren mit Kindern",
       "description": "Gesprächsrunden zu Themen wie Freundschaft, Gerechtigkeit oder Glück mit altersgerechten Denkimpulsen.",
       "materials": "Bilderbücher mit philosophischen Themen, einfache Gesprächsimpulse",
@@ -372,57 +810,129 @@
         "Analyse",
         "Logisches Denken"
       ],
-      "images": ["philosophie.jpg"]
+      "images": [
+        "WL-082.webp"
+      ]
     },
     {
+      "ref": "WL-118",
+      "id": "9fb75c6f-02e3-51e8-8ace-689444ff6106",
+      "legacyIds": [
+        "activity-wiener-verkehrsnetz-entdecken-41"
+      ],
       "title": "Wiener Verkehrsnetz entdecken",
       "description": "Kinder lernen das Wiener Verkehrsnetz kennen und üben die Benutzung öffentlicher Verkehrsmittel. Sie verstehen Fahrpläne, Liniennetze und die Navigation durch die Stadt. Wichtig ist das Verständnis für den Unterschied zwischen octilinearen (schematischen) Netzplänen und geografisch korrekten Karten, damit Kinder nicht denken, dass die vereinfachten U-Bahn-Pläne die echte Stadtgeographie darstellen. U-Bahn-Karten werden ausgedruckt und mit entsprechenden Farben angemalt. Kinder üben, wichtige Stationen zu identifizieren, von A nach B zu fahren und lernen Sicherheitsregeln für die Nutzung öffentlicher Verkehrsmittel kennen.",
       "materials": "Vereinfachte Wiener Verkehrsnetzpläne (octilineare Darstellung), geografisch korrekte Stadtpläne mit U-Bahn-Linien, U-Bahn-Karten zum Ausmalen, Buntstifte in den Farben der U-Bahn-Linien (U1-rot, U2-lila, U3-orange, U4-grün, U5-türkis, U6-braun), Aufgabenkarten mit Bildern, Spielfiguren für Simulationen, Tablet/Computer für Wien Mobil App, Sicherheitsregeln-Bildkarten",
       "benefits": "Räumliche Orientierung, logisches Denken, praktische Anwendung von Entfernungen und Zeiten, Selbständigkeit im Alltag, Verkehrssicherheit, Medienkompetenz durch App-Nutzung, Verständnis für schematische und geografische Kartendarstellungen (Octilineare Kartierung versus geografisch korrekte Darstellung)",
-      "tags": ["Orientierung", "Selbständigkeit", "Digitales Lernen"],
-      "images": ["ubahn.jpg"]
+      "tags": [
+        "Orientierung",
+        "Selbständigkeit",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-118.webp"
+      ]
     },
     {
+      "ref": "WL-042",
+      "id": "be12fd83-e2ed-59de-ad35-a4b87d92473c",
+      "legacyIds": [
+        "activity-grundlagen-des-investierens-42"
+      ],
       "title": "Grundlagen des Investierens",
       "description": "Vereinfachte Einführung in grundlegende Anlagekonzepte: Sparen, Inflation, Kaufkraft, Fiat-Währung, Vermögen, Erbschaft, Immobilien, Edelmetalle, Rohstoffe, Börse, Wertpapiere, Steuern (Einkommen, Mehrwertsteuer, Kapitalgewinne), Steuerberatung, Risikovermeidung, Investieren vs. Glücksspiel, Halten vs. kurzfristiger Handel, Bitcoin.... Präsentation von Silber- und Goldbarrenmünzen, Charts, Investitionsanwendungen...  Was würde ich tun, wenn ich plötzlich 500K, 1M, 2M, 10M Euro bekäme? Geschichten von Unternehmern und Investoren, Höhen und Tiefen? Wer gewinnt in diesem Spiel?",
       "materials": "Altersgerechte Grafiken, Spielgeld, einfache Wirtschaftsspiele, Zeichentrickfilme (z. B. DuckTales)",
       "benefits": "Wirtschaftliches Grundverständnis, verantwortungsvoller Umgang mit Geld, Grundlagen des langfristigen Denkens",
-      "tags": ["Finanzen", "Digitales Lernen", "Strategie", "Psychologie"],
-      "images": ["scrooge.jpg"]
+      "tags": [
+        "Finanzen",
+        "Digitales Lernen",
+        "Strategie",
+        "Psychologie"
+      ],
+      "images": [
+        "WL-042.webp"
+      ]
     },
     {
+      "ref": "WL-116",
+      "id": "d8a52f84-7e18-562f-8f3b-0a46d3ac72d7",
+      "legacyIds": [
+        "activity-was-wrde-ich-mit-1-million-euro-machen-43"
+      ],
       "title": "Was würde ich mit 1 Million Euro machen?",
       "description": "Diese Aktivität regt Kinder zum Nachdenken über den Wert von Geld, finanzielle Bildung und verantwortungsvollen Umgang mit Reichtum an. Wir starten mit einer anschaulichen Darstellung, was 1 Million Euro konkret bedeutet (z.B. wie hoch ein Stapel aus 1 Million 1-Euro-Münzen wäre). Dann diskutieren wir, was man damit kaufen könnte und vergleichen verschiedene Dinge wie Häuser, Autos oder wohltätige Projekte. Die Kinder erfahren auch, wie man ehrlich zu solch einem Vermögen kommen kann (Arbeit, Unternehmen gründen, Erfindungen) und warum schnelle Reichtumspläne oft nicht funktionieren. Wir sprechen über Konzepte wie Inflation (warum Geld mit der Zeit weniger wert wird) und Investitionen (wie Geld für die Zukunft arbeiten kann). Anhand von realen Geschichten lernen die Kinder, warum viele Lottogewinner ihr Geld wieder verlieren und welche Fallen bei plötzlichem Reichtum lauern. Die Aktivität schließt mit einem kreativen Projekt, bei dem die Kinder ihre eigenen durchdachten Pläne für 1 Million Euro entwickeln und präsentieren.",
       "materials": "Anschauungsmaterial für große Zahlen (Bilder, Videos), Spielgeld, Kataloge und Preislisten verschiedener Waren und Dienstleistungen, altersgerechte Fallbeispiele von klugen und unüberlegten finanziellen Entscheidungen, Bastelmaterial für die Gestaltung von Zukunftsplänen",
       "benefits": "Finanzielle Grundbildung, Werteverständnis, kritisches Denken, langfristiges Planen, Unterscheidung zwischen Bedürfnissen und Wünschen, realistische Einschätzung von Geldwert, Verständnis wirtschaftlicher Grundkonzepte, Reflexion über persönliche Werte im Umgang mit Geld",
-      "tags": ["Finanzen", "Kreativität", "Kritisches Denken"],
-      "images": ["money.jpg"]
+      "tags": [
+        "Finanzen",
+        "Kreativität",
+        "Kritisches Denken"
+      ],
+      "images": [
+        "WL-116.webp"
+      ]
     },
     {
+      "ref": "WL-038",
+      "id": "b0d457c1-d034-5a40-b371-098c3a699a66",
+      "legacyIds": [
+        "activity-globus-entdeckungen-44"
+      ],
       "title": "Globus-Entdeckungen",
       "description": "Geografische Aktivitäten, bei denen Kinder lernen, Orte auf dem Globus zu finden und grundlegende geografische Konzepte zu verstehen. Es wäre gut, wenn die Kinder Zugang zu zwei Globen hätten: einem administrativen und einem hypsometrischen. Idealerweise sollte der hypsometrische Globus gewölbt sein. Google Maps ist ebenfalls hilfreich. Der Globus auf dem Prater in der Nähe des Planetariums ist erwähnenswert. ",
       "materials": "Kindgerechter Globus, vereinfachte Weltkarten, Bildkarten mit Sehenswürdigkeiten",
       "benefits": "Geografisches Wissen, räumliche Orientierung, globales Bewusstsein",
-      "tags": ["Geografie", "Orientierung", "Digitales Lernen"],
-      "images": ["globus.jpg"]
+      "tags": [
+        "Geografie",
+        "Orientierung",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-038.webp"
+      ]
     },
     {
+      "ref": "WL-007",
+      "id": "399a7b5b-e309-5a38-9d0c-7027cbb931c0",
+      "legacyIds": [
+        "activity-astronomische-apps-erkunden-45"
+      ],
       "title": "Astronomische Apps erkunden",
       "description": "Kinder erforschen den Nachthimmel und das Universum mithilfe einer Vielzahl von Astronomie-Apps und -Software. Sie lernen, Sternbilder und Planeten zu erkennen, virtuelle Reisen durch das Sonnensystem zu unternehmen, Weltraummissionen nachzustellen und Objekte am aktuellen Himmel schnell zu identifizieren. ",
       "materials": "Computer mit installierten Programmen (Stellarium, Celestia, Space Engine), Tablets oder Smartphones mit SkyView-App, vereinfachte Anleitungen mit Bildern, altersgerechte Missionsaufgaben, Sternkarten zum Vergleich",
       "benefits": "Astronomisches Grundwissen, räumliche Orientierung, Zeitverständnis, Medienkompetenz, wissenschaftliches Interesse, Perspektivenwechsel, Verbindung von digitaler und realer Welt",
-      "tags": ["Astronomie", "Digitales Lernen"],
-      "images": ["skyview.jpg"]
+      "tags": [
+        "Astronomie",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-007.webp"
+      ]
     },
     {
+      "ref": "WL-106",
+      "id": "217ea0d0-6eda-58e3-9eb1-7d06e8c6a01a",
+      "legacyIds": [
+        "activity-teamarbeit-mit-kanban-tafeln-46"
+      ],
       "title": "Teamarbeit mit Kanban-Tafeln",
       "description": "Kinder lernen die Grundlagen der Kanban-Methode kennen und erstellen ihre eigene Kanban-Tafel für gemeinsame Projekte. Wir beginnen mit einer einfachen Erklärung, wie Aufgaben in die Kategorien 'Zu erledigen', 'In Arbeit' und 'Erledigt' eingeteilt werden können. Die Kinder gestalten gemeinsam eine große Tafel oder nutzen digitale Tools und planen dann ein konkretes Projekt (z.B. eine kleine Aufführung, Gestaltung eines Spielbereichs oder ein Kochprojekt). Jede Aufgabe wird auf eine Karte geschrieben und alle Teammitglieder können sehen, wer woran arbeitet und wie das Projekt voranschreitet. Die Methode fördert Selbstorganisation, Verantwortungsbewusstsein und hilft Kindern, den Überblick über komplexere Vorhaben zu behalten.",
       "materials": "Große Pinnwand oder Whiteboard, bunte Haftnotizen, Stifte, Magnete oder Pins, alternativ: Tablets mit einfacher Kanban-App, Vorlagen für Aufgabenkarten, Beispiele für verschiedene Projektarten",
       "benefits": "Teamfähigkeit, Projektmanagement-Grundlagen, Selbstorganisation, Visualisierung von Arbeitsabläufen, Verantwortungsbewusstsein, gemeinsames Erfolgserlebnis, Überblick über komplexe Aufgaben, strukturiertes Arbeiten",
-      "tags": ["Teamarbeit", "Projektmanagement"],
-      "images": ["kanban.png"]
+      "tags": [
+        "Teamarbeit",
+        "Projektmanagement"
+      ],
+      "images": [
+        "WL-106.webp"
+      ]
     },
     {
+      "ref": "WL-012",
+      "id": "44bf5b42-9f67-5f71-a20d-ce16e72eea8a",
+      "legacyIds": [
+        "activity-berufe-und-berufungen-erkunden-47"
+      ],
       "title": "Berufe und Berufungen erkunden",
       "description": "Diese Aktivität zielt darauf ab, Kindern die vielfältige Welt der Berufe nahezubringen und ihnen zu helfen, eigene Talente und mögliche Berufswege zu entdecken. In der Gruppe sind zukünftige Ärzte, Unternehmer, Ingenieure, Anwälte und viele andere Berufsgruppen vertreten - der Hort ist ein Raum, wo Kinder ihre spezifischen Begabungen entdecken können. Im Hort sollen verschiedene Materialien zur Berufsorientierung und Begabungsförderung vorhanden sein. Durch interaktive Workshops, Gespräche mit Fachleuten, Rollenspiele und Exkursionen lernen Kinder verschiedene Berufsfelder kennen. Sie erfahren, welche Möglichkeiten es derzeit gibt, welche Prognosen für kommende Jahre existieren und welche Vor- und Nachteile jeder Beruf mit sich bringt. Die Kinder werden ermutigt, mit Menschen in Kontakt zu bleiben, die ihren Traumberuf ausüben. Bei entsprechend großem Interesse können Ausflüge zu beliebten Unternehmen oder Institutionen organisiert werden. Mit der Timagio-App können Berufs-Mappen erstellt werden. Zudem kann ein 'WonderJob'-Katalog mit derselben Engine wie WonderLynx entwickelt werden. Die Kinder sollen Respekt für JEDEN Beruf und jede Berufung lernen; jede ist theoretisch wichtig, aber natürlich können auch verschiedene Pathologien auftreten, über die Kinder ebenfalls lernen können. Besonderer Wert wird auf die Vermittlung gelegt, dass Berufswahl nicht nur eine Frage des Einkommens ist, sondern vor allem der persönlichen Erfüllung und des Beitrags zur Gesellschaft dienen sollte.",
       "materials": "Berufsbildkarten, themenbezogene Bücher, Arbeitsblätter zu verschiedenen Berufen, Berufsbezogene Kostüme und Requisiten für Rollenspiele, Einladungen für Gastredner, Liste lokaler Unternehmen und Institutionen für Besichtigungen, Tablets für Recherchen zu Berufen, Timagio-App für Berufs-Mappen, Konzeptunterlagen für WonderJob-Katalog, verschiedene Berufs-Spiele und Orientierungsmaterialien",
@@ -434,9 +944,16 @@
         "Respekt",
         "Digitales Lernen"
       ],
-      "images": ["berufe.jpeg"]
+      "images": [
+        "WL-012.webp"
+      ]
     },
     {
+      "ref": "WL-036",
+      "id": "ab284684-e182-51c0-86e8-57ac9f6a69a0",
+      "legacyIds": [
+        "activity-gerichtshof-rollenspiel-48"
+      ],
       "title": "Gerichtshof-Rollenspiel",
       "description": "Eine interaktive Aktivität, bei der Kinder verschiedene Rollen in einem Gerichtshof übernehmen und anhand von fertigen Skripten einfache Gerichtsverhandlungen nachspielen. Die Kinder haben Zugang zu altersgerechten Skripten, die sie selbst lesen können. Für Kinder, die noch nicht lesen können, kann der Pädagoge unterstützend eingreifen, jedoch bleibt das Hauptziel, dass die Kinder die verschiedenen Rollen im Gerichtshof kennenlernen: Richter, Staatsanwalt, Verteidiger, Angeklagter, Zeuge, Geschworene und Gerichtsdiener. Sehr wichtig ist, dass der Inhalt nicht zu kriminell oder zu traurig sein darf - er muss altersgerecht gestaltet sein. Die Fälle behandeln daher harmlose Konflikte wie Streitigkeiten über geliehene Gegenstände, kleine Missverständnisse oder leichte Regelverstöße im Schulalltag. Durch das Rollenspiel erfahren die Kinder, welche Aufgaben die einzelnen Personen im Gerichtssaal haben, wie eine Verhandlung abläuft und welche Grundprinzipien unser Rechtssystem prägen. Die Fälle sind kindgerecht aufbereitet und behandeln Themen wie faire Konfliktlösung, Gerechtigkeit und das Abwägen verschiedener Perspektiven. Optional können die Kinder auch eigene kleine Fälle entwickeln und verhandeln.",
       "materials": "Altersgerechte Gerichtshof-Skripte mit harmlosen, kindgerechten Fällen, Rollenkarten mit Beschreibungen der einzelnen Funktionen, einfache Requisiten (Richterhammer, Richterrobe oder schwarzes Tuch, Namensschilder für die verschiedenen Rollen), kindgerechte Erklärungen zum Gerichtssystem, Sitzordnungsplan für den Gerichtssaal, pädagogisch geprüfte Fallbeispiele",
@@ -449,9 +966,16 @@
         "Gesellschaft",
         "Konfliktlösung"
       ],
-      "images": ["gerichtshof.avif"]
+      "images": [
+        "WL-036.webp"
+      ]
     },
     {
+      "ref": "WL-120",
+      "id": "d189d266-4b28-5aa6-aeaa-f232b9a8e1a3",
+      "legacyIds": [
+        "activity-wonderengine-projektentwicklung-49"
+      ],
       "title": "WonderEngine-Projektentwicklung",
       "description": "WonderEngine ist ein Konzept für eine flexible Katalog-Engine, die verschiedene Anwendungsgebiete wie Freizeitideen, Berufe, Experimente, Filme, Bücher oder interessante Orte abdecken kann. In dieser Aktivität entwickeln wir gemeinsam mit den Kindern dieses System weiter. Es baut auf der Grundidee von WonderLynx auf, zielt aber auf die Entwicklung einer universellen Engine ab, nicht auf eine spezifische Implementierung. Die Kinder können eigene Ideen einbringen, die in einer NEUEN IMPLEMENTIERUNG DER ENGINE berücksichtigt werden können. Gute Ideen werden ins Backlog übertragen, und die Kinder können den Entwicklungsprozess beobachten, wie ihre Vorschläge umgesetzt werden. Anschließend können sie die implementierten Funktionen testen und Feedback geben. Dieser Prozess bietet den Kindern Einblick in Softwareentwicklung, agile Methoden und kollaboratives Arbeiten. Sie lernen, wie aus abstrakten Ideen konkrete digitale Produkte entstehen und wie wichtig Nutzer-Feedback für die Produktentwicklung ist.",
       "materials": "Computer oder Tablets für die Ideeneingabe, Whiteboard für Ideensammlung, digitales Kanban-Board zur Visualisierung des Entwicklungsprozesses, Papierprototypen für erste Konzepttests, Testumgebung für die entwickelten Features, einfache Erklärungen zu Software-Entwicklungsprozessen",
@@ -465,49 +989,58 @@
         "Produktentwicklung",
         "Teamarbeit"
       ],
-      "images": ["wonderlynx.jpeg"]
+      "images": [
+        "WL-120.webp"
+      ]
     },
     {
-      "title": "WonderLynx-Projektbeteiligung",
-      "description": "Kinder lernen, wie eine App entsteht, und beteiligen sich am Entwicklungsprozess durch Testen und Feedback zu einem kindgerechten digitalen Katalog für pädagogische Ressourcen. Der Katalog würde online verfügbar sein. Es würde verschiedene Links zu pädagogischen Ideen, Büchern, Filmen, Musik und Websites enthalten: ....  Es könnte leicht nach Kategorien, Schlagwörtern und der Art des Links gefiltert werden. Die ersten Zeilen des Codes sind bereits geschrieben worden. Das Repository ist hier zu finden: https://github.com/rudolphreti/WonderLynx",
-      "materials": "Computer, vereinfachte Testumgebung, bildbasierte Feedback-Formulare, einfache Erklärungen zum App-Entwicklungsprozess",
-      "benefits": "Partizipation, Feedback-Fähigkeit, Umgang mit digitalen Ressourcen, Verständnis für Technikentwicklung, Verantwortungsbewusstsein",
-      "tags": [
-        "Digitales Lernen",
-        "Projektarbeit",
-        "Kreativität",
-        "IT",
-        "Programmieren",
-        "Produktentwicklung",
-        "Teamarbeit"
+      "ref": "WL-045",
+      "id": "1316bda2-6a1f-5ec5-bf1a-f90d82e30a07",
+      "legacyIds": [
+        "activity-ideenbox-51"
       ],
-      "images": ["wonderlynx.jpeg"]
-    },
-    {
       "title": "Ideenbox",
       "description": "Ein einfaches und offenes Format für alle Arten von Ideen, die Kindern in den Sinn kommen. Egal ob es sich um spontane Einfälle, kreative Gedanken, Wünsche, Vorschläge für Aktivitäten oder einfach interessante Gedankenspiele handelt - jede Idee ist willkommen. Die Kinder können ihre Ideen auf Karten notieren und in die Ideenbox einwerfen, ohne dass es einen bestimmten Zweck oder Ziel geben muss. Besonders wichtig: Kinder können auch schreiben, was ihnen nicht gefällt, MÜSSEN dabei aber unbedingt einen Lösungsvorschlag machen. Diese Regel fördert konstruktives Feedback und lösungsorientiertes Denken. In regelmäßigen Abständen werden die Ideen gemeinsam angeschaut und besprochen, wodurch eine wertschätzende Atmosphäre für kreatives Denken entsteht. Manche Ideen können zum Lachen bringen, andere zum Nachdenken anregen, und einige könnten sogar umgesetzt werden, wenn die Gruppe Interesse zeigt. Die Ideenbox steht für die Wertschätzung jedes einzelnen Gedankens und fördert eine Kultur, in der Kinder ihre Gedanken frei teilen und gemeinsam an Verbesserungen arbeiten können.",
       "materials": "Gestaltete Ideenbox, einfache Ideenkarten in verschiedenen Farben (spezielle Format-Karten für Kritik mit Lösungsvorschlag), Stifte, bunte Marker, dekorative Elemente zur Gestaltung der Box, Aushang mit der Regel 'Kritik immer mit Lösungsvorschlag'",
       "benefits": "Kreativität, freies Denken, Ideenfluss fördern, Wertschätzung von Gedanken, Kommunikationsfähigkeit, Selbstausdruck, Gemeinschaftsgefühl, Spaß am Teilen von Ideen, konstruktives Feedback, lösungsorientiertes Denken, Verantwortungsbewusstsein, kritisches Denken",
-      "tags": ["Kreativität", "Kommunikation", "Kritisches Denken"],
-      "images": ["ideen.png"]
+      "tags": [
+        "Kreativität",
+        "Kommunikation",
+        "Kritisches Denken"
+      ],
+      "images": [
+        "WL-045.webp"
+      ]
     },
     {
+      "ref": "WL-068",
+      "id": "46fa07d7-4719-5535-b258-991374f99b75",
+      "legacyIds": [
+        "activity-mensch--und-tier-anatomie-entdecken-52"
+      ],
       "title": "Mensch- und Tier-Anatomie entdecken",
       "description": "Diese Aktivität führt Kinder spielerisch in die faszinierende Welt der menschlichen und tierischen Anatomie ein. Anhand altersgerechter Bücher, physischer 3D-Modelle und interaktiver Apps erkunden die Kinder, wie verschiedene Körper aufgebaut sind und funktionieren. Sie lernen die wichtigsten Organe, Knochen und Muskeln bei Menschen und Tieren kennen, verstehen grundlegende Körperfunktionen und entdecken spannende Unterschiede sowie evolutionäre Anpassungen. Besonders interessant ist der Vergleich zwischen Menschen und verschiedenen Tierarten: Wie unterscheiden sich Skelette, Atmungssysteme oder Verdauungsorgane? Warum haben manche Tiere andere Sinnesorgane entwickelt? Die Kombination aus haptischem Erleben durch Anfassen der Modelle, visuellem Lernen durch Bücher mit altersgerechten Illustrationen und interaktivem Entdecken mittels digitaler Anwendungen spricht verschiedene Lerntypen an und macht das abstrakte Thema Anatomie begreifbar. Gemeinsame Experimente wie die Messung des Pulses nach verschiedenen Aktivitäten oder die Beobachtung von Reflexen vertiefen das Verständnis. Die Kinder werden ermutigt, Fragen zu stellen und eigene Beobachtungen mitzuteilen, wodurch Respekt für alle Lebewesen gefördert wird.",
       "materials": "Kindgerechte Anatomie-Bücher mit anschaulichen Illustrationen zu Menschen und Tieren, 3D-Modelle des menschlichen Körpers und verschiedener Tierarten zum Auseinandernehmen, Skelettmodelle unterschiedlicher Spezies zum Vergleich, Tablets mit Anatomie-Apps für Menschen und Tiere, einfache Messgeräte (Pulsuhr, Stirnthermometer), Arbeitsblätter zum Beschriften und Ausmalen, Lupen für Hautbeobachtungen, Stethoskope zum Abhören von Herzschlag und Atmung, Reflexhammer für einfache neurologische Demonstrationen, Tierspuren-Set zum Vergleich verschiedener Fortbewegungsarten, Sammlung von ethisch unbedenklichen Fundstücken wie Federn, abgeworfene Geweihe oder Schneckenhäuser",
       "benefits": "Grundlegendes Wissen über den menschlichen und tierischen Körper, Verständnis für Körperfunktionen und biologische Anpassungen, Respekt für den eigenen Körper und andere Lebewesen, Förderung von naturwissenschaftlichem Interesse, vergleichendes Denken, Sinnesschulung, Abbau von Ängsten vor Arztbesuchen durch Wissen, Verbindung von haptischem, visuellem und digitalem Lernen, Sprachentwicklung durch neue Fachbegriffe, Entwicklung von Forschungsinteresse, Grundverständnis von Evolution und Anpassung",
       "tags": [
         "Biologie",
-    "Gesundheit",
-    "Naturwissenschaft",
-    "Körperbewusstsein",
-    "Forschung",
-    "Digitales Lernen",
-    "Medizin"
+        "Gesundheit",
+        "Naturwissenschaft",
+        "Körperbewusstsein",
+        "Forschung",
+        "Digitales Lernen",
+        "Medizin"
       ],
-      "images": ["anatomie.webp"]
+      "images": [
+        "WL-068.webp"
+      ]
     },
     {
+      "ref": "WL-057",
+      "id": "ec203d4f-b8ca-55ca-8f97-30c15c458ef7",
+      "legacyIds": [
+        "activity-kleine-unternehmer-wirtschaft-verstehen-53"
+      ],
       "title": "Kleine Unternehmer: Wirtschaft verstehen",
       "description": "Diese Aktivität führt Kinder spielerisch in die Grundlagen der Wirtschaft und des Unternehmertums ein. Durch altersgerechte Spiele, Rollenspiele und einfache Projekte lernen die Kinder, was ein Unternehmen ist, wie man Produkte herstellt oder Dienstleistungen anbietet, und was eine gute Geschäftsidee ausmacht. Sie erfahren den Unterschied zwischen einer Anstellung (für jemanden arbeiten), Selbstständigkeit (eigene Dienstleistung anbieten) und einem Unternehmen (etwas größeres aufbauen, eventuell mit Mitarbeitern). Anhand von kindgerechten Beispielen wird das Konzept der Rentabilität erklärt: Wenn wir Limonade verkaufen, müssen wir mehr Geld einnehmen als wir für Zitronen, Zucker und Becher ausgegeben haben. Die Kinder dürfen eigene kleine Geschäftsideen entwickeln und in einem geschützten Rahmen ausprobieren. Sie lernen auch einfache Wirtschaftsgeschichten kennen, wie 'Die Bremer Stadtmusikanten als Unternehmen' oder 'Wie der kleine Bäcker sein Dorf rettete'. Die Vermittlung erfolgt spielerisch, ohne Leistungsdruck und mit Fokus auf ethische Aspekte: Ein gutes Unternehmen schafft nicht nur Gewinn, sondern auch einen Nutzen für andere Menschen.",
       "materials": "Kindgerechte Bücher über Wirtschaft und Unternehmertum, Spielgeld, Materialien für kleine Verkaufsstände (z.B. für einen Kinderflohmarkt), einfache Buchhaltungsbögen mit Bildern, Bastelutensilien für Produktentwicklung, Rollenkarten für verschiedene Wirtschaftsteilnehmer, Spielbretter für Wirtschaftssimulationen, Märchen und Geschichten mit wirtschaftlichem Hintergrund",
@@ -522,7 +1055,7 @@
         "Ethik"
       ],
       "images": [
-        "four-kids-selling-lemonade.jpg"
+        "WL-057.webp"
       ]
     }
   ]

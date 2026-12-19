@@ -1,78 +1,85 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="de-AT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Was kann ich tun? - Präsentationsmappe</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <!-- Lightbox2 CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf5">
+  <title>WonderLynx · Aktivitäten entdecken</title>
+  <link rel="icon" href="images/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
 </head>
-<body>
-    <header>
-        <div class="search-container">
-            <input type="text" id="search-input" placeholder="Suchen...">
-            <button id="search-button"><i class="fas fa-search"></i></button>
-        </div>
-        <button id="toggle-tags" class="toggle-btn">
-            <i class="fas fa-tags"></i>
-        </button>
-    </header>
-
-    <!-- Sidebar for tags (hidden by default) -->
-    <div id="tags-sidebar" class="sidebar">
-        <div class="sidebar-header">
-            <h3>Tags</h3>
-            <button id="close-sidebar" class="close-btn">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div id="tags-filter">
-            <input type="text" id="tag-search" placeholder="Tags filtern...">
-        </div>
-        <div id="tags-container">
-            <!-- Tags will be inserted here alphabetically -->
-        </div>
-        <div class="sidebar-footer">
-            <button id="clear-tags" class="btn-secondary">Alle Tags zurücksetzen</button>
-        </div>
+<body id="top">
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#top" aria-label="WonderLynx Startseite">
+        <img src="images/mark.svg" alt="" width="44" height="44">WonderLynx
+      </a>
+      <nav aria-label="Katalog">
+        <button id="discover" aria-pressed="true"><i data-icon="compass"></i>Entdecken</button>
+        <button id="saved" aria-pressed="false"><i data-icon="heart"></i>Merkliste <span id="saved-count">0</span></button>
+      </nav>
+      <button id="random" class="pill"><i data-icon="shuffle"></i><span>Zufallsidee</span></button>
     </div>
-
-    <div id="content-wrapper">
-        <div id="results-container">
-            <h2 id="results-title">Alle Aktivitäten</h2>
-            <div id="active-tags">
-                <!-- Selected tags will appear here -->
-            </div>
-            <div id="activities-grid">
-                <!-- Activity cards will be inserted here -->
-            </div>
-            <button id="load-more" class="btn-primary">Mehr anzeigen...</button>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-label="Aktivität finden">
+      <div>
+        <h1>Was machen wir <span>heute?</span></h1>
+        <p>Entdecke Ideen für die gemeinsame Freizeit mit Kindern.</p>
+        <div class="search">
+          <label><i data-icon="search"></i><input id="search-input" type="search" placeholder="Aktivität, Thema oder Material" aria-label="Katalog durchsuchen"></label>
+          <button id="filter" class="pill primary" aria-label="Filter öffnen"><i data-icon="filter"></i><span>Filter</span></button>
         </div>
-
-        <div id="detail-view" class="hidden">
-            <button id="back-button" class="btn-secondary">
-                <i class="fas fa-arrow-left"></i> Zurück zur Übersicht
-            </button>
-            <div id="activity-detail-content">
-                <!-- Detail information will be inserted here -->
-            </div>
+      </div>
+      <img src="images/lynx.webp" alt="" fetchpriority="high">
+    </section>
+    <div id="topics" role="group" aria-label="Themen"></div>
+    <div id="selected"></div>
+    <section aria-labelledby="heading">
+      <div class="bar">
+        <h2 id="heading">Alle Aktivitäten</h2><span id="count" aria-live="polite"></span>
+        <div class="sort">
+          <i data-icon="sort"></i>
+          <select id="sort" aria-label="Sortieren nach">
+            <option value="default">Empfohlen</option>
+            <option value="az">Titel A–Z</option>
+          </select>
         </div>
-    </div>
-
-    <div class="footer">
-        
-    </div>
-
-    <!-- Overlay when sidebar is active on mobile -->
-    <div id="overlay"></div>
-
-    <!-- jQuery (required for Lightbox) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <!-- Lightbox2 JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
-    <!-- Main script -->
-    <script src="script.js"></script>
+        <div class="view">
+          <button id="grid" aria-label="Rasteransicht" aria-pressed="true"><i data-icon="grid"></i></button>
+          <button id="list" aria-label="Listenansicht" aria-pressed="false"><i data-icon="list"></i></button>
+        </div>
+      </div>
+      <div id="activities-grid" aria-busy="true"></div>
+      <div id="empty" hidden>
+        <h3></h3><button class="pill primary"></button>
+      </div>
+    </section>
+    <p id="message" role="alert"></p>
+    <footer><span>WonderLynx</span><span id="edition"></span><a href="#top">Nach oben ↑</a></footer>
+  </main>
+  <dialog id="filters" aria-labelledby="filter-title">
+    <form method="dialog">
+      <div class="bar"><h2 id="filter-title">Filter</h2><button class="circle" aria-label="Schließen"><i data-icon="close"></i></button></div>
+      <label id="pilot-option" hidden><input type="checkbox" id="pilot"> Nur Pilotideen</label>
+      <h3>Schlagwörter</h3>
+      <input id="tag-search" type="search" aria-label="Schlagwörter suchen" placeholder="Schlagwort suchen">
+      <div id="tags"></div>
+      <div class="actions">
+        <button type="button" id="clear-tags">Zurücksetzen</button>
+        <button type="button" class="primary pill" id="apply"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button class="circle close" aria-label="Schließen" autofocus><i data-icon="close"></i></button>
+    <article></article>
+  </dialog>
+  <dialog id="zoom" aria-label="Illustration">
+    <button class="circle close" aria-label="Schließen"><i data-icon="close"></i></button>
+    <img alt="">
+  </dialog>
+  <noscript>Bitte aktiviere JavaScript, um den Katalog zu öffnen.</noscript>
 </body>
 </html>

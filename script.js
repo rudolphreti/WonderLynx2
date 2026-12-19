@@ -1,710 +1,319 @@
-document.addEventListener('DOMContentLoaded', function () {
-  // Global variables
-  let allActivities = [];
-  let filteredActivities = [];
-  let allTags = [];
-  let selectedTags = [];
-  let currentPage = 0;
-  const pageSize = 32; // Number of activities per page
+import { normalize, prepare, resolveId, results, topics } from './catalog.js';
 
-  // DOM elements
-  const searchInput = document.getElementById('search-input');
-  const searchButton = document.getElementById('search-button');
-  const activitiesGrid = document.getElementById('activities-grid');
-  const loadMoreButton = document.getElementById('load-more');
-  const detailView = document.getElementById('detail-view');
-  const resultsContainer = document.getElementById('results-container');
-  const backButton = document.getElementById('back-button');
-  const activityDetailContent = document.getElementById(
-    'activity-detail-content'
-  );
-  const resultsTitle = document.getElementById('results-title');
-  const tagsSidebar = document.getElementById('tags-sidebar');
-  const tagsContainer = document.getElementById('tags-container');
-  const toggleTagsBtn = document.getElementById('toggle-tags');
-  const closeSidebarBtn = document.getElementById('close-sidebar');
-  const overlay = document.getElementById('overlay');
-  const tagSearch = document.getElementById('tag-search');
-  const activeTagsContainer = document.getElementById('active-tags');
-  const clearTagsBtn = document.getElementById('clear-tags');
-  const contentWrapper = document.getElementById('content-wrapper');
+const $ = selector => document.querySelector(selector);
+const paths = {
+  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16.5 7.5l-3 6-6 3 3-6Z',
+  heart: 'M12 21C9 18 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 15 18 12 21Z',
+  shuffle: 'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-7q1-2 4-2h2m-3-3 3 3-3 3',
+  search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+  filter: 'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm6 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  sort: 'M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list: 'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+  close: 'M6 6l12 12M6 18 18 6',
+  all: 'm12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4ZM4 2v4M2 4h4',
+  nature: 'M5 18C-2 4 16 7 20 3c1 10 0 19-12 16M3 22 15 11',
+  art: 'M13 21a9 9 0 1 1 8-10c0 5-7 1-7 5 0 2 3 5-1 5ZM8 9h.4M13 7h.4M17 10h.4M7 14h.4',
+  music: 'M9 17V5l12-2v12M9 17c0 4-7 5-7 1s7-5 7-1Zm12-2c0 4-7 5-7 1s7-5 7-1ZM9 9l12-2',
+  sport: 'M16 4a1.8 1.8 0 1 1-3.6 0A1.8 1.8 0 1 1 16 4ZM5 11l3-4 5 1 3 4h5M13 8l-3 6 5 2v5M10 14l-3 5H2',
+  science: 'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+  tech: 'M6 5h12a2 2 0 0 1 2 2v9H4V7a2 2 0 0 1 2-2ZM2 19h20M10 9l-2 2 2 2m4-4 2 2-2 2',
+  social: 'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM1 20c0-7 14-7 14 0m1-16c5 0 5 8 0 8m1 3q5 0 5 5',
+};
 
-  // URL parameter functions for navigation
-  function getActivityIdFromUrl() {
-    const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get('id');
+function icon(name) {
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
+
+const grid = $('#activities-grid');
+const dialog = $('#detail');
+const filters = $('#filters');
+const search = $('#search-input');
+const state = { topic: '', tags: [], pilot: false, saved: false };
+let activities, visible, tags, favorites, storageKey, media;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function control(text, className, action, symbol) {
+  const button = element('button', text, className);
+  button.type = 'button';
+  if (symbol) button.insertAdjacentHTML('afterbegin', icon(symbol));
+  button.onclick = action;
+  return button;
+}
+
+function picture(a) {
+  const img = element('img');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.src = media?.[a.ref] ?? 'images/' + a.images[0];
+  img.onerror = () => { img.onerror = null; img.src = $('img[fetchpriority]').src; };
+  return img;
+}
+
+function mark(button, a) {
+  const saved = favorites.has(a.id);
+  button.setAttribute('aria-pressed', saved);
+  button.setAttribute('aria-label', (saved ? 'Aus Merkliste entfernen – ' : 'Merken – ') + a.title);
+  button.title = saved ? 'Aus Merkliste entfernen' : 'Merken';
+}
+
+function heart(a) {
+  const button = control('', 'heart circle', () => {
+    if (favorites.has(a.id)) favorites.delete(a.id);
+    else favorites.add(a.id);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...favorites]));
+    } catch {
+      $('#message').textContent = 'Deine Merkliste ist nur in diesem Fenster verfügbar.';
+    }
+    mark(button, a);
+    if (state.saved) render();
+    else {
+      const card = document.getElementById(a.id);
+      if (card) mark(card.querySelector('.heart'), a);
+      $('#saved-count').textContent = favorites.size;
+    }
+  }, 'heart');
+  mark(button, a);
+  return button;
+}
+
+function badge(a) {
+  const title = topics[a.topic]?.[0] ?? 'Aktivität';
+  const label = element('span', title, 'badge ' + a.topic);
+  label.insertAdjacentHTML('afterbegin', icon(a.topic ?? 'all'));
+  return label;
+}
+
+function card(a) {
+  const item = element('article', '', 'activity-card');
+  item.id = a.id;
+  const link = element('a');
+  link.href = address(a.id);
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openCard(a);
+  };
+  const caption = element('div', '', 'caption');
+  caption.append(badge(a), element('h3', a.title));
+  link.append(picture(a), caption);
+  item.append(link, heart(a));
+  return item;
+}
+
+function find(overrides = {}) {
+  return results(activities, {
+    ...state, query: search.value, sort: $('#sort').value,
+    favorites: state.saved ? favorites : null, ...overrides
+  });
+}
+
+function reset(saved = false) {
+  search.value = '';
+  Object.assign(state, { topic: '', tags: [], pilot: false, saved });
+  $('#topics').scrollLeft = 0;
+  render();
+}
+
+function render() {
+  visible = find();
+  $('#saved-count').textContent = favorites.size;
+  $('#discover').setAttribute('aria-pressed', !state.saved);
+  $('#saved').setAttribute('aria-pressed', state.saved);
+  $('#heading').textContent = state.saved ? 'Merkliste' :
+    (state.topic || state.tags.length || search.value || state.pilot ? 'Ergebnisse' : 'Alle Aktivitäten');
+  $('#count').textContent = visible.length;
+  $('#random').disabled = !visible.length;
+  for (const child of $('#topics').children) {
+    child.setAttribute('aria-pressed', child.dataset.topic === state.topic);
   }
-
-  function setActivityIdInUrl(id) {
-    const url = new URL(window.location);
-    url.searchParams.set('id', id);
-    window.history.pushState({}, '', url);
+  const selected = $('#selected');
+  selected.replaceChildren();
+  if (state.pilot) selected.append(control('Pilotideen', 'chip', () => { state.pilot = false; render(); }, 'close'));
+  for (const tag of state.tags) {
+    selected.append(control(tag, 'chip', () => {
+      state.tags = state.tags.filter(t => t !== tag);
+      render();
+    }, 'close'));
   }
+  grid.replaceChildren(...visible.map(card));
+  grid.setAttribute('aria-busy', 'false');
+  $('#empty').hidden = !!visible.length;
+  const noSaved = state.saved && !favorites.size;
+  $('#empty h3').textContent = noSaved ? 'Deine Merkliste ist noch leer.' : 'Keine passenden Aktivitäten gefunden.';
+  $('#empty button').textContent = noSaved ? 'Aktivitäten entdecken' : 'Alle Filter zurücksetzen';
+  $('#empty button').onclick = () => reset(state.saved && !noSaved);
+}
 
-  function clearActivityIdFromUrl() {
-    const url = new URL(window.location);
-    url.searchParams.delete('id');
-    window.history.pushState({}, '', url);
-  }
-
-  // Generate unique ID for an activity
-  function generateActivityId(activity, index) {
-    const sanitizedTitle = activity.title
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '') // Remove special characters
-      .replace(/\s+/g, '-'); // Replace spaces with hyphens
-
-    return `activity-${sanitizedTitle}-${index}`;
-  }
-
-  // Extract tags from benefits text
-  function extractTagsFromBenefits(benefitsText) {
-    if (!benefitsText) return [];
-
-    // Split by commas and other separators
-    const tags = benefitsText
-      .split(/[,;.]/)
-      .map((tag) => tag.trim())
-      .filter((tag) => tag.length > 0);
-
-    return tags;
-  }
-
-  // Load data from JSON file
-  fetch('data.json')
-    .then((response) => response.json())
-    .then((data) => {
-      // Process activities
-      if (data.activities) {
-        // Data is already in the new format
-        allActivities = data.activities.map((activity, index) => {
-          // Add ID if not present
-          if (!activity.id) {
-            activity.id = generateActivityId(activity, index);
-          }
-          return activity;
-        });
-
-        // Use provided tags or extract them from existing data
-        if (data.allTags) {
-          allTags = data.allTags;
-        } else {
-          // Extract unique tags
-          const tagSet = new Set();
-          allActivities.forEach((activity) => {
-            if (activity.tags && Array.isArray(activity.tags)) {
-              activity.tags.forEach((tag) => tagSet.add(tag));
-            } else if (activity.benefits) {
-              // Extract tags from benefits if tags array is not present
-              const extractedTags = extractTagsFromBenefits(activity.benefits);
-              activity.tags = extractedTags;
-              extractedTags.forEach((tag) => tagSet.add(tag));
-            }
-          });
-
-          // Convert Set to sorted Array
-          allTags = Array.from(tagSet).sort((a, b) =>
-            a.localeCompare(b, 'de', { sensitivity: 'base' })
-          );
-        }
-      } else if (data.pedagogicalOffers) {
-        // Convert from old structure to new structure
-        allActivities = [];
-        const tagSet = new Set();
-
-        data.pedagogicalOffers.forEach((category) => {
-          category.activities.forEach((activity, index) => {
-            // Extract tags from benefits
-            const benefitTags = extractTagsFromBenefits(activity.benefits);
-
-            // Add category as a tag
-            benefitTags.push(category.title);
-
-            // Add unique tags to the set
-            benefitTags.forEach((tag) => tagSet.add(tag));
-
-            // Create activity with new structure
-            allActivities.push({
-              id: generateActivityId(activity, allActivities.length),
-              title: activity.title,
-              description: activity.description,
-              materials: activity.materials,
-              benefits: activity.benefits,
-              tags: benefitTags,
-              images: activity.images || [],
-            });
-          });
-        });
-
-        // Sort tags alphabetically
-        allTags = Array.from(tagSet).sort((a, b) =>
-          a.localeCompare(b, 'de', { sensitivity: 'base' })
-        );
-      }
-
-      // Initially show all activities or specific activity if ID is in URL
-      filteredActivities = allActivities.slice();
-
-      // Populate tags sidebar
-      populateTagsSidebar();
-
-      // Check if a specific activity is requested in the URL
-      const activityId = getActivityIdFromUrl();
-      if (activityId) {
-        const activity = allActivities.find((a) => a.id === activityId);
-        if (activity) {
-          displayActivityDetail(activity);
-        } else {
-          updateResults();
-        }
-      } else {
-        updateResults();
-      }
-
-      // Set up event listeners
-      setupEventListeners();
-    })
-    .catch((error) => {
-      console.error('Error loading data:', error);
-    });
-
-  // Populate tags sidebar
-  // Populate tags sidebar
-  function populateTagsSidebar() {
-    tagsContainer.innerHTML = '';
-
-    // Count activities for each tag
-    const tagCounts = {};
-    allTags.forEach((tag) => {
-      tagCounts[tag] = allActivities.filter(
-        (activity) => activity.tags && activity.tags.includes(tag)
-      ).length;
-    });
-
-    // Create tag elements
-    allTags.forEach((tag) => {
-      const isSelected = selectedTags.includes(tag);
-
-      const tagItem = document.createElement('div');
-      tagItem.className = 'tag-item';
-      tagItem.innerHTML = `
-      <input type="checkbox" class="tag-checkbox" id="tag-${tag.replace(
-        /\s+/g,
-        '-'
-      )}" ${isSelected ? 'checked' : ''}>
-      <label for="tag-${tag.replace(/\s+/g, '-')}">${tag}</label>
-      <span class="tag-count">${tagCounts[tag]}</span>
-    `;
-
-      // Add event listener to checkbox
-      const checkbox = tagItem.querySelector('.tag-checkbox');
-      checkbox.addEventListener('change', function () {
-        if (this.checked) {
-          selectedTags.push(tag);
-        } else {
-          selectedTags = selectedTags.filter((t) => t !== tag);
-        }
-
-        updateActiveTagsDisplay();
-        currentPage = 0;
-        updateResults(); // Dies aktualisiert auch updateConnectedTags()
+function showFilters() {
+  const selection = new Set(state.tags);
+  const pilot = $('#pilot');
+  pilot.checked = state.pilot;
+  const update = () => {
+    const count = find({ tags: [...selection], pilot: pilot.checked }).length;
+    $('#apply').textContent = count + ' Treffer anzeigen';
+  };
+  const showTags = () => {
+    const list = $('#tags');
+    list.replaceChildren();
+    for (const tag of tags.filter(t => normalize(t).includes(normalize($('#tag-search').value)))) {
+      const button = control(tag, 'chip', () => {
+        if (selection.has(tag)) selection.delete(tag);
+        else selection.add(tag);
+        button.setAttribute('aria-pressed', selection.has(tag));
+        update();
       });
-
-      tagsContainer.appendChild(tagItem);
-    });
-
-    // Initial update of connected tags
-    if (selectedTags.length > 0) {
-      updateConnectedTags();
+      button.setAttribute('aria-pressed', selection.has(tag));
+      list.append(button);
     }
+    if (!list.childElementCount) list.textContent = 'Kein Schlagwort gefunden.';
+    update();
+  };
+  $('#tag-search').value = '';
+  $('#tag-search').oninput = showTags;
+  $('#clear-tags').onclick = () => {
+    selection.clear();
+    pilot.checked = false;
+    $('#tag-search').value = '';
+    showTags();
+  };
+  pilot.onchange = update;
+  $('#apply').onclick = () => {
+    state.tags = [...selection];
+    state.pilot = pilot.checked;
+    filters.close();
+    render();
+  };
+  showTags();
+  filters.showModal();
+}
+
+function address(id) {
+  const url = new URL(location.href);
+  if (media) url.hash = id ? "id=" + id : "";
+  else if (id) url.searchParams.set("id", id);
+  else url.searchParams.delete("id");
+  return url;
+}
+
+function openCard(a) {
+  history.pushState({ fromGrid: true }, "", address(a.id));
+  display(a);
+}
+
+function display(a) {
+  const article = $('#detail article');
+  const cover = control('', 'cover', () => {
+    $('#zoom img').src = cover.firstChild.src;
+    $('#zoom img').alt = a.title;
+    $('#zoom').showModal();
+  });
+  cover.ariaLabel = 'Illustration vergrößern';
+  cover.append(picture(a));
+  const content = element('div', '', 'content');
+  const title = element('h2', a.title);
+  title.id = 'detail-title';
+  content.append(badge(a), title);
+  if (a.summary) content.append(element('p', a.summary, 'summary'));
+  for (const [heading, value] of [['Beschreibung', a.description], ['Materialien', a.materials], ['Lernziele', a.benefits]]) {
+    if (value) content.append(element('h3', heading), element('p', value));
+  }
+  const links = element('div', '', 'links');
+  for (const tag of a.tags) links.append(control(tag, 'chip', () => {
+    search.value = '';
+    Object.assign(state, { topic: '', saved: false, pilot: false });
+    state.tags = [tag];
+    render();
+    closeCard();
+  }));
+  content.append(links);
+  article.replaceChildren(cover, heart(a), content);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+function closeCard() {
+  if (history.state?.fromGrid) history.back();
+  else {
+    history.replaceState(null, "", address(null));
+    dialog.close();
+  }
+}
+
+function syncUrl() {
+  const id = (media ? new URLSearchParams(location.hash.slice(1)) : new URL(location.href).searchParams).get("id");
+  const a = resolveId(activities, id);
+  $('#zoom').close();
+  if (a) display(a);
+  else dialog.close();
+}
+
+async function start() {
+  const embedded = $('#catalog-data');
+  const data = embedded ? JSON.parse(embedded.textContent) :
+    await fetch('data.json').then(response => response.json());
+  media = data.media;
+  activities = data.activities.map(prepare);
+  tags = [...new Set(activities.flatMap(a => a.tags))].sort((a,b) => a.localeCompare(b, 'de-AT'));
+  storageKey = data.private ? 'wonderlynx:preview' : 'wonderlynx:favorites';
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+  favorites = new Set(activities.filter(a => Array.isArray(saved) && saved.includes(a.id)).map(a => a.id));
+  $('#pilot-option').hidden = !activities.some(a => a.pilot);
+  if (data.private) {
+    document.title = 'WonderLynx · Private Vorschau';
+    document.body.classList.add('preview');
+    $('#edition').textContent = 'Private Vorschau · Entwürfe';
+    $('.hero p').textContent = 'Private Vorschau · Alle Ideen sind Entwürfe.';
   }
 
-  // Update display of active tags
-  function updateActiveTagsDisplay() {
-    activeTagsContainer.innerHTML = '';
-
-    if (selectedTags.length === 0) {
-      return;
-    }
-
-    selectedTags.forEach((tag) => {
-      const tagElement = document.createElement('div');
-      tagElement.className = 'active-tag';
-      tagElement.innerHTML = `
-      ${tag}
-      <span class="remove-tag"><i class="fas fa-times"></i></span>
-    `;
-
-      // Add event listener to remove tag
-      tagElement
-        .querySelector('.remove-tag')
-        .addEventListener('click', function () {
-          selectedTags = selectedTags.filter((t) => t !== tag);
-
-          // Update checkbox in sidebar
-          const checkbox = document.getElementById(
-            `tag-${tag.replace(/\s+/g, '-')}`
-          );
-          if (checkbox) {
-            checkbox.checked = false;
-          }
-
-          updateActiveTagsDisplay();
-          currentPage = 0;
-          updateResults(); // Dies aktualisiert auch updateConnectedTags()
-        });
-
-      activeTagsContainer.appendChild(tagElement);
-    });
+  for (const key of ['', ...Object.keys(topics)]) {
+    const button = control(key ? topics[key][0] : 'Alle', 'pill ' + key, () => {
+      state.topic = state.topic === key ? '' : key;
+      render();
+    }, key || 'all');
+    button.dataset.topic = key;
+    $('#topics').append(button);
   }
-
-  // Update display of active tags
-  function updateActiveTagsDisplay() {
-    activeTagsContainer.innerHTML = '';
-
-    if (selectedTags.length === 0) {
-      return;
-    }
-
-    selectedTags.forEach((tag) => {
-      const tagElement = document.createElement('div');
-      tagElement.className = 'active-tag';
-      tagElement.innerHTML = `
-        ${tag}
-        <span class="remove-tag"><i class="fas fa-times"></i></span>
-      `;
-
-      // Add event listener to remove tag
-      tagElement
-        .querySelector('.remove-tag')
-        .addEventListener('click', function () {
-          selectedTags = selectedTags.filter((t) => t !== tag);
-
-          // Update checkbox in sidebar
-          const checkbox = document.getElementById(
-            `tag-${tag.replace(/\s+/g, '-')}`
-          );
-          if (checkbox) {
-            checkbox.checked = false;
-          }
-
-          updateActiveTagsDisplay();
-          currentPage = 0;
-          updateResults();
-        });
-
-      activeTagsContainer.appendChild(tagElement);
-    });
+  search.oninput = render;
+  $('#sort').onchange = render;
+  $('#filter').onclick = showFilters;
+  $('#discover').onclick = () => reset();
+  $('.brand').onclick = event => { event.preventDefault(); reset(); };
+  $('#saved').onclick = () => reset(true);
+  $('#random').onclick = () => openCard(visible[Math.floor(Math.random() * visible.length)]);
+  $('#random').ariaLabel = 'Zufallsidee';
+  for (const mode of ['grid', 'list']) {
+    $('#' + mode).onclick = () => {
+      grid.classList.toggle('list', mode === 'list');
+      $('#grid').setAttribute('aria-pressed', mode === 'grid');
+      $('#list').setAttribute('aria-pressed', mode === 'list');
+    };
   }
-
-  // Set up event listeners
-  function setupEventListeners() {
-    // Search function
-    searchInput.addEventListener('input', function () {
-      currentPage = 0;
-      updateResults();
-
-      // If search changes, return to overview
-      if (detailView.classList.contains('hidden') === false) {
-        clearActivityIdFromUrl();
-        resultsContainer.classList.remove('hidden');
-        detailView.classList.add('hidden');
-      }
-    });
-
-    searchButton.addEventListener('click', function () {
-      currentPage = 0;
-      updateResults();
-
-      // If search button is clicked, return to overview
-      if (detailView.classList.contains('hidden') === false) {
-        clearActivityIdFromUrl();
-        resultsContainer.classList.remove('hidden');
-        detailView.classList.add('hidden');
-      }
-    });
-
-    // "Load more" button
-    loadMoreButton.addEventListener('click', function () {
-      currentPage++;
-      displayActivities(false);
-    });
-
-    // Back to overview
-    backButton.addEventListener('click', function () {
-      detailView.classList.add('hidden');
-      resultsContainer.classList.remove('hidden');
-      clearActivityIdFromUrl();
-    });
-
-    // Toggle sidebar
-    toggleTagsBtn.addEventListener('click', function () {
-      tagsSidebar.classList.toggle('active');
-      overlay.classList.toggle('active');
-      contentWrapper.classList.toggle('sidebar-open');
-    });
-
-    // Close sidebar
-    closeSidebarBtn.addEventListener('click', function () {
-      tagsSidebar.classList.remove('active');
-      overlay.classList.remove('active');
-      contentWrapper.classList.remove('sidebar-open');
-    });
-
-    // Overlay click to close sidebar
-    overlay.addEventListener('click', function () {
-      tagsSidebar.classList.remove('active');
-      overlay.classList.remove('active');
-      contentWrapper.classList.remove('sidebar-open');
-    });
-
-    // Filter tags in sidebar
-    tagSearch.addEventListener('input', function () {
-      const searchTerm = this.value.toLowerCase();
-      const tagItems = tagsContainer.querySelectorAll('.tag-item');
-
-      tagItems.forEach((item) => {
-        const tagName = item.querySelector('label').textContent.toLowerCase();
-        if (tagName.includes(searchTerm)) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    });
-
-    // Clear all selected tags
-    clearTagsBtn.addEventListener('click', function () {
-      selectedTags = [];
-
-      // Uncheck all checkboxes
-      const checkboxes = document.querySelectorAll('.tag-checkbox');
-      checkboxes.forEach((checkbox) => {
-        checkbox.checked = false;
-      });
-
-      // Show all tags again
-      const tagItems = tagsContainer.querySelectorAll('.tag-item');
-      tagItems.forEach((item) => {
-        item.style.display = 'flex';
-      });
-
-      updateActiveTagsDisplay();
-      currentPage = 0;
-      updateResults();
-    });
-
-    // Popstate event for browser back button
-    window.addEventListener('popstate', function () {
-      const activityId = getActivityIdFromUrl();
-      if (activityId) {
-        const activity = allActivities.find((a) => a.id === activityId);
-        if (activity) {
-          displayActivityDetail(activity);
-        } else {
-          resultsContainer.classList.remove('hidden');
-          detailView.classList.add('hidden');
-        }
-      } else {
-        resultsContainer.classList.remove('hidden');
-        detailView.classList.add('hidden');
-      }
-    });
-  } // Ende der setupEventListeners-Funktion
-
-  // Update results (search + filter)
-  // Update results (search + filter)
-  function updateResults() {
-    const searchTerm = searchInput.value.toLowerCase().trim();
-
-    // Apply tag filters first
-    let results = allActivities;
-
-    if (selectedTags.length > 0) {
-      results = allActivities.filter((activity) =>
-        selectedTags.every(
-          (tag) => activity.tags && activity.tags.includes(tag)
-        )
-      );
-    }
-
-    // Then apply search filter
-    if (searchTerm) {
-      results = results.filter(
-        (activity) =>
-          activity.title.toLowerCase().includes(searchTerm) ||
-          activity.description.toLowerCase().includes(searchTerm) ||
-          (activity.tags &&
-            activity.tags.some((tag) => tag.toLowerCase().includes(searchTerm)))
-      );
-    }
-
-    filteredActivities = results;
-
-    // Update connected tags visibility
-    updateConnectedTags();
-
-    // Update display
-    const countText =
-      selectedTags.length > 0
-        ? `Gefundene Aktivitäten (${results.length})`
-        : `Alle Aktivitäten (${results.length})`;
-
-    resultsTitle.textContent = countText;
-
-    // Show activities
-    displayActivities(true, results);
+  $('#detail .close').onclick = closeCard;
+  $('#zoom .close').onclick = () => $('#zoom').close();
+  dialog.oncancel = event => { event.preventDefault(); closeCard(); };
+  for (const modal of document.querySelectorAll('dialog')) {
+    modal.onclick = event => {
+      if (event.target === modal) modal === dialog ? closeCard() : modal.close();
+    };
   }
+  $('footer a').onclick = event => { event.preventDefault(); window.scrollTo(0, 0); };
+  window.onpopstate = syncUrl;
+  render();
+  syncUrl();
+}
 
-  // Show activities in the overview
-  function displayActivities(reset = false, activities = filteredActivities) {
-    // Clear grid on reset
-    if (reset) {
-      activitiesGrid.innerHTML = '';
-    }
-
-    // Calculate which activities to show
-    const startIndex = reset ? 0 : currentPage * pageSize;
-    const endIndex = Math.min(startIndex + pageSize, activities.length);
-    const activitiesToShow = activities.slice(startIndex, endIndex);
-
-    // Hide "load more" button if no more activities
-    if (endIndex >= activities.length) {
-      loadMoreButton.style.display = 'none';
-    } else {
-      loadMoreButton.style.display = 'block';
-    }
-
-    // No results message
-    if (activities.length === 0) {
-      const noResults = document.createElement('div');
-      noResults.className = 'no-results';
-      noResults.textContent = 'Keine Aktivitäten gefunden.';
-      activitiesGrid.appendChild(noResults);
-      loadMoreButton.style.display = 'none';
-      return;
-    }
-
-    // Create activity cards
-    activitiesToShow.forEach((activity) => {
-      const card = document.createElement('div');
-      card.className = 'activity-card';
-
-      // Determine if an image should be shown
-      let imageHTML = '';
-      if (activity.images && activity.images.length > 0) {
-        imageHTML = `
-        <div class="activity-image">
-          <img src="images/${activity.images[0]}" alt="${activity.title}">
-        </div>
-      `;
-      } else {
-        // If no image is available, show a gray background
-        imageHTML = `<div class="activity-image empty-background"></div>`;
-      }
-
-      // Create tags HTML
-      let tagsHTML = '';
-      if (activity.tags && activity.tags.length > 0) {
-        // Show max 3 tags in the card
-        const displayTags = activity.tags.slice(0, 3);
-        tagsHTML = '<div class="activity-tags">';
-        displayTags.forEach((tag) => {
-          tagsHTML += `<span class="tag-badge">${tag}</span>`;
-        });
-        if (activity.tags.length > 3) {
-          tagsHTML += `<span class="tag-badge">+${
-            activity.tags.length - 3
-          }</span>`;
-        }
-        tagsHTML += '</div>';
-      }
-
-      // Display image, title and tags in the card
-      card.innerHTML = `
-      ${imageHTML}
-      <div class="activity-info">
-        <h3>${activity.title}</h3>
-        ${tagsHTML}
-      </div>
-    `;
-
-      // Click event for detail view
-      card.addEventListener('click', function () {
-        // Set activity ID in URL and show detail view
-        setActivityIdInUrl(activity.id);
-        displayActivityDetail(activity);
-
-        // Hide search results
-        resultsContainer.classList.add('hidden');
-      });
-
-      activitiesGrid.appendChild(card);
-    });
-  }
-
-  // Display detail view for an activity
-  function displayActivityDetail(activity) {
-    // Create photo gallery with lightbox functionality
-    let photoGalleryHTML = '';
-
-    if (activity.images && activity.images.length > 0) {
-      // Container for all images
-      photoGalleryHTML = `<div class="gallery-container">`;
-
-      // Add all available images with fixed height and original aspect ratio
-      for (let i = 0; i < activity.images.length; i++) {
-        photoGalleryHTML += `
-        <a href="images/${
-          activity.images[i]
-        }" class="gallery-item" data-lightbox="activity-gallery" data-title="${
-          activity.title
-        } - Bild ${i + 1}">
-          <img src="images/${activity.images[i]}" alt="${
-          activity.title
-        } - Bild ${i + 1}" class="gallery-image">
-        </a>
-      `;
-      }
-
-      photoGalleryHTML += '</div>';
-    } else {
-      // If no images are available, show a placeholder
-      photoGalleryHTML = `
-      <div class="no-images-message">
-        <p><i class="fas fa-image"></i> Keine Bilder verfügbar</p>
-      </div>
-    `;
-    }
-
-    // Create tags HTML
-    let tagsHTML = '';
-    if (activity.tags && activity.tags.length > 0) {
-      tagsHTML = '<div class="detail-tags">';
-      activity.tags.forEach((tag) => {
-        tagsHTML += `<div class="detail-tag" data-tag="${tag}">${tag}</div>`;
-      });
-      tagsHTML += '</div>';
-    }
-
-    // Generate content for detail view
-    activityDetailContent.innerHTML = `
-    <h1>${activity.title}</h1>
-    ${tagsHTML}
-    <div class="detail-section">
-      ${photoGalleryHTML}
-    </div>
-    <div class="detail-section">
-      <h2>Beschreibung</h2>
-      <p>${activity.description}</p>
-    </div>
-    
-    <div class="detail-section">
-      <h2>Materialien</h2>
-      <p>${activity.materials}</p>
-    </div>
-    
-    <div class="detail-section">
-      <h2>Vorteile</h2>
-      <p>${activity.benefits}</p>
-    </div>
-    
-    
-  `;
-
-    // Add event listeners to tags
-    const tagElements = activityDetailContent.querySelectorAll('.detail-tag');
-    tagElements.forEach((tagElement) => {
-      tagElement.addEventListener('click', function () {
-        const tag = this.getAttribute('data-tag');
-
-        // If tag is not already selected, add it
-        if (!selectedTags.includes(tag)) {
-          selectedTags.push(tag);
-
-          // Check the corresponding checkbox in sidebar
-          const checkbox = document.getElementById(
-            `tag-${tag.replace(/\s+/g, '-')}`
-          );
-          if (checkbox) {
-            checkbox.checked = true;
-          }
-
-          updateActiveTagsDisplay();
-
-          // Close detail view and show filtered results
-          detailView.classList.add('hidden');
-          resultsContainer.classList.remove('hidden');
-          clearActivityIdFromUrl();
-
-          currentPage = 0;
-          updateResults();
-        }
-      });
-    });
-
-    // Initialize lightbox for the new gallery
-    if (
-      typeof lightbox !== 'undefined' &&
-      activity.images &&
-      activity.images.length > 0
-    ) {
-      lightbox.option({
-        resizeDuration: 200,
-        wrapAround: true,
-        albumLabel: 'Bild %1 von %2',
-      });
-    }
-
-    // Hide results and show detail view
-    resultsContainer.classList.add('hidden');
-    detailView.classList.remove('hidden');
-
-    // Scroll to the top of the detail view
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  }
-
-  /**
-   * Aktualisiert die Sichtbarkeit der Tags in der Sidebar,
-   * sodass nur Tags angezeigt werden, die mit den aktuell gefilterten Aktivitäten verbunden sind.
-   */
-  function updateConnectedTags() {
-    // Wenn keine Aktivitäten gefiltert sind, alle Tags zeigen
-    if (filteredActivities.length === 0 || selectedTags.length === 0) {
-      const tagItems = tagsContainer.querySelectorAll('.tag-item');
-      tagItems.forEach((item) => {
-        item.style.display = 'flex';
-      });
-      return;
-    }
-
-    // Sammle alle Tags, die in den gefilterten Aktivitäten vorkommen
-    const connectedTags = new Set();
-
-    // Füge bereits ausgewählte Tags hinzu
-    selectedTags.forEach((tag) => connectedTags.add(tag));
-
-    // Füge Tags aus gefilterten Aktivitäten hinzu
-    filteredActivities.forEach((activity) => {
-      if (activity.tags) {
-        activity.tags.forEach((tag) => connectedTags.add(tag));
-      }
-    });
-
-    // Aktualisiere die Sichtbarkeit der Tags in der Sidebar
-    const tagItems = tagsContainer.querySelectorAll('.tag-item');
-    tagItems.forEach((item) => {
-      const label = item.querySelector('label');
-      const tagName = label.textContent;
-
-      if (connectedTags.has(tagName)) {
-        item.style.display = 'flex';
-      } else {
-        item.style.display = 'none';
-      }
-    });
-  }
-}); // Ende des DOMContentLoaded-Event-Listeners
+start().catch(error => {
+  console.error(error);
+  $('#message').textContent = 'Katalog konnte nicht geladen werden. Bitte öffne die Website über einen Webserver oder verwende die Offline-Datei.';
+});

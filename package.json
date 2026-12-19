@@ -1,0 +1,19 @@
+{
+  "name": "wonderlynx",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "catalog": "node tools/import.ts",
+    "check": "tsc --noEmit --target es2023 --module nodenext --strict --allowJs --types node tools/import.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "csv-parse": "^6.2.1",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  }
+}
