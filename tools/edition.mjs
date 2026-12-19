@@ -20,7 +20,7 @@ const edits = Object.entries(changes).map(([ref,{extraTags=[],app_ids=[],...patc
   const old = identify(ref);
   const fields = Object.keys(patch);
   for (const field of fields) {
-    if (!['title','description','steps','materials','benefits','safety'].includes(field)) throw Error(field);
+    if (!['title','description','steps','materials','benefits','safety','tags'].includes(field)) throw Error(field);
   }
   return {ref,id:old.id,extraTags,app_ids,patch,before:Object.fromEntries(fields.map(k => [k,old[k] ?? null]))};
 });

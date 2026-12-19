@@ -59,7 +59,7 @@ nav [aria-pressed=true]::after {
 }
 #random { background: var(--warm); border: none; padding-inline: 21px }
 #random:hover { background: #ffcd67; color: var(--ink) }
-.primary, #topics [aria-pressed=true], #tags [aria-pressed=true] {
+.primary, #topics [aria-pressed=true], #chosen-tags .chip {
   background: var(--teal); border-color: var(--teal); color: white;
 }
 button.primary:hover:not(:disabled) { background: #06554e; color: white }
@@ -150,11 +150,27 @@ dialog { border: none; border-radius: 23px; padding: 0; max-height: 90dvh; max-w
 dialog::backdrop { background: #10253599 }
 dialog .bar { margin-top: 0; justify-content: space-between }
 dialog .heart { right: 60px }
+#filters { width: 720px }
 #filters form { padding: 22px; display: flex; flex-direction: column; max-height: 89dvh }
-#filters h3 { font-size: 1rem; margin-bottom: 10px }
+#filters h3 { font-size: 1rem }
+#tag-hint { color: var(--muted); font-size: .9rem; margin: 3px 0 10px }
+#chosen-tags { flex-shrink: 0; max-height: max(48px, 20dvh); overflow-y: auto; margin: 9px -4px 0; padding: 4px }
+#tags .tag-group { align-items: center; padding: 9px 0 13px }
+.tag-group + .tag-group { border-top: 1px solid var(--line) }
+.tag-group h4 { flex: 0 0 100%; margin: 0; font-size: .92rem; color: var(--teal); font-weight: 900 }
+#filters .chip { max-width: 100%; min-height: 40px }
+#filters .actions { flex-shrink: 0 }
+@media (max-height: 530px) {
+  #filters .bar { margin-bottom: 6px }
+  #filters h3, #tag-hint { display: none }
+  #filters form { padding-block: 8px }
+  #filters .actions { padding-top: 5px }
+  #filters #tags { margin-block: 2px; min-height: 78px; padding-block: 0 }
+  #filters #chosen-tags { margin-top: 2px; max-height: 48px }
+}
 #pilot-option { margin-bottom: 16px; font-weight: 750 }
 #tag-search { width: 100%; border-radius: 12px; border: 1px solid #bcc4c4; padding: 10px 14px; flex-shrink: 0 }
-#tags, .links, #selected { display: flex; flex-wrap: wrap; gap: 8px }
+#chosen-tags, .tag-group, .links, #selected { display: flex; flex-wrap: wrap; gap: 8px }
 #tags { padding: 8px 4px; overflow-y: auto; margin: 12px -4px }
 #selected:not(:empty), .links:not(:empty) { margin-top: 20px }
 .chip { min-height: 36px; font-size: .9rem; padding: 5px 13px; overflow-wrap: anywhere }
@@ -240,7 +256,7 @@ dialog .heart { right: 60px }
   .badge { font-size: .79rem }
   .content { padding: 20px }
   .content h2 { font-size: 1.5rem }
-  #filters form { padding: 16px }
+  #filters form { padding-inline: 16px }
   .actions { font-size: .86rem }
   .actions .pill { padding-inline: 12px }
   footer { font-size: .75rem }

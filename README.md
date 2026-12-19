@@ -1,6 +1,6 @@
 # WonderLynx2
 
-Mobilny katalog aktywności dla pedagogów. Interfejs jest w języku niemieckim (de-AT). Katalog publiczny pokazuje wyłącznie opublikowane aktywności z Supabase. Identyfikatory i aliasy umożliwiają otwieranie kart przez `?id=`. Ulubione są zapisywane lokalnie w przeglądarce.
+Mobilny katalog aktywności dla dzieci i pedagogów. Interfejs jest w języku niemieckim (de-AT). Katalog publiczny pokazuje wyłącznie opublikowane aktywności z Supabase. Identyfikatory i aliasy umożliwiają otwieranie kart przez `?id=`. Ulubione są zapisywane lokalnie w przeglądarce.
 
 ## GitHub Pages
 
@@ -9,6 +9,14 @@ Po każdej zmianie na `main` workflow `.github/workflows/pages.yml` buduje i pub
 Katalog i [panel administratora](admin/README.md) korzystają z tej samej tabeli `wl_activities`. Odczyt publiczny wymaga polityki RLS zezwalającej anonimowym użytkownikom wyłącznie na wiersze z `visibility = 'published'`. Katalog dodatkowo filtruje widoczność i pobiera tylko pola potrzebne do wyświetlenia kart. Notatki pozostają w oddzielnej tabeli. Stan **Öffentlich** udostępnia projekt bez ponownego wdrażania kodu. Szkic i archiwum ukrywają go.
 
 Katalog odświeża się po wejściu na stronę, po powrocie do karty i po informacji o zmianie z panelu otwartego w tej samej przeglądarce. Plik `data.json` zawiera starsze 124 rekordy do testów i demonstracji. Workflow wyklucza go z publikacji. Strona rozróżnia brak opublikowanych projektów i błąd pobierania danych. W obu przypadkach pozostaje dostępny przycisk **Admin**.
+
+## Jak szukać
+
+Osiem skrótów prowadzi do głównych kategorii. **IT** obejmuje projekty cyfrowe. Tag **Technik** pomaga znaleźć również inne pomysły, np. budowę obwodu. [Przegląd kategorii i materiałów BiM](docs/taksonomia.md) wyjaśnia dobór skrótów.
+
+W oknie **Filter** wybierz tagi, np. **Musik** i **Glockenspiel**. Każda kolejna liczba pokazuje, ile kart spełni wszystkie warunki po dodaniu tego słowa. Zaznaczone tagi zostają u góry. Kliknij ponownie, żeby usunąć warunek. Zamknięcie okna bez zatwierdzania zachowuje poprzednie filtry.
+
+Pory roku można łączyć z innymi tagami. W panelu zaznacz je na karcie w sekcji **Jahreszeiten**. Brak zaznaczenia pozostawia kartę bez wyróżnienia sezonowego. Dostępność atrakcji i godziny otwarcia trzeba sprawdzić osobno.
 
 ## Ausflüge
 
@@ -45,7 +53,7 @@ Otwórz pobrany HTML w przeglądarce z włączonym JavaScriptem. **Plik zawiera 
 
 ## Ilustracje i rozwój
 
-- W `images/` są 130 osobnych ilustracji WebP wygenerowane dla katalogu. Nazwa pliku odpowiada trwałej referencji, np. `WL-077.webp`. Przy zmianie nazwy aktywności zachowaj jej referencję, UUID i aliasy.
+- W `images/` znajdują się ilustracje WebP do kart. Nazwa pliku odpowiada trwałej referencji, np. `WL-077.webp`. Przy zmianie nazwy aktywności zachowaj jej referencję, UUID i aliasy.
 - W `catalog.js` znajdują się przypisania kategorii, wyszukiwanie i rozpoznawanie dawnych adresów. Kategorie są propozycją redakcyjną. Tag `Experiment` obejmuje też karty oznaczone wcześniej jako `Experimente`. Wyszukiwarka przyjmuje obie formy.
 - Czcionka Nunito pochodzi z pakietu `@fontsource-variable/nunito` 5.3.1. Licencję SIL OFL dołączono w `fonts/OFL.txt`.
 - Wspólna [lista zadań projektu](todo.md) obejmuje także integrację z Google Drive.
@@ -65,5 +73,7 @@ Opcjonalne narzędzie do pracy agenta z wybranym folderem działa poza GitHub Pa
 Polecenie `python3 tools/drive.py ID_FOLDERU ../prywatny-import` pobiera obsługiwane dokumenty i podfoldery do nowego prywatnego katalogu poza repozytorium. Pliki są nazwane identyfikatorami, aby nie przenosić prywatnych nazw. Google Docs są eksportowane do TXT, w przypadku arkuszy Google CSV zawiera tylko pierwszy arkusz. Skróty nie są śledzone. Narzędzie nie zapisuje danych na Dysku ani w Supabase. Użyj osobnego folderu roboczego poza ścieżkami serwowanymi lub publikowanymi. Nie umieszczaj dokumentów w obrazie środowiska udostępnianym innym osobom. Test bez połączenia z kontem uruchom przez `python3 -B -m unittest discover -s tests -p '*_test.py'`.
 
 ## Materiały do zajęć
+
+[Ankeruhr](https://rudolphreti.github.io/WonderLynx2/ankeruhr/) zawiera tekst z grą w pary, kartę obserwacji, quiz dźwiękowy i szablon klasowego zegara. Trzy krótkie melodie przygotowano do ćwiczenia. Przycisk **Drucken / PDF** pozwala wydrukować komplet lub wybrane strony. Materiały są dostępne pod własnym adresem niezależnie od widoczności czterech powiązanych kart.
 
 W katalogu wpisz „Arbeitsblatt”, aby znaleźć karty z ćwiczeniami do druku. Ćwiczenie jest przypisane do pary WL i UUID. Przycisk **Arbeitsblatt drucken** drukuje samą kartę pracy. Prywatne załączniki i ich powiązania są dostępne oddzielnie w [panelu administratora](admin/README.md). Testy modułu uruchom poleceniem `node --test tests/resources.test.js`.

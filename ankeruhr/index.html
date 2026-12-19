@@ -10,6 +10,8 @@
     *{box-sizing:border-box}
     body{margin:0;background:#faf7ed;color:#17394a;font:550 1.07rem/1.48 Nunito,system-ui,sans-serif}
     main,nav{max-width:820px;margin:auto;padding:20px}
+    nav{flex-wrap:wrap;padding-bottom:0}
+    nav div{display:flex;flex-wrap:wrap;gap:8px 18px;width:100%}
     nav,header{display:flex;align-items:center;justify-content:space-between;gap:12px}
     a,small{font-weight:850;color:#00665d}
     button{border:0;border-radius:22px;background:#00665d;color:white;font:inherit;font-weight:800;padding:10px 18px;cursor:pointer}
@@ -23,15 +25,26 @@
     .cards div{border:1.5px dashed #6c837b;border-radius:8px;padding:12px;overflow-wrap:anywhere}
     .lines{height:74px;border-top:1px solid #b1bdb9;border-bottom:1px solid #b1bdb9;margin-top:22px}
     .sketch{height:190px;border:1px solid #80978e;border-radius:12px}
-    @media screen and (max-width:550px){.cards{grid-template-columns:1fr}header{flex-direction:column-reverse}img{width:100%}main{padding:10px}nav{flex-wrap:wrap}}
+    .quiz{background:#edf6f3;padding:16px;border-radius:16px}
+    .quiz button{margin:4px 2px;padding:8px 14px}
+    .quiz button[data-answer]{background:white;border:1px solid #00665d;color:#00665d}
+    button:disabled{opacity:.55;cursor:default}
+    #feedback{margin:.5em 0 0;font-weight:800}
+    .cutouts{grid-template-columns:1fr 1fr}
+    .cutouts div{height:188px;display:flex;flex-direction:column;justify-content:space-between}
+    .cutouts span{border-top:1px solid #b1bdb9;padding-top:6px}
+    @media screen and (max-width:550px){.cards{grid-template-columns:1fr}header{flex-direction:column-reverse}img{width:100%}main{padding:10px}}
     @page{size:A4;margin:16mm}
-    @media print{.lines{height:56px;margin-top:12px}.sketch{height:160px}body{font-size:11.5pt;background:white}main,section{margin:0;padding:0}nav{display:none}section+section{break-before:page}.cards div{break-inside:avoid}}
+    @media print{.lines{height:56px;margin-top:12px}.sketch{height:160px}body{font-size:11.5pt;background:white}main,section{margin:0;padding:0}nav,.quiz{display:none}section+section{break-before:page}.cards div{break-inside:avoid}.cutouts div{height:56mm}}
   </style>
 </head>
 <body>
-<nav><a href="../?id=WL-004">← Zum Katalog</a><button type="button" onclick="window.print()">Drucken / PDF</button></nav>
+<nav aria-label="Ankeruhr">
+  <a href="../">← Zum Katalog</a><button type="button" onclick="window.print()">Drucken / PDF</button>
+  <div><a href="#lesen">1 · Leseblatt</a><a href="#ausflug">2 · Ausflug</a><a href="#quiz">3 · Hörquiz</a><a href="#bauen">4 · Klassenankeruhr</a></div>
+</nav>
 <main>
-<section>
+<section id="lesen">
   <header>
     <div><small>WONDERLYNX &nbsp; / &nbsp; WIEN &nbsp; / &nbsp; LESEBLATT</small><h1>Wie wandert die Zeit?</h1>
     <p>Am Hohen Markt in Wien gibt es eine Uhr, auf der Menschen die Stunden zeigen. Wer kommt als Nächstes?</p></div>
@@ -54,7 +67,7 @@
     <div>Ich schrieb Musik für Orchester.</div><div>Ich lebte zur Zeit der Römer.</div><div>Ich bin mit meinem Mann auf der Uhr zu sehen.</div>
   </div>
 </section>
-<section>
+<section id="ausflug">
   <header><div><small>WONDERLYNX &nbsp; / &nbsp; WIEN &nbsp; / &nbsp; BEOBACHTUNGSBOGEN</small>
     <h2>Meine Entdeckungen am Hohen Markt</h2>
     <p>Bleibt am vereinbarten Platz und arbeitet zu zweit. Ein Kind zeichnet, das andere beobachtet. Dann tauscht ihr die Rollen.</p></div>
@@ -73,6 +86,118 @@
   <p>Wer soll auf eurer Klassenankeruhr erscheinen? Zeichne eine Figur und erfinde einen Klang, an dem die anderen sie erkennen.</p>
   <div class="lines"></div>
 </section>
+<section id="quiz">
+  <header>
+    <div><small>WONDERLYNX &nbsp; / &nbsp; WIEN &nbsp; / &nbsp; HÖRQUIZ</small>
+      <h2>Welche Figur hörst du?</h2>
+      <p>Könntest du eine Figur mit geschlossenen Augen erkennen? Probiert es mit drei Tönen aus.</p>
+    </div>
+    <img src="../images/WL-125.webp" alt="Eine Figur im goldenen Rahmen der Uhr neben drei Noten">
+  </header>
+  <h3>Warum heißt die Uhr Ankeruhr?</h3>
+  <p>Ein Anker hält ein Schiff an seinem Platz. Als Zeichen kann er für Sicherheit stehen. Eine Versicherung in Wien hieß „Der Anker“. Sie ließ die Uhr bauen.</p>
+  <p>Was gibt dir Halt? Zeichne ein Zeichen dafür. Kann jemand erraten, was es bedeutet?</p>
+  <div class="lines"></div>
+  <h3>Drei kleine Melodien</h3>
+  <p>Diese Tonfolgen haben wir für das Spiel erfunden. Singt sie auf „la“ oder spielt sie auf dem Glockenspiel. An der echten Uhr hört ihr andere Musik.</p>
+  <div class="cards">
+    <div><b>Marc Aurel</b><br>tief · mittel · hoch<br>C – E – G</div>
+    <div><b>Maria Theresia</b><br>hoch · mittel · tief<br>G – E – C</div>
+    <div><b>Joseph Haydn</b><br>tief · hoch · tief<br>C – G – C</div>
+  </div>
+  <div class="quiz" hidden>
+    <button type="button" id="listen">Drei Töne hören</button>
+    <button type="button" id="next" hidden>Nächste Runde</button>
+    <div id="answers" hidden>
+      <button type="button" data-answer="0">Marc Aurel</button>
+      <button type="button" data-answer="1">Maria Theresia</button>
+      <button type="button" data-answer="2">Joseph Haydn</button>
+    </div>
+    <p id="feedback" role="status">Hör zu und tippe dann auf den Namen.</p>
+  </div>
+  <h3>Erfindet ein Quiz auf Papier</h3>
+  <p>Wählt zwei Figuren. Zeichnet zwei große Tasten mit ihren Bildern und erfindet für jede Figur einen Rhythmus. Spielt beide einmal vor und zeigt auf die passenden Bilder.</p>
+  <p>Spielt jetzt nur einen Rhythmus. Versteckt die Lösung unter einer Papierklappe. Das andere Team tippt auf ein Bild und schaut nach. Tauscht die Rollen.</p>
+  <h3>Was hört ihr am Hohen Markt?</h3>
+  <p>Merkt euch beim Mittagsumzug eine Figur. Summt den Anfang ihrer Melodie nach. Wer hat dieselbe Figur gehört? Vergleicht eure Beobachtungen.</p>
+  <div class="lines"></div>
+</section>
+<section id="bauen">
+  <header>
+    <div><small>WONDERLYNX &nbsp; / &nbsp; WIEN &nbsp; / &nbsp; BASTELBOGEN</small>
+      <h2>Unsere Klassenankeruhr</h2>
+      <p>Wer zeigt an, dass es Zeit für die Jause ist? Lasst vier Figuren durch euren Schultag wandern.</p>
+    </div>
+    <img src="../images/WL-126.webp" alt="Drei gebastelte Figuren ziehen auf einer Papieruhr vorbei">
+  </header>
+  <h3>1 · Eure vier Momente</h3>
+  <p>Wählt vier Momente vom Ankommen bis zum Heimgehen. Teilt euch in vier Gruppen. Jede Gruppe zeichnet eine Figur in eine Karte und schreibt ihr leises Geräusch dazu.</p>
+  <div class="cards cutouts">
+    <div><b>1 · Wann?</b><span>Unser Klang</span></div>
+    <div><b>2 · Wann?</b><span>Unser Klang</span></div>
+    <div><b>3 · Wann?</b><span>Unser Klang</span></div>
+    <div><b>4 · Wann?</b><span>Unser Klang</span></div>
+  </div>
+  <h3>2 · Baut den Schieber</h3>
+  <p>Schneidet die Karten entlang der gestrichelten Linien aus. Klebt sie der Reihe nach auf einen langen Papierstreifen. Lasst an beiden Enden Platz zum Ziehen.</p>
+  <p>Lasst einen Erwachsenen zwei senkrechte Schlitze in einen Karton schneiden. Sie sollen etwas länger als die Kartenhöhe sein. Dazwischen soll eine Karte Platz haben.</p>
+  <h3>3 · Zeit für euren Umzug</h3>
+  <p>Fädelt den Streifen von hinten durch den linken Schlitz und durch den rechten wieder zurück. Zieht nach links. Wenn eure Figur erscheint, macht ihr euer Geräusch. Woran erkennt ihr, dass der Tag von vorn beginnt?</p>
+</section>
 </main>
+<script>
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  const melodies = [[262,330,392], [392,330,262], [262,392,262]];
+  const listen = document.querySelector('#listen');
+  const next = document.querySelector('#next');
+  const answers = document.querySelector('#answers');
+  const feedback = document.querySelector('#feedback');
+  let audio, target;
+
+  if (Audio) document.querySelector('.quiz').hidden = false;
+  async function play() {
+    listen.disabled = true;
+    next.disabled = true;
+    try {
+      audio ??= new Audio();
+      await audio.resume();
+      const start = audio.currentTime;
+      melodies[target].forEach((frequency, index) => {
+        const note = audio.createOscillator();
+        const volume = audio.createGain();
+        const at = start + index * 0.54;
+        note.frequency.value = frequency;
+        volume.gain.setValueAtTime(0, at);
+        volume.gain.linearRampToValueAtTime(0.12, at + 0.02);
+        volume.gain.exponentialRampToValueAtTime(0.0001, at + 0.48);
+        note.connect(volume).connect(audio.destination);
+        note.start(at);
+        note.stop(at + 0.5);
+      });
+      listen.textContent = 'Noch einmal hören';
+      answers.hidden = false;
+      feedback.textContent = 'Welche Figur passt zu den drei Tönen?';
+    } catch {
+      feedback.textContent = 'Der Ton funktioniert gerade nicht. Singt euch die Melodien vor.';
+    } finally {
+      setTimeout(() => { listen.disabled = next.disabled = false; }, 1600);
+    }
+  }
+  function startRound() {
+    const choices = melodies.map((_, index) => index).filter(index => index !== target);
+    target = choices[Math.floor(Math.random() * choices.length)];
+    next.hidden = true;
+    play();
+  }
+  listen.onclick = () => target === undefined ? startRound() : play();
+  next.onclick = startRound;
+  for (const button of answers.children) {
+    button.onclick = () => {
+      const correct = Number(button.dataset.answer) === target;
+      feedback.textContent = correct ? 'Genau, das war ' + button.textContent + '!' : 'Hör noch einmal hin. Ist der letzte Ton höher, tiefer oder gleich hoch wie der erste?';
+      next.hidden = !correct;
+    };
+  }
+</script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 # WonderLynx2 — do zrobienia
 
-Proponowana kolejność prac. Zacząć od oceny kategorii i poprawy opisów. Równolegle sprawdzić dostęp do Drive. Prace nad katalogiem mogą trwać także podczas oczekiwania na autoryzację.
+Kolejne decyzje dotyczą dostępu do Drive i sprawdzenia kart z pedagogami. Widoczność w katalogu nadal ustala administrator.
 
 ## P0 — kategorie i zrozumiałe opisy
 
-- [ ] **Ocenić obecną taksonomię.** Porównać kategorie z wytycznymi BiM i ustalić, w jakim zakresie warto do nich nawiązać. Sprawdzić, czy obecne kategorie pasują do aktywności i ułatwiają ich wyszukiwanie. Rozważyć pozostawienie kategorii, uproszczenie podziału lub całkowitą rezygnację z kategorii.
-- [ ] Ponownie przeanalizować wszystkie opisy aktywności. Każdy opis powinien jasno wyjaśniać, co robią uczestnicy i jaki jest cel aktywności. W przypadku **Gemeinsamkeiten** sformułowanie „Eine Wolke aus Traumwörtern” jest niezrozumiałe i pomija główny cel aplikacji. Uczestnicy tworzą w niej **chmurę zainteresowań**, dzięki której mogą odkryć, co ich łączy.
+- [x] [Porównać kategorie z materiałami BiM](docs/taksonomia.md). Zachować osiem skrótów i połączyć tematy tagami. W podręczniku nr 4890 na s. 4 PDF kolory dotyczą cyklu planowania zajęć.
+- [x] Przejrzeć 203 karty. Uprościć 105 krótkich opisów. W **Gemeinsamkeiten** pokazać, jak przez chmurę zainteresowań znaleźć osoby ze wspólnym hobby.
 
 ## P0 — integracja z Google Drive
 
@@ -17,20 +17,24 @@ Proponowana kolejność prac. Zacząć od oceny kategorii i poprawy opisów. Ró
 
 ## P1 — wyszukiwanie i filtrowanie
 
-- [ ] Zmienić nazwę kategorii **Technik** na **IT**.
-- [ ] **Dodać pory roku do taksonomii** niezależnie od decyzji o kategoriach. Uwzględnić wszystkie cztery pory roku (Frühling, Sommer, Herbst, Winter).
-- [ ] **Rozbudować filtrowanie według tagów.**
-  - [ ] Wyświetlać tagi w kontenerze (`div`), który dopasowuje się do szerokości ekranu. Tagi powinny zawijać się do kolejnych wierszy.
-  - [ ] Posortować tagi alfabetycznie zgodnie z językiem interfejsu (`de-AT`). Każdą grupę poprzedzić nagłówkiem z odpowiednią literą alfabetu.
-  - [ ] Przy każdym tagu wyświetlać w nawiasie liczbę pasujących aktywności, np. **Musik (12)**.
-  - [ ] Po każdym wyborze zawężać wyniki do aktywności, które mają wszystkie zaznaczone tagi. Spośród pozostałych tagów pokazywać tylko te, które występują w aktualnych wynikach. Aktualizować liczniki i ukrywać puste grupy literowe.
-  - [ ] Pozostawić zaznaczone tagi widoczne i umożliwić ich odznaczanie. Po odznaczeniu ponownie przeliczyć wyniki i przywrócić pasujące tagi.
+- [x] Zmienić nazwę kategorii **Technik** na **IT**.
+- [x] **Dodać pory roku do taksonomii** niezależnie od decyzji o kategoriach. Uwzględnić wszystkie cztery pory roku (Frühling, Sommer, Herbst, Winter).
+- [x] **Rozbudować filtrowanie według tagów.**
+  - [x] Wyświetlać tagi w kontenerze (`div`), który dopasowuje się do szerokości ekranu. Tagi powinny zawijać się do kolejnych wierszy.
+  - [x] Posortować tagi alfabetycznie zgodnie z językiem interfejsu (`de-AT`). Każdą grupę poprzedzić nagłówkiem z odpowiednią literą alfabetu.
+  - [x] Przy każdym tagu wyświetlać w nawiasie liczbę pasujących aktywności, np. **Musik (12)**.
+  - [x] Po każdym wyborze zawężać wyniki do aktywności, które mają wszystkie zaznaczone tagi. Spośród pozostałych tagów pokazywać tylko te, które występują w aktualnych wynikach. Aktualizować liczniki i ukrywać puste grupy literowe.
+  - [x] Pozostawić zaznaczone tagi widoczne i umożliwić ich odznaczanie. Po odznaczeniu ponownie przeliczyć wyniki i przywrócić pasujące tagi.
 
 ## P1 — przygotowanie kart do publikacji
 
-- [ ] Uzupełnić materiały Ankeruhr o udostępnione materiały źródłowe. Zweryfikować adres Timagio na Azure i stan aplikacji Komponisten.
-- [ ] Zweryfikować scenariusze pilotażowe z pedagogami. Uzupełnić czasy, materiały i koszty przed udostępnieniem filtrów opartych na tych danych.
-- [ ] Przed publikacją zatwierdzić treść i ilustracje nowych kart.
+- [x] Rozszerzyć [materiały Ankeruhr](ankeruhr/index.html) na podstawie udostępnionej dokumentacji. Dodać znaczenia słowa „Anker”, quiz z własnymi motywami, zadanie do obserwacji i szablon klasowego zegara. Zachować cztery osobne karty.
+- [x] Sprawdzić stan [Komponisten](https://github.com/rudolphreti/Komponisten). W repozytorium jest edytor kart „Klangspuren”. [Wdrożenie edytora](https://github.com/rudolphreti/Komponisten/actions/runs/42403727126) zakończyło się powodzeniem. W WonderLynx pozostawić status **Idee**.
+- [ ] Potwierdzić właściwy adres **Timagio** na Azure dla WL-012, WL-037 i WL-075, przetestować działanie i dopiero wtedy włączyć odnośnik. W udostępnionych plikach i przeszukanych repozytoriach brakuje potwierdzonego adresu.
+- [x] Przygotować prywatny arkusz do prób z pedagogami. Zawiera 12 propozycji, założenia czasowe, materiały, warunki kosztowe, 15 prób wyszukiwania i przegląd opisów oraz miniatur. Zamiast wycofanego WL-079 zaproponowano WL-110.
+- [ ] Zweryfikować scenariusze z pedagogami. Zmierzyć rzeczywisty czas przygotowania i trwania, sprawdzić ilości materiałów i koszt na dziecko. Dopiero po weryfikacji udostępnić filtry czasu całych zajęć i budżetu.
+- [x] Sprawdzić przypisanie ilustracji. Każda z 203 kart ma własną miniaturę. Poprawić WL-109 i uzupełnić WL-131–137.
+- [ ] Zatwierdzić opis, ilustrację i prawa do materiałów na każdej nowej karcie przed oznaczeniem jej jako **Öffentlich**. Przy wycieczkach zweryfikować także trasę i aktualne warunki.
 
 ## P2 — instrukcje dla agentów AI
 

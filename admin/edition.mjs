@@ -9,6 +9,6 @@ export function examples() {
   return [...baseline,...additions].map(a => {
     const {extraTags = [],...patch} = changes[a.ref] ?? {};
     return {visibility:'draft', app_ids:[], ...a, ...patch,
-      topic:prepare(a).topic, tags:[...new Set([...a.tags,...extraTags])]};
+      topic:prepare(a).topic, tags:[...new Set([...(patch.tags ?? a.tags),...extraTags])]};
   });
 }

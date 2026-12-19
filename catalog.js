@@ -2,12 +2,12 @@
 export const topics = {
   trips: ['Ausflüge', [4, 13, 54, 71]],
   nature: ['Natur', [23, 64, 65, 76, 77, 89, 96, 115, 117]],
-  art: ['Kreativität', [1, 2, 10, 14, 17, 21, 22, 27, 50, 51, 58, 59, 78, 79, 80, 83, 90, 110, 114, 124]],
+  art: ['Kreativität', [1, 2, 10, 14, 17, 21, 22, 27, 50, 51, 58, 59, 62, 78, 79, 80, 83, 90, 94, 110, 114, 124]],
   music: ['Musik', [3, 20, 35, 46, 48, 52, 53, 61, 63, 72, 73, 74, 75, 81, 85, 87, 88, 92, 122]],
   sport: ['Bewegung', [8, 9, 15, 26, 30, 32, 66, 69, 101, 102, 103, 108]],
-  science: ['Wissen', [6, 7, 16, 18, 28, 29, 33, 34, 38, 39, 40, 42, 60, 68, 70, 82, 84, 91, 93, 95, 104, 105, 113, 116, 118, 119]],
-  tech: ['Technik', [5, 19, 24, 25, 37, 41, 49, 62, 67, 98, 99, 100, 107, 109, 120, 121]],
-  social: ['Miteinander', [11, 12, 31, 36, 43, 44, 45, 47, 55, 56, 57, 86, 94, 97, 106, 111, 112, 123]],
+  science: ['Wissen', [6, 7, 16, 18, 19, 24, 28, 29, 33, 34, 38, 39, 40, 42, 60, 68, 70, 84, 91, 93, 95, 104, 105, 113, 116, 118, 119]],
+  tech: ['IT', [5, 25, 37, 41, 49, 67, 98, 99, 100, 107, 120, 121]],
+  social: ['Miteinander', [11, 12, 31, 36, 43, 44, 45, 47, 55, 56, 57, 82, 86, 97, 106, 109, 111, 112, 123]],
 };
 
 export function normalize(value) {
@@ -21,6 +21,41 @@ export function normalize(value) {
 export const gradeTags = [1, 2, 3, 4].map(number => number + '. Klasse');
 export const normalTags = tags => tags.filter(t => !gradeTags.includes(t));
 export const gradesOf = tags => gradeTags.filter(t => tags.includes(t));
+
+export const seasonTags = ['Frühling', 'Sommer', 'Herbst', 'Winter'];
+export const seasonsOf = tags => seasonTags.filter(tag => tags.includes(tag));
+export const freeTags = tags => normalTags(tags).filter(tag => !seasonTags.includes(tag));
+
+// The topic IT should not match words like „mit“ or „Zeit“.
+export const matchesTerm = (text, term) => term === 'it' ? /\bit\b/u.test(text) : text.includes(term);
+
+const collator = new Intl.Collator('de-AT', {numeric:true});
+function groupLabel(tag) {
+  const first = tag.trim().normalize('NFD').charAt(0).toLocaleUpperCase('de-AT');
+  if (/[0-9]/.test(first)) return '0–9';
+  return /[A-Z]/.test(first) ? first : '#';
+}
+
+// The input has already passed every active filter, including the selected tags.
+// Searching inside the picker narrows the available choices only.
+export function tagGroups(matches, selected, query = '') {
+  const counts = new Map();
+  const needle = normalize(query);
+  for (const activity of matches) {
+    for (const tag of new Set(activity.tags)) {
+      if (!selected.has(tag) && matchesTerm(normalize(tag), needle)) {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+    }
+  }
+  const groups = new Map();
+  for (const [tag, count] of [...counts].sort(([a],[b]) => collator.compare(a,b))) {
+    const letter = groupLabel(tag);
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push({tag, count});
+  }
+  return groups;
+}
 
 const sentences = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('de-AT', { granularity: 'sentence' }) : null;
@@ -106,10 +141,10 @@ export function results(activities, { query = '', topic, tags = [], favorites, s
   const matches = activities.filter(a =>
     (!topic || topic === a.topic) && (!pilot || a.pilot) &&
     (!favorites || favorites.has(a.id)) && tags.every(tag => a.tags.includes(tag)) &&
-    terms.every(term => a.search.includes(term))
+    terms.every(term => matchesTerm(a.search, term))
   );
   if (topic === 'trips') return filterTrips(matches, tripFilters);
-  const inTitle = a => terms.every(term => a.name.includes(term));
+  const inTitle = a => terms.every(term => matchesTerm(a.name, term));
   return matches.sort((a, b) => {
     if (sort === 'az') return a.title.localeCompare(b.title, 'de-AT') || a.id.localeCompare(b.id);
     return Number(inTitle(b)) - Number(inTitle(a));

@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { normalize, topics, costs, tripFacts, tripControls, filterTrips, gradeTags, normalTags, gradesOf } from '../catalog.js';
+import { normalize, matchesTerm, topics, costs, tripFacts, tripControls, filterTrips, gradeTags, normalTags, gradesOf, seasonTags, seasonsOf, freeTags } from '../catalog.js';
 
 import { cardFiles } from './resources.js';
 import { activityColumns, saveExisting } from './activity-save.js';
@@ -73,7 +73,7 @@ function thumbnail(img,a) {
   const fallback = $('.brand img').src;
   img.onerror = () => { img.onerror = null; img.src = fallback; };
   if (!/^WL-\d{3,}\.webp$/.test(file)) img.src = fallback;
-  else if (!examples) img.src = '../images/' + file + (file === 'WL-110.webp' ? '?v=2' : '');
+  else if (!examples) img.src = '../images/' + file + (['WL-109.webp','WL-110.webp'].includes(file) ? '?v=2' : '');
   else img.src = examples.media[file] ? 'data:image/webp;base64,' + examples.media[file] : fallback;
 }
 
@@ -95,31 +95,34 @@ function updateTags() {
   if (tags.has(previous)) filter.value = previous;
 }
 
-function gradePicker(title) {
+function tagPicker(title, options, labelFor = tag => tag) {
   const group = element('div', '', 'grade-picker');
   group.setAttribute('role','group');
-  group.setAttribute('aria-label','Klassen · ' + title);
-  for (const [index,tag] of gradeTags.entries()) {
+  group.setAttribute('aria-label',title);
+  for (const tag of options) {
     const label = element('label');
     const box = element('input');
     box.type = 'checkbox';
     box.value = tag;
     box.setAttribute('aria-label',tag + ' · ' + title);
-    label.append(box, String(index + 1));
+    label.append(box, labelFor(tag));
     group.append(label);
   }
   return group;
 }
 
-function checkGrades(group, tags) {
+function markTags(group, tags) {
   for (const box of group.querySelectorAll('input')) box.checked = tags.includes(box.value);
 }
 
-function chosenGrades(group) {
+function chosenTags(group) {
   return Array.from(group.querySelectorAll('input:checked'), box => box.value);
 }
 
+const gradePicker = title => tagPicker('Klassen · ' + title,gradeTags,tag => tag[0]);
 const editorGrades = gradePicker('Projekt');
+const editorSeasons = tagPicker('Jahreszeiten',seasonTags);
+$('#editor-seasons').append(editorSeasons);
 $('#editor-grades').append(editorGrades);
 for (const tag of gradeTags) $('#by-grade').add(new Option(tag, tag));
 
@@ -170,7 +173,7 @@ function makeRow(a) {
   const grades = gradePicker(a.title);
   grades.onchange = () => {
     const tags = draft(a).tags;
-    stage(a, {tags:[...normalTags(tags), ...chosenGrades(grades)]});
+    stage(a, {tags:[...normalTags(tags), ...chosenTags(grades)]});
   };
   cell.append(element('span','Klassen','mobile-label'), grades);
   row.append(cell);
@@ -200,7 +203,7 @@ function syncRow(a) {
   }
   const group = row.querySelector('.grade-picker');
   group.classList.toggle('modified', gradesOf(view.tags).join() !== gradesOf(a.tags).join());
-  checkGrades(group, view.tags);
+  markTags(group, view.tags);
 }
 
 // Keep the last saved record intact for filters, statistics and conflict checks.
@@ -351,7 +354,7 @@ function render() {
     if (grade === 'unassigned' ? gradesOf(a.tags).length : grade && !a.tags.includes(grade)) return false;
     if (tag && !a.tags.includes(tag)) return false;
     const text = normalize([a.ref,a.title,a.description,topics[a.topic]?.[0],a.trip?.route,library.search(a),...a.tags].join(' '));
-    return terms.every(t=>text.includes(t)) && statusKeys.every(k => {
+    return terms.every(t=>matchesTerm(text,t)) && statusKeys.every(k => {
       const value = $('#by-' + k).value;
       return !value || a[k] === value;
     });
@@ -530,7 +533,7 @@ function tripValues() {
 }
 
 function snapshot() {
-  return { trip:tripValues(), ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), apps:library.ids(), grades: chosenGrades(editorGrades) };
+  return { trip:tripValues(), ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), apps:library.ids(), grades: chosenTags(editorGrades), seasons:chosenTags(editorSeasons) };
 }
 function dirty() {
   return dialog.open && (JSON.stringify(original)!==JSON.stringify(snapshot()) ||
@@ -665,10 +668,11 @@ function showConflict({current,changes,conflicts}) {
 }
 
 function setFields(a) {
-  for (const k of editable) fields[k].value = k === 'tags' ? normalTags(a.tags).join(', ') : a[k] ?? '';
+  for (const k of editable) fields[k].value = k === 'tags' ? freeTags(a.tags).join(', ') : a[k] ?? '';
   for (const field of tripFields.elements) field.value = a.trip?.[field.name] ?? '';
   library.showPicked(a.app_ids ?? []);
-  checkGrades(editorGrades, a.tags);
+  markTags(editorGrades, a.tags);
+  markTags(editorSeasons, a.tags);
 }
 function fillForm(a) {
   setFields(a);
@@ -708,11 +712,15 @@ $('#details').onsubmit = async event => {
   for (const k of editable) {
     if (k === 'tags') {
       const changedTags = creating || values.tags !== original.tags;
-      if (!changedTags && JSON.stringify(values.grades) === JSON.stringify(original.grades)) continue;
+      if (!changedTags && JSON.stringify(values.grades) === JSON.stringify(original.grades) &&
+          JSON.stringify(values.seasons) === JSON.stringify(original.seasons)) continue;
       const tags = changedTags ? [...new Set(values.tags.split(',').map(t=>t.trim()).filter(Boolean))]
-        : normalTags(draft(selected).tags);
+        : freeTags(draft(selected).tags);
       if (gradesOf(tags).length) return message('#result','Wähle die Klassen über der Kurzbeschreibung aus.',true);
-      changes.tags = [...tags,...values.grades];
+      if (tags.some(t => seasonTags.some(season => normalize(t) === normalize(season)))) {
+        return message('#result','Wähle die Jahreszeiten über die Kästchen aus.',true);
+      }
+      changes.tags = [...tags,...values.seasons,...values.grades];
     } else if (creating || values[k] !== original[k]) {
       changes[k] = values[k].trim() || null;
     }

@@ -1,4 +1,4 @@
-import { classroomExercise, gradesOf, normalize, prepare, resolveId, results, topics, tripControls, tripFacts } from './catalog.js';
+import { classroomExercise, gradesOf, tagGroups, prepare, resolveId, results, topics, tripControls, tripFacts } from './catalog.js';
 
 const $ = selector => document.querySelector(selector);
 const paths = {
@@ -36,7 +36,7 @@ const search = $('#search-input');
 const tripFilters = tripControls($('#trip-filters'), render);
 const startTopic = new URL(location.href).searchParams.get('topic');
 const state = { topic: startTopic === 'trips' ? 'trips' : '', tags: [], pilot: false, saved: false };
-let activities = [], visible = [], tags = [], favorites = new Set(), storageKey, media;
+let activities = [], visible = [], favorites = new Set(), storageKey, media;
 let loading = false, reloadRequested = false, failed = false;
 
 function element(tag, text, className) {
@@ -59,7 +59,7 @@ function picture(a) {
   img.alt = '';
   img.loading = 'lazy';
   const file = a.images?.[0];
-  img.src = media?.[a.ref] ?? (/^WL-\d{3,}\.webp$/.test(file) ? 'images/' + file + (file === 'WL-110.webp' ? '?v=2' : '') : 'images/lynx.webp');
+  img.src = media?.[a.ref] ?? (/^WL-\d{3,}\.webp$/.test(file) ? 'images/' + file + (['WL-109.webp','WL-110.webp'].includes(file) ? '?v=2' : '') : 'images/lynx.webp');
   img.onerror = () => { img.onerror = null; img.src = $('img[fetchpriority]').src; };
   return img;
 }
@@ -173,7 +173,7 @@ function render() {
   selected.replaceChildren();
   if (state.pilot) selected.append(control('Pilotideen', 'chip', () => { state.pilot = false; render(); }, 'close'));
   for (const tag of state.tags) {
-    selected.append(control(tag, 'chip', () => {
+    selected.append(control(tag + ' (' + visible.length + ')', 'chip', () => {
       state.tags = state.tags.filter(t => t !== tag);
       render();
     }, 'close'));
@@ -197,43 +197,63 @@ function render() {
 function showFilters() {
   const selection = new Set(state.tags);
   const pilot = $('#pilot');
+  const input = $('#tag-search');
+  const list = $('#tags');
+  const chosen = $('#chosen-tags');
+  input.value = '';
   pilot.checked = state.pilot;
-  const update = () => {
-    const count = find({ tags: [...selection], pilot: pilot.checked }).length;
-    $('#apply').textContent = count + ' Treffer anzeigen';
-  };
-  const showTags = () => {
-    const list = $('#tags');
+
+  function chip(tag, count, active) {
+    const button = control(tag + ' (' + count + ')', 'chip', () => {
+      if (active) selection.delete(tag);
+      else selection.add(tag);
+      input.value = '';
+      draw();
+      // Rebuilding the list removes the focused button. Keep keyboard navigation
+      // in the dialog and make the next matching choices immediately visible.
+      (active ? input : chosen.lastElementChild).focus({preventScroll:true});
+      chosen.scrollTop = chosen.scrollHeight;
+    }, active ? 'close' : null);
+    button.setAttribute('aria-pressed', active);
+    return button;
+  }
+
+  function draw() {
+    const matches = find({tags:[...selection], pilot:pilot.checked});
+    $('#apply').textContent = matches.length + ' Treffer anzeigen';
+    chosen.replaceChildren(...Array.from(selection, tag => chip(tag, matches.length, true)));
+    chosen.hidden = !selection.size;
+    const groups = tagGroups(matches, selection, input.value);
     list.replaceChildren();
-    for (const tag of tags.filter(t => normalize(t).includes(normalize($('#tag-search').value)))) {
-      const button = control(tag, 'chip', () => {
-        if (selection.has(tag)) selection.delete(tag);
-        else selection.add(tag);
-        button.setAttribute('aria-pressed', selection.has(tag));
-        update();
-      });
-      button.setAttribute('aria-pressed', selection.has(tag));
-      list.append(button);
+    for (const [letter, options] of groups) {
+      const row = element('div', '', 'tag-group');
+      row.setAttribute('role','group');
+      row.setAttribute('aria-label',letter);
+      row.append(element('h4',letter), ...options.map(({tag,count}) => chip(tag,count,false)));
+      list.append(row);
     }
-    if (!list.childElementCount) list.textContent = 'Kein Schlagwort gefunden.';
-    update();
-  };
-  $('#tag-search').value = '';
-  $('#tag-search').oninput = showTags;
+    if (!groups.size) list.append(element('p', !matches.length
+      ? 'Keine Treffer. Entferne einen Filter.'
+      : input.value ? 'Kein passendes Schlagwort gefunden.' : 'Keine weiteren Schlagwörter.'));
+    list.scrollTop = 0;
+  }
+  input.oninput = draw;
   $('#clear-tags').onclick = () => {
     selection.clear();
     pilot.checked = false;
-    $('#tag-search').value = '';
-    showTags();
+    input.value = '';
+    draw();
   };
-  pilot.onchange = update;
-  $('#apply').onclick = () => {
+  pilot.onchange = draw;
+  $('#cancel-filters').onclick = () => filters.close();
+  $('#filters form').onsubmit = event => {
+    event.preventDefault();
     state.tags = [...selection];
     state.pilot = pilot.checked;
     filters.close();
     render();
   };
-  showTags();
+  draw();
   filters.showModal();
 }
 
@@ -406,8 +426,8 @@ function syncUrl() {
 
 function setActivities(rows) {
   activities = rows.map(prepare);
-  tags = [...new Set(activities.flatMap(a => a.tags))].sort((a,b) => a.localeCompare(b, 'de-AT'));
-  state.tags = state.tags.filter(tag => tags.includes(tag));
+  const tags = new Set(activities.flatMap(a => a.tags));
+  state.tags = state.tags.filter(tag => tags.has(tag));
   $('#pilot-option').hidden = !activities.some(a => a.pilot);
 }
 

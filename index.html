@@ -67,14 +67,16 @@
   </main>
   <dialog id="filters" aria-labelledby="filter-title">
     <form method="dialog">
-      <div class="bar"><h2 id="filter-title">Filter</h2><button class="circle" aria-label="Schließen"><i data-icon="close"></i></button></div>
+      <div class="bar"><h2 id="filter-title">Filter</h2><button type="button" class="circle" aria-label="Schließen" id="cancel-filters"><i data-icon="close"></i></button></div>
       <label id="pilot-option" hidden><input type="checkbox" id="pilot"> Nur Pilotideen</label>
       <h3>Schlagwörter</h3>
-      <input id="tag-search" type="search" aria-label="Schlagwörter suchen" placeholder="Schlagwort suchen">
+      <p id="tag-hint">Du siehst Ideen, zu denen alle gewählten Wörter passen.</p>
+      <input id="tag-search" type="search" aria-label="Schlagwörter suchen" aria-describedby="tag-hint" placeholder="Schlagwort suchen">
+      <div id="chosen-tags" role="group" aria-label="Ausgewählt" hidden></div>
       <div id="tags"></div>
       <div class="actions">
         <button type="button" id="clear-tags">Zurücksetzen</button>
-        <button type="button" class="primary pill" id="apply"></button>
+        <button type="submit" class="primary pill" id="apply" aria-live="polite"></button>
       </div>
     </form>
   </dialog>

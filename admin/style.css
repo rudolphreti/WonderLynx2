@@ -74,7 +74,9 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 .grade-picker label:has(:checked){background:#ddf3e7;border-color:#96cbb1;color:#075346}
 .grade-picker label:hover{border-color:var(--green)}
 .grade-picker input{width:15px;height:15px;margin:0;padding:0;cursor:pointer;accent-color:var(--green)}
-#editor-grades legend{font-size:.9rem;font-weight:850;margin-bottom:6px;padding:0}
+#editor-seasons .grade-picker{max-width:none;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}
+#editor-seasons{gap:7px}
+#editor-seasons legend,#editor-grades legend{font-size:.9rem;font-weight:850;margin-bottom:6px;padding:0}
 #save-status:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;padding:11px 20px;width:max-content;max-width:92vw;color:white;background:#075e53;box-shadow:0 5px 20px #132e3820;border-radius:12px;pointer-events:none}
 #save-status.error{background:#9e3326}
 #dashboard:has(#batch:not([hidden])){padding-bottom:105px}

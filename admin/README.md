@@ -19,6 +19,8 @@ In der Tabelle kannst du **Sichtbarkeit** und **Klassen** für mehrere Projekte 
 
 Klicke auf Titel oder Bild, um ein Projekt zu öffnen. Schreibe in der Kurzbeschreibung in ein bis zwei Sätzen, was die Kinder tun oder beobachten. Für Ablauf, Materialien, Lernziele und Sicherheit gibt es eigene Felder. Persönliche Daten von Kindern gehören nicht in die Eingabefelder.
 
+Unter **Jahreszeiten** kannst du Frühling, Sommer, Herbst und Winter einzeln oder zusammen auswählen. Lass die Kästchen frei, wenn keine Jahreszeit besonders gut passt. Im Katalog und in der Verwaltung findest du die Jahreszeiten als Schlagwörter. Änderungen an den Klassen in der Tabelle behalten die Jahreszeiten bei.
+
 Wenn du bei einem bestehenden Projekt die Sichtbarkeit, Klassen oder verknüpften Apps änderst, wähle **In Tabelle übernehmen** und speichere anschließend unten in der Liste. Das gilt auch für Projekte mit offenen Tabellenänderungen. Reine Textänderungen und neue Projekte lassen sich direkt speichern. Private Notizen werden separat gespeichert und bleiben für Besucher unsichtbar.
 
 Die Klassen werden als reservierte Schlagwörter von `1. Klasse` bis `4. Klasse` in `tags` gespeichert. Ältere Angaben zur Einsatzbereitschaft und zu Gruppenversuchen bleiben in der Datenbank erhalten. Die Verwaltung verwendet diese Felder nicht mehr.

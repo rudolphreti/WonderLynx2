@@ -3,7 +3,7 @@
 from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
 import json, time, base64
-import sys, shutil
+import sys, shutil, re
 from urllib.parse import urlparse, parse_qs
 path = Path(sys.argv[1] if len(sys.argv) > 1 else 'WonderLynx2-Admin.html').resolve()
 hosted = path.is_dir()
@@ -142,6 +142,20 @@ with sync_playwright() as pw:
             p.set_viewport_size(dict(width=width, height=844))
             expect(q('.admin-link')).to_be_visible()
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        p.goto(base + 'ankeruhr/#quiz')
+        expect(q('main > section')).to_have_count(4)
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        q('#listen').click()
+        expect(q('#answers')).to_be_visible()
+        answer = p.evaluate('target')
+        q('[data-answer]').nth((answer + 1) % 3).click()
+        expect(q('#next')).to_be_hidden()
+        q('[data-answer]').nth(answer).click()
+        expect(q('#feedback')).to_contain_text('Genau')
+        q('#next').click()
+        assert p.evaluate('target') != answer
+        q('nav > a').click()
+        expect(p).to_have_url(base)
         q('.admin-link').click()
         expect(p).to_have_url(base + 'admin/')
         expect(q('#login')).to_be_visible()
@@ -200,6 +214,18 @@ with sync_playwright() as pw:
         q('#close').click()
         q('#reset').click()
         expect(q('.card')).to_have_count(129)
+        q('#search').fill('WL-109')
+        expect(q('.card')).to_contain_text('Interessenwolke')
+        q('.card').click()
+        q('#editor-seasons input[value=Herbst]').check()
+        q('#save').click()
+        expect(q('#result')).to_contain_text('gespeichert')
+        q('#close').click()
+        q('.card').click()
+        expect(q('#editor-seasons input[value=Herbst]')).to_be_checked()
+        expect(q('[name=tags]')).not_to_have_value(re.compile('.*Herbst.*'))
+        q('#close').click()
+        q('#reset').click()
         q('#by-topic').select_option('trips')
         expect(q('#trip-filters')).to_be_visible()
         q('#new').click()
@@ -440,6 +466,16 @@ with sync_playwright() as pw:
     if hosted:
         expect(public.locator('.activity-card')).to_have_count(1)
         expect(public.locator('.grade-line')).to_contain_text('1. Klasse · 2. Klasse · 3. Klasse')
+        public.set_viewport_size(dict(width=320, height=568))
+        public.locator('#filter').click()
+        public.locator('#tags button').filter(has_text='Physik (1)').click()
+        expect(public.locator('#chosen-tags button')).to_have_text('Physik (1)')
+        assert public.locator('#chosen-tags').evaluate('el => el.clientHeight >= 40 && el.scrollWidth <= el.clientWidth')
+        public.locator('#tag-search').fill('ohnetreffer')
+        expect(public.locator('#tags h4')).to_have_count(0)
+        public.locator('#chosen-tags button').click()
+        expect(public.locator('#tags h4')).not_to_have_count(0)
+        public.locator('#cancel-filters').click()
         public.locator('.activity-card a').click()
         expect(public.locator('#detail')).to_contain_text('Beschreibung 2')
         expect(public.locator('body')).not_to_contain_text('Notatka')
