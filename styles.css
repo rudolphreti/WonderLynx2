@@ -262,3 +262,12 @@ dialog .heart { right: 60px }
   .preview .search { margin-top: 9px }
   .preview footer #edition { display: none }
 }
+
+.resources,.related { display:grid; gap:8px; overflow-wrap:anywhere }
+.resources a,.related a { padding:10px 14px; border-radius:12px; line-height:1.45; text-decoration:none }
+.resources a { background:#00675e; color:white; display:grid; gap:2px }
+.resources strong::after { content: ' ↗'; font-family: system-ui,sans-serif }
+.resources small { color:#e4fffa }
+.resources a:hover { background:#004b46 }
+.related a { background:#e9f5ef; color:#00564e; font-weight:800 }
+.related a:hover { text-decoration:underline }

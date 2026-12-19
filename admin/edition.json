@@ -1,0 +1,568 @@
+{
+  "apps": [
+    {
+      "id": "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4",
+      "name": "Glockenspiel",
+      "label": "Glockenspiel öffnen",
+      "url": "https://rudolphreti.github.io/song-base/",
+      "status": "active"
+    },
+    {
+      "id": "d38fe305-8388-585e-853b-37a5766e44e8",
+      "name": "Memory PDF",
+      "label": "Memory gestalten",
+      "url": "https://rudolphreti.github.io/memory-pdf/",
+      "status": "active"
+    },
+    {
+      "id": "bf4342cc-0b40-5823-bb9a-e08ef91c3dbc",
+      "name": "Cicla",
+      "label": "Cicla öffnen",
+      "url": "https://rudolphreti.github.io/Cicla/",
+      "status": "active"
+    },
+    {
+      "id": "423ec4bc-6ca6-50e4-9b68-a0015a44e26a",
+      "name": "Gemeinsamkeiten",
+      "label": "Wortwolke erstellen",
+      "url": "https://rudolphreti.github.io/gemeinsamkeiten/",
+      "status": "active"
+    },
+    {
+      "id": "9a167b02-0635-541d-8ec3-a5798e94b321",
+      "name": "Klassenfotoalbum",
+      "label": "Klassenalbum gestalten",
+      "url": "https://rudolphreti.github.io/Lofoal/index-album.html",
+      "status": "active"
+    },
+    {
+      "id": "81f8f5ef-b2b6-52e1-bae5-3c21886dcab3",
+      "name": "MatheMeister",
+      "label": "Rechnen bis 20",
+      "url": "https://rudolphreti.github.io/MatheMeister/",
+      "status": "active"
+    },
+    {
+      "id": "f46a6c07-17ac-5519-80d2-0165cf7928d1",
+      "name": "Peeper Reisetagebuch",
+      "label": "Reisetagebuch öffnen",
+      "url": "https://rudolphreti.github.io/Lofoal/",
+      "status": "active"
+    },
+    {
+      "id": "4d1af9fd-d45b-5280-911b-99d95d7a0411",
+      "name": "WonderLynx",
+      "label": "Katalog testen",
+      "url": "https://rudolphreti.github.io/WonderLynx2/",
+      "status": "active"
+    },
+    {
+      "id": "c217c473-6c13-5a79-80a8-cc4eec53e158",
+      "name": "Zeitkuchen",
+      "label": "Spielzeit aufteilen",
+      "url": "https://rudolphreti.github.io/Aufmerksamkeitstorte/torte.html",
+      "status": "active"
+    },
+    {
+      "id": "1e67b217-ea76-5be8-9a8c-bcdb1766ff73",
+      "name": "Dezimalbrüche",
+      "label": "Euroanteile zeigen",
+      "url": "https://rudolphreti.github.io/DecimalFractionsVisualisator/",
+      "status": "review"
+    },
+    {
+      "id": "e1408097-20ac-523e-b9b0-dc28216ba383",
+      "name": "Münze werfen",
+      "label": "Münze werfen",
+      "url": "https://rudolphreti.github.io/MuenzeWerfen/",
+      "status": "active"
+    },
+    {
+      "id": "d07c95ac-95c4-586b-bfab-671fddc6f6f2",
+      "name": "Lernwörter",
+      "label": "Deutschen Satz üben",
+      "url": "https://rudolphreti.github.io/Lernwoerter/",
+      "status": "active"
+    },
+    {
+      "id": "1dbcf6f3-0a1c-5d22-b587-e2cbf55f7474",
+      "name": "Scratch",
+      "label": "Scratch öffnen",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "status": "active"
+    },
+    {
+      "id": "e1cae392-188b-5ab9-b054-cea87ac799c1",
+      "name": "ANTON",
+      "label": "ANTON öffnen",
+      "url": "https://anton.app/",
+      "status": "active"
+    },
+    {
+      "id": "c7a197dd-7f5f-51fa-88d3-6eb8d36779ab",
+      "name": "Stellarium Web",
+      "label": "Sternkarte öffnen",
+      "url": "https://stellarium-web.org/",
+      "status": "active"
+    },
+    {
+      "id": "b6f63ec9-6d52-5572-97c2-93f8f0b5715b",
+      "name": "Google Maps",
+      "label": "Karte öffnen",
+      "url": "https://www.google.com/maps/",
+      "status": "active"
+    },
+    {
+      "id": "2ec2e099-f433-5f86-b312-a8cb401e9969",
+      "name": "Scratch – Ideen",
+      "label": "Projektideen ansehen",
+      "url": "https://scratch.mit.edu/ideas",
+      "status": "active"
+    },
+    {
+      "id": "ad052199-4480-5809-90d6-5579b6089548",
+      "name": "WienMobil",
+      "label": "Verbindung suchen",
+      "url": "https://www.wienmobil.at/",
+      "status": "review"
+    },
+    {
+      "id": "3700e15d-01e2-5619-90a3-ffc3d18660a6",
+      "name": "Audacity",
+      "label": "Audacity ansehen",
+      "url": "https://www.audacityteam.org/",
+      "status": "review"
+    },
+    {
+      "id": "4cead594-a33a-5dc7-85f3-6e6af5e54fa2",
+      "name": "Lichess – Schach lernen",
+      "label": "Schachzüge üben",
+      "url": "https://lichess.org/learn",
+      "status": "review"
+    },
+    {
+      "id": "f18b7815-9660-5a33-9053-a02b84a24dd8",
+      "name": "Suno",
+      "label": "Suno für die Lehrperson",
+      "url": "https://suno.com/",
+      "status": "review"
+    },
+    {
+      "id": "2dca47ed-39c1-5aef-b9df-94bde02a1cde",
+      "name": "Ankeruhr",
+      "label": "Figuren und Musik entdecken",
+      "url": null,
+      "status": "idea"
+    },
+    {
+      "id": "239f9096-d5eb-5d39-9387-f1ef88e37aac",
+      "name": "Komponisten",
+      "label": "Komponistenkarten öffnen",
+      "url": "https://rudolphreti.github.io/Komponisten/",
+      "status": "idea"
+    },
+    {
+      "id": "57a769bc-dc22-52cd-8634-e01140074d9e",
+      "name": "Timagio",
+      "label": "Lernkarten gestalten",
+      "url": null,
+      "status": "review"
+    },
+    {
+      "id": "d862a3b1-8ba9-58ec-bc1f-97d13c30ebf8",
+      "name": "Ankeruhr · Arbeitsblatt",
+      "label": "Leseblatt und Aufträge drucken",
+      "url": "https://rudolphreti.github.io/WonderLynx2/ankeruhr/",
+      "status": "active"
+    },
+    {
+      "id": "6c0ef258-e038-55eb-8967-4e6352a49c3d",
+      "name": "Celestia",
+      "label": "Celestia kennenlernen",
+      "url": "https://celestiaproject.space/",
+      "status": "active"
+    },
+    {
+      "id": "35d62d4b-3a0b-5a87-965f-d9eeb9538ce9",
+      "name": "SpaceEngine",
+      "label": "Informationen für Lehrpersonen",
+      "url": "https://spaceengine.org/",
+      "status": "review"
+    },
+    {
+      "id": "4b3ac03c-89b7-5732-9353-305b280e9261",
+      "name": "SkyView",
+      "label": "SkyView kennenlernen",
+      "url": null,
+      "status": "review"
+    }
+  ],
+  "changes": {
+    "WL-002": {
+      "app_ids": [
+        "1dbcf6f3-0a1c-5d22-b587-e2cbf55f7474"
+      ],
+      "steps": "Programmiert in Scratch eine kurze Folge aus Bewegung und Drehung. Wie ändert sich das Muster, wenn ihr nur den Winkel verändert?"
+    },
+    "WL-004": {
+      "title": "Ankeruhr – Ausflug zum Hohen Markt",
+      "description": "Wie zeigt eine Uhr die Zeit an, wenn Figuren über eine Brücke wandern? Am Hohen Markt in Wien beobachten die Kinder die Ankeruhr und halten fest, was sich bewegt und was gleich bleibt.",
+      "steps": "1. Vor dem Ausflug Weg, Vorführzeiten, Aufsicht und einen sicheren Treffpunkt prüfen. In Paaren je eine Beobachtungsfrage wählen.\n2. Von einem sicheren Platz aus eine Figur skizzieren. Wo befindet sie sich zuerst, wo ein paar Minuten später? Wer Musik hört, zeichnet ihren Rhythmus als Punkte oder Striche.\n3. Zurück in der Klasse die Skizzen zeitlich ordnen und mit der Uhr im Leseblatt vergleichen.",
+      "materials": "Klemmbretter, Stifte und Beobachtungsblatt",
+      "safety": "Als Gruppe auf dem Gehsteig bleiben, Einfahrten und Durchgänge freihalten. Bei Ausfall des Figurenspiels ein Detail der Fassade zeichnen.",
+      "extraTags": [
+        "Ankeruhr",
+        "Wien"
+      ],
+      "app_ids": [
+        "d862a3b1-8ba9-58ec-bc1f-97d13c30ebf8"
+      ]
+    },
+    "WL-005": {
+      "app_ids": [
+        "e1cae392-188b-5ab9-b054-cea87ac799c1"
+      ],
+      "title": "ANTON",
+      "steps": "Eine kurze Übung in ANTON vereinbaren. Danach das Gerät zur Seite legen. Zu zweit eine ähnliche Aufgabe erfinden, auf Papier lösen und die Rechenwege oder Antworten vergleichen."
+    },
+    "WL-006": {
+      "app_ids": [
+        "c7a197dd-7f5f-51fa-88d3-6eb8d36779ab"
+      ],
+      "title": "Stellarium – der Himmel über Wien",
+      "description": "Die Kinder vergleichen den Wiener Abendhimmel zu zwei Uhrzeiten. Sie finden ein Sternbild und zeichnen seine Lage relativ zum Horizont.",
+      "steps": "1. Wien und das heutige Datum einstellen. Eine Uhrzeit nach Einbruch der Dunkelheit wählen.\n2. Ein Sternbild suchen und es über dem Horizont skizzieren. Die Himmelsrichtung dazuschreiben.\n3. Die Zeit zwei Stunden weiterstellen, ohne die Blickrichtung zu ändern. Die neue Position in einer zweiten Farbe ergänzen.",
+      "materials": "Stellarium Web, Bildschirm, Papier und zwei Farbstifte"
+    },
+    "WL-007": {
+      "title": "Celestia – Reise von der Erde zum Mond",
+      "description": "Bei einer virtuellen Reise wechseln die Kinder den Standpunkt. Was sieht man von der Erde aus und was vom Mond aus?",
+      "steps": "1. Die Erde in Celestia auswählen und den Mond suchen. Vor der Reise aufzeichnen, wie die Erde vom Mond aus aussehen könnte.\n2. Zum Mond fliegen und den Blick zurück zur Erde richten.\n3. Vorhersage und Ansicht vergleichen. Was ist am selben Tag von den beiden Standorten aus verschieden?",
+      "materials": "Computer mit installiertem Celestia, Bildschirm, Papier und Stifte",
+      "benefits": "Räumliche Orientierung, Perspektivenwechsel und das Verhältnis von Erde und Mond",
+      "app_ids": [
+        "6c0ef258-e038-55eb-8967-4e6352a49c3d"
+      ]
+    },
+    "WL-011": {
+      "title": "Gegenstände verstecken und suchen",
+      "description": "Eine Person versteckt einen vereinbarten Gegenstand. Die anderen suchen ihn mit Hilfe von Hinweisen. Eine Spielfigur, ein Tuch oder ein bemalter Stein eignen sich dafür.",
+      "steps": "1. Grenzen des Suchbereichs festlegen und den Gegenstand allen zeigen. Die Suchenden schließen die Augen.\n2. Den Gegenstand so verstecken, dass er vom Boden aus erreichbar ist. Wer sucht, darf drei Ja-Nein-Fragen stellen, etwa „Liegt er unter etwas?“.\n3. Nach dem Fund verraten, welcher Hinweis geholfen hat. Rollen wechseln. In der stillen Variante zeigt die Spielleitung mit dem Abstand der Hände, wie nah die Gruppe ist.",
+      "materials": "Ein gut erkennbarer Gegenstand",
+      "safety": "Nur im vereinbarten Bereich suchen. Keine Taschen oder Kästen öffnen und nicht auf Möbel klettern."
+    },
+    "WL-012": {
+      "description": "Wer sorgt dafür, dass ein Schulhaus morgens öffnen kann? In drei kurzen Spielen erkunden die Kinder Tätigkeiten, Werkzeuge und eigene Stärken. Jede Runde lässt sich einzeln spielen.",
+      "steps": "1. Berufe pantomimisch erraten. Ein Kind zieht eine Karte und zeigt eine Tätigkeit, etwa einen Reifen flicken oder Brot kneten. Die Gruppe errät zuerst die Tätigkeit und nennt dann Berufe, in denen sie vorkommt. Danach wechseln.\n\n2. Wem gehört der Werkzeugkoffer? Bildkarten mit Maßband, Pinsel, Schere und Tablet auslegen. Jedes Paar wählt einen Gegenstand und zeigt zwei verschiedene Berufe, die ihn brauchen. Wer findet noch eine Verwendung?\n\n3. Ein Fest für die Schule. Teams ziehen Aufträge wie „Wir brauchen eine Bühne“, „Ein Gast braucht Hilfe“ oder „Es soll eine Jause geben“. Sie verteilen Rollen, spielen die Lösung vor und tauschen die Aufgaben. Welche Arbeit war unsichtbar und trotzdem wichtig?\n\nZum Schluss ergänzt jedes Kind den Satz „Ich kann gut … und möchte einmal … ausprobieren.“",
+      "materials": "Berufskarten, Bilder von Werkzeugen, Auftragskarten und Papier für eine eigene Berufsmappe",
+      "benefits": "Eigene Stärken entdecken, Aufgaben im Team verteilen, unterschiedliche Berufe wertschätzen und Rollenklischees hinterfragen.",
+      "extraTags": [
+        "Spiel"
+      ],
+      "app_ids": [
+        "57a769bc-dc22-52cd-8634-e01140074d9e"
+      ]
+    },
+    "WL-028": {
+      "app_ids": [
+        "e1408097-20ac-523e-b9b0-dc28216ba383"
+      ],
+      "steps": "Variante: Wenn zwei Fragen gleich viele Stimmen bekommen, ordnet jeder Frage eine Münzseite zu und werft die virtuelle Münze."
+    },
+    "WL-033": {
+      "app_ids": [
+        "bf4342cc-0b40-5823-bb9a-e08ef91c3dbc"
+      ],
+      "description": "Schreibt einen kurzen Fantasiesatz und probiert Cicla zu zweit aus. Eine Person verschlüsselt den Satz, die andere liest ihn mit dem vereinbarten Schlüssel. Wechselt dann die Rollen."
+    },
+    "WL-034": {
+      "app_ids": [
+        "1e67b217-ea76-5be8-9a8c-bcdb1766ff73"
+      ]
+    },
+    "WL-035": {
+      "app_ids": [
+        "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
+      ],
+      "steps": "Variante: Sucht im Glockenspiel eine bekannte Melodie aus. Summt die ersten Takte und singt die Melodie danach ohne Begleitung."
+    },
+    "WL-037": {
+      "app_ids": [
+        "57a769bc-dc22-52cd-8634-e01140074d9e"
+      ]
+    },
+    "WL-038": {
+      "app_ids": [
+        "b6f63ec9-6d52-5572-97c2-93f8f0b5715b"
+      ],
+      "steps": "Findet Wien zuerst auf dem Globus und dann auf der digitalen Karte. Welche Einzelheiten werden beim Vergrößern sichtbar?"
+    },
+    "WL-041": {
+      "app_ids": [
+        "b6f63ec9-6d52-5572-97c2-93f8f0b5715b"
+      ],
+      "steps": "Vergleicht in Google Maps zwei Wege vom Stephansplatz zum Hohen Markt. An welchen Stellen müsst ihr abbiegen?"
+    },
+    "WL-046": {
+      "app_ids": [
+        "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
+      ],
+      "steps": "Variante: Hört euch im Glockenspiel ein kurzes Motiv an und spielt es auf euren Orff-Instrumenten nach."
+    },
+    "WL-048": {
+      "app_ids": [
+        "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4",
+        "c217c473-6c13-5a79-80a8-cc4eec53e158"
+      ],
+      "steps": "Variante: Wählt im Glockenspiel den Klang „Klavier“ und hört euch drei Töne an. Findet dieselben Töne auf dem Keyboard.\nDie Lehrperson teilt die verfügbare Spielzeit mit dem Zeitkuchen auf. Verwendet dafür Nummern anstelle von Namen."
+    },
+    "WL-052": {
+      "app_ids": [
+        "f18b7815-9660-5a33-9053-a02b84a24dd8"
+      ]
+    },
+    "WL-055": {
+      "app_ids": [
+        "d38fe305-8388-585e-853b-37a5766e44e8"
+      ],
+      "steps": "Wählt sechs Motive aus euren Zeichnungen aus. Erstellt mit Memory PDF sechs Bildpaare, druckt die Karten aus und schneidet sie zu."
+    },
+    "WL-056": {
+      "app_ids": [
+        "f46a6c07-17ac-5519-80d2-0165cf7928d1"
+      ],
+      "steps": "Gestaltet im Peeper Reisetagebuch eine Seite für das Klassenmaskottchen. Zeigt mit einer Zeichnung oder einem Foto eines Gegenstands, was es unterwegs erlebt hat."
+    },
+    "WL-067": {
+      "app_ids": [
+        "d07c95ac-95c4-586b-bfab-671fddc6f6f2"
+      ],
+      "steps": "Variante: Übt mit Lernwörter den deutschen Ausgangssatz als Diktat. Vergleicht ihn anschließend mit den vorbereiteten Übersetzungen."
+    },
+    "WL-073": {
+      "app_ids": [
+        "3700e15d-01e2-5619-90a3-ffc3d18660a6"
+      ],
+      "steps": "Variante: Nehmt mit Audacity drei Alltagsgeräusche auf und ordnet sie zu einer kurzen Klangfolge."
+    },
+    "WL-075": {
+      "app_ids": [
+        "57a769bc-dc22-52cd-8634-e01140074d9e",
+        "239f9096-d5eb-5d39-9387-f1ef88e37aac"
+      ],
+      "extraTags": [
+        "Komponisten"
+      ]
+    },
+    "WL-084": {
+      "app_ids": [
+        "81f8f5ef-b2b6-52e1-bae5-3c21886dcab3"
+      ],
+      "steps": "Übt für die Rechenrunde in MatheMeister das Addieren und Subtrahieren bis 20. Erklärt anschließend zu zweit einen Rechenweg."
+    },
+    "WL-088": {
+      "app_ids": [
+        "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
+      ],
+      "steps": "Variante: Stellt das Metronom im Glockenspiel auf ein langsames Tempo. Klatscht den Puls mit und sprecht dazu einen kurzen Vers."
+    },
+    "WL-093": {
+      "app_ids": [
+        "4cead594-a33a-5dc7-85f3-6e6af5e54fa2"
+      ],
+      "steps": "Variante: Übt die Züge einer Figur in der Lerneinheit und zeigt sie anschließend auf einem echten Schachbrett."
+    },
+    "WL-098": {
+      "app_ids": [
+        "2ec2e099-f433-5f86-b312-a8cb401e9969"
+      ],
+      "steps": "Wählt eine Projektidee in Scratch aus. Verändert eine Figur und einen Klang und führt das Ergebnis vor."
+    },
+    "WL-099": {
+      "app_ids": [
+        "1dbcf6f3-0a1c-5d22-b587-e2cbf55f7474"
+      ],
+      "steps": "Öffnet den Scratch-Editor und testet euer Labyrinth zu zweit. Kann die Figur durch eine Wand gehen?"
+    },
+    "WL-100": {
+      "app_ids": [
+        "1dbcf6f3-0a1c-5d22-b587-e2cbf55f7474"
+      ],
+      "steps": "Lasst in Scratch zwei Figuren miteinander sprechen. Startet die Szene mit der grünen Flagge."
+    },
+    "WL-105": {
+      "app_ids": [
+        "c7a197dd-7f5f-51fa-88d3-6eb8d36779ab"
+      ],
+      "steps": "Ein Sternbild in der Sternkarte auswählen. Die hellsten Sterne als Punkte auf Papier übertragen. Leuchtsterne aufkleben und die Form im abgedunkelten Raum wiedererkennen."
+    },
+    "WL-109": {
+      "app_ids": [
+        "423ec4bc-6ca6-50e4-9b68-a0015a44e26a"
+      ],
+      "steps": "Sammelt Wörter für einen erfundenen Traum. Tragt sie in Gemeinsamkeiten unter Gruppenkürzeln ein. Welche Wörter fallen in der Wortwolke besonders auf?"
+    },
+    "WL-111": {
+      "app_ids": [
+        "9a167b02-0635-541d-8ec3-a5798e94b321"
+      ],
+      "steps": "Öffnet das Klassenfotoalbum und wählt eine Vorlage. Gestaltet eine Seite mit Zeichnungen oder Bildern eurer Fundstücke und speichert sie als PNG."
+    },
+    "WL-118": {
+      "app_ids": [
+        "ad052199-4480-5809-90d6-5579b6089548"
+      ],
+      "steps": "Sucht in WienMobil eine Verbindung zwischen zwei öffentlichen Stationen und verfolgt die Strecke auf dem Liniennetzplan."
+    },
+    "WL-121": {
+      "app_ids": [
+        "4d1af9fd-d45b-5280-911b-99d95d7a0411"
+      ],
+      "description": "Testet WonderLynx zu zweit. Findet eine Aktivität über die Suche und eine zweite über die Filter. Zeigt einander, was leicht zu finden war, und zeichnet einen Verbesserungsvorschlag."
+    },
+    "WL-122": {
+      "app_ids": [
+        "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
+      ],
+      "steps": "Wählt im Glockenspiel eine Melodie aus. Blendet die Buchstaben ein und übt die ersten Takte langsam, bevor ihr die Stimmen in der Gruppe verteilt."
+    }
+  },
+  "additions": [
+    {
+      "id": "2607f627-a977-57ae-ada1-58530d7ffd13",
+      "ref": "WL-125",
+      "title": "Ankeruhr – die App planen",
+      "topic": "tech",
+      "description": "Die Kinder entwerfen ein Hörquiz zur Ankeruhr. Sie testen die Idee zuerst auf Papier, auch wenn die App noch nicht verfügbar ist.",
+      "steps": "1. Zwei Figuren aus dem Leseblatt auswählen und je einen kurzen Rhythmus erfinden.\n2. Eine Gruppe zeichnet den Startbildschirm und zwei Antwortfelder. Die andere hört einen Rhythmus und tippt auf das passende Bild.\n3. Eine Papierklappe zeigt die Lösung. Rollen tauschen und die Hinweise verbessern.",
+      "materials": "Papier, Farbstifte, Figurenkarten und ein Instrument",
+      "tags": [
+        "Ankeruhr",
+        "Wien",
+        "Digitales Lernen",
+        "Musik"
+      ],
+      "images": [
+        "WL-125.webp"
+      ],
+      "legacyIds": [],
+      "readiness": "idea",
+      "app_ids": [
+        "2dca47ed-39c1-5aef-b9df-94bde02a1cde",
+        "d862a3b1-8ba9-58ec-bc1f-97d13c30ebf8"
+      ]
+    },
+    {
+      "id": "ca042584-3dca-5aea-99e1-524c73ce1a21",
+      "ref": "WL-126",
+      "title": "Klassenankeruhr bauen",
+      "topic": "art",
+      "description": "Die Klasse baut eine eigene Wanderuhr. Jede Papierfigur steht für einen Moment im Schultag und hat ein eigenes Geräusch.",
+      "steps": "1. Gemeinsam vier Momente vom Ankommen bis zum Heimgehen ordnen. Jede Gruppe zeichnet eine passende Figur und erfindet ein leises Geräusch.\n2. Zwei Schlitze in einen Karton schneiden lassen. Einen langen Papierstreifen hindurchziehen. Darauf die Figuren in der vereinbarten Reihenfolge befestigen.\n3. Den Streifen langsam weiterschieben. Sobald eine Figur im Fenster erscheint, spielt ihre Gruppe den Klang. Was müsste man ändern, damit die Uhr morgen wieder von vorne beginnt?",
+      "materials": "Karton, Papierstreifen, Klebstoff, Stifte und eine Schere",
+      "tags": [
+        "Ankeruhr",
+        "Wien",
+        "Basteln",
+        "Musik",
+        "Teamarbeit"
+      ],
+      "images": [
+        "WL-126.webp"
+      ],
+      "legacyIds": [],
+      "safety": "Die Schlitze schneidet eine erwachsene Person vor.",
+      "app_ids": [
+        "d862a3b1-8ba9-58ec-bc1f-97d13c30ebf8"
+      ]
+    },
+    {
+      "id": "fe462a49-565c-56fe-b1de-18dc5bf72136",
+      "ref": "WL-127",
+      "title": "Ankeruhr – Figuren, Zeit und Musik",
+      "topic": "science",
+      "description": "Am Hohen Markt verbindet die Ankeruhr zwei Gebäude. Anstelle eines gewöhnlichen Stundenzeigers wandern historische Figuren über die Brücke. Sie tragen die Stunden als römische Zahlen. Um zwölf Uhr mittags ziehen beim Figurenspiel alle zwölf Gruppen mit Musik vorbei.",
+      "steps": "1. Im Leseblatt Ort, Zeitanzeige und Musik mit drei Farben markieren.\n2. Die Figurenkarten ausschneiden. Wer gehört zu welchem Hinweis? Bei jeder Lösung eine Textstelle zeigen.\n3. Eine Figur auswählen und mit eigenen Worten erklären, was sie mit Wien verbindet. Eine offene Frage für den Ausflug festhalten.",
+      "materials": "Leseblatt mit Zuordnungsspiel und Beobachtungsbogen, Schere, Buntstifte",
+      "tags": [
+        "Ankeruhr",
+        "Wien",
+        "Geschichte",
+        "Lesen",
+        "Musik"
+      ],
+      "images": [
+        "WL-127.webp"
+      ],
+      "legacyIds": [],
+      "app_ids": [
+        "d862a3b1-8ba9-58ec-bc1f-97d13c30ebf8"
+      ]
+    },
+    {
+      "id": "a5d9e238-1e1a-5143-a896-74e1640e0e4a",
+      "ref": "WL-128",
+      "title": "SpaceEngine – von der Sonne zur Milchstraße",
+      "topic": "science",
+      "description": "Die Kinder erkunden, wie sich der Blick auf unser Sonnensystem mit wachsender Entfernung verändert.",
+      "steps": "1. Vor dem Start Sonne, Erde und Milchstraße auf drei Karten zeichnen. Was ist Teil wovon?\n2. Die Lehrperson zeigt in der Simulation zuerst die Erde, dann das Sonnensystem und schließlich die Milchstraße. Bei jedem Halt ein sichtbares Detail beschreiben.\n3. Die Karten ordnen und begründen, warum man zuletzt die Erde nicht mehr erkennen kann.",
+      "materials": "Vorbereitetes Gerät mit lizenzierter Installation von SpaceEngine, Bildschirm, drei Karten",
+      "tags": [
+        "Astronomie",
+        "Digitales Lernen",
+        "Forschung"
+      ],
+      "images": [
+        "WL-128.webp"
+      ],
+      "legacyIds": [],
+      "app_ids": [
+        "35d62d4b-3a0b-5a87-965f-d9eeb9538ce9"
+      ]
+    },
+    {
+      "id": "273161d5-7c24-5322-ad53-5dfb43a7ef10",
+      "ref": "WL-129",
+      "title": "SkyView – Sterne mit dem Tablet finden",
+      "topic": "science",
+      "description": "Die Gruppe nutzt das Tablet als Orientierungshilfe. Welche Punkte am Himmel gehören zum selben Sternbild?",
+      "steps": "1. Von einem festen Beobachtungsplatz aus einen hellen Stern suchen.\n2. Die Lehrperson richtet das Gerät auf den Stern. Die Kinder zeichnen ein Muster aus drei Punkten der Anzeige.\n3. Bildschirm abdecken und die Punkte mit freiem Auge wiederfinden. Welche sind zu schwach oder verdeckt?",
+      "materials": "Vorbereitetes Schulgerät mit SkyView, Papier, Stifte und ein freier Blick auf den Abendhimmel",
+      "tags": [
+        "Astronomie",
+        "Orientierung",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-129.webp"
+      ],
+      "legacyIds": [],
+      "safety": "Am vereinbarten Platz stehen bleiben. Nie in die Sonne schauen oder das Gerät auf sie richten. Berechtigungen vorab prüfen und keine Personen aufnehmen.",
+      "app_ids": [
+        "4b3ac03c-89b7-5732-9353-305b280e9261"
+      ]
+    },
+    {
+      "id": "52c32a78-b16f-5de2-9bef-32f6db64aba8",
+      "ref": "WL-130",
+      "title": "Komponisten – Idee für ein Kartenatelier",
+      "topic": "music",
+      "description": "Eine Idee für die App Komponisten. Die Gruppe erprobt zuerst mit selbst gezeichneten Karten, wie sich ein Hörbeispiel mit einer Person und einer Epoche verbinden lässt.",
+      "steps": "1. Zwei kurze Musikbeispiele vorbereiten. Je eine Karte mit Name, Zeit und einem Hörmerkmal gestalten.\n2. Die Stücke in vertauschter Reihenfolge spielen. Die Kinder legen die passende Karte dazu und begründen ihre Wahl.\n3. Die Karten auf einer Zeitleiste anordnen. Welche Hilfe sollte die spätere App anbieten?",
+      "materials": "Zwei erlaubte Hörbeispiele, Papier, Stifte und eine Schnur",
+      "tags": [
+        "Musik",
+        "Geschichte",
+        "Komponisten"
+      ],
+      "images": [
+        "WL-130.webp"
+      ],
+      "legacyIds": [],
+      "readiness": "idea",
+      "app_ids": [
+        "239f9096-d5eb-5d39-9387-f1ef88e37aac"
+      ]
+    }
+  ]
+}

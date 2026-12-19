@@ -16,7 +16,7 @@ Klasy można łączyć dowolnie. Brak zaznaczeń oznacza, że klas jeszcze nie u
 
 ## Wersja lokalna
 
-Otwórz gotowy plik `WonderLynx2-Admin.html` w aktualnej przeglądarce. Demo korzysta z lokalnej kopii 122 projektów i ich ilustracji. Zmiany w demo znikają po wyjściu lub odświeżeniu. Nie umieszczaj prywatnych danych w pliku `data.json`, ponieważ jego zawartość trafia do wersji demonstracyjnej.
+Otwórz gotowy plik `WonderLynx2-Admin.html` w aktualnej przeglądarce. Demo korzysta z lokalnej kopii 128 projektów i ich ilustracji. Zmiany w demo znikają po wyjściu lub odświeżeniu. Nie umieszczaj prywatnych danych w pliku `data.json`, ponieważ jego zawartość trafia do wersji demonstracyjnej.
 
 Logowanie korzysta z konta Supabase Auth projektu WonderLynx2. Po zalogowaniu panel odczytuje i zmienia dane bezpośrednio w Supabase. Sesja pozostaje w pamięci do odświeżenia lub zamknięcia strony. Przycisk **Wyloguj** kończy bieżącą sesję. Publiczny klucz aplikacji może być w pliku. Klucze tajne i hasła muszą pozostać poza kodem.
 
@@ -40,3 +40,19 @@ Workflow używa `npm run build -- --pages ../_site/admin/index.html` po utworzen
 Po zbudowaniu uruchom `python3 smoke.py` w środowisku z biblioteką Playwright i Chromium. Możesz też podać ścieżkę do innego pliku wynikowego. Test przechwytuje ruch przeglądarki i symuluje odpowiedzi Supabase. Obejmuje demo, filtry, odmowę dostępu, odwołanie publikacji, edytowanie projektu, zapis notatek i konflikt edycji. Rzeczywiste logowanie wymaga osobnego sprawdzenia na koncie administratora.
 
 Po przygotowaniu całego katalogu Pages uruchom `python3 smoke.py ../_site`, aby przetestować przejście z katalogu do logowania, powrót, brak trybu demonstracyjnego i wyświetlanie miniatur.
+
+## Krok 03 · aplikacje i materiały
+
+Krok 03 wykonuje właściciel w SQL Editor po 01 i 02. Do instalacji służy kompletny plik WonderLynx2-03.sql. Sam plik `supabase/03-apps.sql` zawiera wyłącznie schemat. Przed aktualizacją katalog i edycja projektów działają w dotychczasowym zakresie. W razie pominięcia ręcznie edytowanych pól wynik SQL pokazuje ich numery WL i nazwy w kolumnie `skipped_fields`.
+
+**Aplikacje** pozwalają dodawać i zmieniać publiczny adres HTTPS i niemiecki tekst przycisku. Status „Pomysł” lub „Do sprawdzenia” pozwala zostawić URL pusty. Link staje się publiczny dopiero wtedy, gdy jest aktywny i przypięty do publicznego projektu. Zapis aplikacji od razu dotyczy wszystkich jej powiązań. Żeby wycofać link, przełącz go na „Do sprawdzenia”.
+
+Otwórz projekt i przewiń do sekcji **Powiązane aplikacje i materiały**. Dodawaj przyciski w kolejności wyświetlania. **Odłącz** usuwa powiązanie z konkretnym projektem. Zastosuj w tabeli, a potem zatwierdź cały zestaw zmian. Można wyszukiwać projekty po nazwie przypisanej aplikacji.
+
+## Dokumentacja z Drive
+
+1. Na Windows odszukaj w Eksploratorze plików folder z dokumentacją na Dysku Google na komputerze. Wystarczy też zwykły folder lokalny. Dokumenty Google w formacie skrótu .gdoc pobierz jako DOCX, a arkusze .gsheet jako XLSX.
+2. W panelu otwórz **Dokumentacja z Drive** i wskaż ten folder albo wybrane pliki. Wybierz dokumentację przeprowadzonych zajęć. Katalog pomysłów dałby fałszywe trafienia.
+3. Dla każdej propozycji sprawdź nazwę wskazanego pliku i potwierdź w nim realizację zajęć. Zaznacz właściwe wiersze. Po kliknięciu **Oznacz w tabeli jako wypróbowane** zmiany trafią do wspólnego podglądu. Możesz jeszcze wybrać gotowość, klasy oraz publikację i kliknąć **Zatwierdź zmiany**.
+
+Panel sprawdza oznaczenia WL, tytuły i wybrane dawne nazwy. Nie rozpoznaje dowolnych parafraz ani tekstu na zdjęciach. Obsługuje dokumenty DOCX, ODT, tekstowe komórki XLSX, tekstowe PDF-y do 150 stron, TXT, CSV, TSV i Markdown. Limit to 250 plików, 8 MiB na plik i 64 MiB łącznie. Pominięte dokumenty są sygnalizowane. Przeglądarka przetwarza dane lokalnie, pliki i ich nazwy nie są zapisywane w Supabase. Ponowne sprawdzenie wymaga ponownego wyboru plików.

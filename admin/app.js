@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { normalize, topics, gradeTags, normalTags, gradesOf } from '../catalog.js';
 
+import { appLibrary } from './apps.js';
+import { documentsPanel } from './documents.js';
 import { url, key } from '../supabase.js';
 const $ = selector => document.querySelector(selector);
 const examples = $('#examples') && JSON.parse($('#examples').textContent);
@@ -255,7 +257,7 @@ $('#commit').onclick = async () => {
   if (committing || !edits.size) return;
   committing = true;
   const entries = [...edits.entries()];
-  const controls = [$('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
+  const controls = [$('#apps'), $('#documents'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
   for (const control of controls) control.disabled = true;
   $('#projects').inert = $('#stats').inert = $('.filters').inert = true;
   message('#save-status');
@@ -328,7 +330,7 @@ function render() {
     if (reviewing) return edits.has(a);
     if (grade === 'unassigned' ? gradesOf(a.tags).length : grade && !a.tags.includes(grade)) return false;
     if (tag && !a.tags.includes(tag)) return false;
-    const text = normalize([a.ref,a.title,a.description,...a.tags].join(' '));
+    const text = normalize([a.ref,a.title,a.description,library.search(a),...a.tags].join(' '));
     return terms.every(t=>text.includes(t)) && statusKeys.every(k => {
       const value = $('#by-' + k).value;
       return !value || a[k] === value;
@@ -345,10 +347,32 @@ function render() {
   updateBatch();
 }
 
+const library = appLibrary({
+  records:() => items, message, element, explain, modified:updateSaveLabel,
+  save:async (app,values) => {
+    if (demoMode) return {...values,id:app.id || crypto.randomUUID()};
+    const table = client.from('wl_apps');
+    const update = app.id ? table.update({...values,revision:app.revision + 1})
+      .eq('id',app.id).eq('revision',app.revision) : table.insert(values);
+    const {data,error} = await update.select().single();
+    if (error) throw error;
+    refreshPublicCatalog();
+    render();
+    return data;
+  }
+});
+
 async function load() {
   if (!demoMode) {
     const { data,error } = await client.from('wl_activities').select('*').order('title');
     if (error) throw error;
+    let apps;
+    if (data.length === 0 || data[0].app_ids) {
+      const response = await client.from('wl_apps').select('*').order('name');
+      if (response.error && response.error.code !== 'PGRST205') throw response.error;
+      apps = response.data;
+    }
+    library.reset(apps);
     items = data;
   }
   items.sort((a,b)=>a.title.localeCompare(b.title,'de-AT'));
@@ -376,6 +400,7 @@ async function start(demoRequested) {
   try {
     if (demoMode) {
       items = structuredClone(examples.demo);
+      library.reset(structuredClone(examples.apps ?? []));
     } else {
       client = createClient(url,key,{auth:{
         persistSession:false, detectSessionInUrl:false, autoRefreshToken:true
@@ -426,6 +451,7 @@ $('#logout').onclick = async () => {
   items = [];
   updateTags();
   notes.clear();
+  library.reset();
   message('#notice');
   message('#save-status');
   render();
@@ -437,14 +463,14 @@ $('.filters').oninput = () => { reviewing = false; render(); };
 $('#reset').onclick = () => { reviewing = false; clearFilters(); render(); };
 $('#new').onclick = () => openEditor({...blank,tags:[]});
 $('#refresh').onclick = async () => {
-  $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
+  $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
   try { await load(); message('#notice','Odświeżono'); }
   catch(e) { message('#notice',explain(e),true); }
-  finally { $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
+  finally { $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
 };
 
 function snapshot() {
-  return { ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), grades: chosenGrades(editorGrades) };
+  return { ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), apps:library.ids(), grades: chosenGrades(editorGrades) };
 }
 function dirty() {
   return dialog.open && (JSON.stringify(original)!==JSON.stringify(snapshot()) ||
@@ -458,7 +484,7 @@ function close() {
   note.value = '';
 }
 window.onbeforeunload = event => {
-  if (pending || committing || edits.size || dirty()) { event.preventDefault(); event.returnValue = true; }
+  if (pending || committing || edits.size || dirty() || library.pending()) { event.preventDefault(); event.returnValue = true; }
 };
 dialog.oncancel = event => { event.preventDefault(); close(); };
 $('#close').onclick = $('#cancel').onclick = close;
@@ -524,6 +550,9 @@ async function saveActivity(a, changes) {
     for (const key of ['readiness','trial_status']) {
       if (publishing || key in changes) query = query.eq(key,a[key]);
     }
+    if (a.app_ids && (publishing || 'app_ids' in changes)) {
+      query = query.eq('app_ids','{' + a.app_ids.join(',') + '}');
+    }
     if (publishing || 'tags' in changes) {
       // PostgreSQL array literal. Preserve tags added by another editor.
       const tags = a.tags.map(tag => JSON.stringify(tag)).join(',');
@@ -537,6 +566,7 @@ async function saveActivity(a, changes) {
 
 function fillForm(a) {
   for (const k of editable) fields[k].value = k === 'tags' ? normalTags(a.tags).join(', ') : a[k] ?? '';
+  library.showPicked(a.app_ids ?? []);
   checkGrades(editorGrades, a.tags);
   original = snapshot();
   updateSaveLabel();
@@ -544,7 +574,7 @@ function fillForm(a) {
 
 // Keep staged projects in the batch even if their full editor is opened.
 function useBatch(values) {
-  return selected.id && (edits.has(selected) || statusKeys.some(key => values[key] !== original[key]) ||
+  return selected.id && (edits.has(selected) || JSON.stringify(values.apps) !== JSON.stringify(original.apps) || statusKeys.some(key => values[key] !== original[key]) ||
     JSON.stringify(values.grades) !== JSON.stringify(original.grades));
 }
 
@@ -564,6 +594,7 @@ $('#details').onsubmit = async event => {
   }
   const creating = !selected.id;
   const changes = {};
+  if (JSON.stringify(values.apps) !== JSON.stringify(original.apps)) changes.app_ids = values.apps;
   for (const k of editable) {
     if (k === 'tags') {
       const changedTags = creating || values.tags !== original.tags;
@@ -631,3 +662,18 @@ $('#private').onsubmit = async event => {
   } catch(e) { message('#note-result',explain(e),true); }
   finally { busy(false); }
 };
+
+documentsPanel({
+  records: () => items.map(a => ({...draft(a), source:a, aliases: {
+    'WL-004':['Ankeruhr'], 'WL-005':['ANTON-Lernfenster'], 'WL-006':['Stellarium'],
+    'WL-007':['Celestia'], 'WL-008':['Ballrollen'], 'WL-011':['Bechersuche'],
+    'WL-128':['SpaceEngine'], 'WL-129':['SkyView']
+  }[a.ref]})),
+  markTried: selection => {
+    for (const entry of selection) stage(entry.source, {trial_status:'tried'});
+    reviewing = true;
+    render();
+    $('#projects').scrollIntoView({block:'start'});
+  },
+  message
+});

@@ -243,6 +243,34 @@ function display(a) {
   ]) {
     if (value) content.append(element('h3', heading), element('p', value));
   }
+  const resources = element('div', '', 'resources');
+  for (const app of a.apps ?? []) {
+    const link = element('a');
+    link.href = app.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(element('strong', app.label), element('small',app.name + ' · ' + new URL(app.url).hostname));
+    resources.append(link);
+  }
+  if (resources.childElementCount) content.append(element('h3','Apps und Materialien'),resources);
+  // Only cards already visible to this reader can be suggested.
+  const group = ['Ankeruhr','Astronomie'].find(tag => a.tags.includes(tag));
+  if (group) {
+    const related = element('div', '', 'related');
+    for (const other of activities.filter(it => it.id !== a.id && it.tags.includes(group))) {
+      const link = element('a', other.title + ' ›');
+      link.href = address(other.id);
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.replaceState(history.state,'',link.href);
+        display(other);
+        $('#detail .close').focus({preventScroll:true});
+      };
+      related.append(link);
+    }
+    if (related.childElementCount) content.append(element('h3','Mehr zum Thema ' + group),related);
+  }
   const links = element('div', '', 'links');
   for (const tag of a.tags) links.append(control(tag, 'chip', () => {
     search.value = '';

@@ -39,6 +39,8 @@ jobs:
         run: |
           mkdir -p _site/images _site/fonts
           cp index.html styles.css script.js catalog.js supabase.js _site/
+          mkdir -p _site/ankeruhr
+          cp ankeruhr/index.html _site/ankeruhr/
           sed -i "s|src=\"script.js\"|src=\"script.js?v=$GITHUB_SHA\"|;s|href=\"styles.css\"|href=\"styles.css?v=$GITHUB_SHA\"|" _site/index.html
           sed -i "s|\./catalog.js'|./catalog.js?v=$GITHUB_SHA'|;s|\./supabase.js'|./supabase.js?v=$GITHUB_SHA'|" _site/script.js
           cp images/mark.svg images/lynx.webp images/WL-*.webp _site/images/

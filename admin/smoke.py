@@ -3,7 +3,7 @@
 from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
 import json, time, base64
-import sys, shutil
+import sys, shutil, io, zipfile
 from urllib.parse import urlparse, parse_qs
 path = Path(sys.argv[1] if len(sys.argv) > 1 else 'WonderLynx2-Admin.html').resolve()
 hosted = path.is_dir()
@@ -24,6 +24,10 @@ def b64(v):
 jwt = b64(dict(alg='HS256', typ='JWT')) + '.' + b64(dict(sub=uid, exp=int(time.time()) + 3600, role='authenticated')) + '.c2FtcGxl'
 note = None
 sample = dict(id=uid, title='Testprojekt', description='Beschreibung', ref='WL-001', tags=['Test'], topic='art', visibility='draft', trial_status='unknown', readiness='unknown', images=['WL-001.webp'], safety=None, materials=None, steps=None, benefits=None)
+
+tool_id = '11220000-1122-4123-a222-555555555555'
+tool = dict(id=tool_id,name='Karten',label='Karten öffnen',url='https://example.org/',status='active',revision=0)
+sample['app_ids'] = []
 
 def mock(route):
     global note, sample
@@ -52,6 +56,16 @@ def mock(route):
         public_queries.append(req.url)
         published = [{k: sample.get(k) for k in fields}] if sample['visibility'] == 'published' else []
         return route.fulfill(json=published, headers=hdr)
+    if url == '/rest/v1/wl_apps':
+        if 'authorization' not in req.headers:
+            assert params['status']==['eq.active']
+            return route.fulfill(json=[tool] if tool['status']=='active' else [],headers=hdr)
+        assert authorized
+        if req.method=='PATCH':
+            assert params['revision']==['eq.'+str(tool['revision'])]
+            tool.update(req.post_data_json)
+            return route.fulfill(json=tool,headers=hdr)
+        return route.fulfill(json=[tool],headers=hdr)
     calls.append((req.method,url))
     if url == '/auth/v1/token':
         obj = dict(access_token=jwt, refresh_token='simulated', expires_in=3600, token_type='bearer', user=dict(id=uid, email='user@example.test'))
@@ -124,7 +138,7 @@ with sync_playwright() as pw:
         print('Pages navigation passed')
     else:
         q('#demo').click()
-        expect(q('.card')).to_have_count(122)
+        expect(q('.card')).to_have_count(128)
         expect(q('thead th')).to_have_text(['Projekt','Gotowość','Próba z grupą','Widoczność','Klasy'])
         p.evaluate('window.scrollTo(0,1200)')
         assert abs(q('thead th').first.bounding_box()['y']) < 1
@@ -162,7 +176,7 @@ with sync_playwright() as pw:
         q('#save').click()
         q('#close').click()
         q('#reset').click()
-        expect(q('.card')).to_have_count(123)
+        expect(q('.card')).to_have_count(129)
         q('#logout').click()
         assert not calls, calls
         print('Demo passed', errors)
@@ -185,6 +199,63 @@ with sync_playwright() as pw:
     for width in [1200, 975, 800, 390, 320]:
         p.set_viewport_size(dict(width=width,height=844))
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+    p.set_viewport_size(dict(width=1200,height=820))
+    # Selection is local. Neither identifying file text nor metadata may be posted.
+    p.set_viewport_size(dict(width=320,height=700))
+    q('#documents').click()
+    sheet = b.new_page()
+    sheet.set_content('<p>WL-001</p>')
+    document = sheet.pdf()
+    sheet.close()
+    doc=io.BytesIO()
+    with zipfile.ZipFile(doc,'w',zipfile.ZIP_DEFLATED) as z:
+        z.writestr('word/document.xml','<w:document xmlns:w="urn:test"><w:p><w:r><w:t>WL-0</w:t><w:t>01</w:t></w:r></w:p></w:document>')
+    q('#documentation input[type=file]').last.set_input_files([
+        dict(name='Protokoll.pdf',mimeType='application/pdf',buffer=document),
+        dict(name='Gruppe.docx',mimeType='application/octet-stream',buffer=doc.getvalue()),
+        dict(name='Plan.txt',mimeType='text/plain',buffer=b'Testprojekt'),
+        dict(name='Fake.gdoc',mimeType='application/json',buffer=b'{}')])
+    expect(q('#mentions label')).to_have_count(1)
+    expect(q('#mentions')).to_contain_text('Gruppe.docx')
+    expect(q('#mentions')).to_contain_text('Protokoll.pdf')
+    expect(q('#mentions')).to_contain_text('Plan.txt')
+    expect(q('#doc-result')).to_contain_text('Pominięte pliki: 1')
+    assert q('#documentation').evaluate('el => el.scrollWidth <= el.clientWidth')
+    expect(q('#confirm-trials')).to_be_disabled()
+    q('#mentions input').check()
+    q('#confirm-trials').click()
+    expect(q('#cards [data-field=trial_status]')).to_have_value('tried')
+    expect(q('#cards [data-field=visibility]')).to_have_value('draft')
+    assert not patches
+    q('#discard').click()
+    q('#apps').click()
+    q('#app-rows button').first.click()
+    assert q('#library').evaluate('el => el.scrollWidth <= el.clientWidth')
+    q('#app-form [name=url]').fill('http://bad.example')
+    q('#save-app').click()
+    expect(q('#app-result')).to_contain_text('HTTPS')
+    q('#app-form [name=url]').fill('https://example.org/karte')
+    q('#save-app').click()
+    expect(q('#app-list')).to_be_visible()
+    assert tool['revision']==1
+    q('#library .exit').click()
+    q('.card').click()
+    q('#choose-app').select_option(tool_id)
+    expect(q('#chosen-apps a')).to_have_attribute('href','https://example.org/karte')
+    expect(q('#save')).to_have_text('Zastosuj w tabeli')
+    q('#save').click()
+    q('#close').click()
+    assert sample['app_ids']==[]
+    q('#commit').click()
+    expect(q('#refresh')).to_be_enabled()
+    assert sample['app_ids']==[tool_id]
+    q('.card').click()
+    q('#chosen-apps button').first.click()
+    q('#save').click()
+    q('#close').click()
+    q('#discard').click()
+    assert sample['app_ids']==[tool_id]
+    patches.clear()
     p.set_viewport_size(dict(width=1200,height=820))
     visibility = q('#cards [data-field=visibility]')
     visibility.select_option('published')
@@ -298,6 +369,8 @@ with sync_playwright() as pw:
         public.locator('.activity-card a').click()
         expect(public.locator('#detail')).to_contain_text('Beschreibung 2')
         expect(public.locator('body')).not_to_contain_text('Notatka')
+        expect(public.locator('.resources a')).to_have_attribute('href','https://example.org/karte')
+        expect(public.locator('.resources a')).to_have_attribute('rel','noopener noreferrer')
     visibility.select_option('archived')
     expect(q('#batch-impact')).to_contain_text('Do wycofania: 1')
     assert sample['visibility']=='published'

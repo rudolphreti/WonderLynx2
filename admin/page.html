@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://zthyzpbkqeapkgmmhitb.supabase.co; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; worker-src WORKER_SRC; connect-src https://zthyzpbkqeapkgmmhitb.supabase.co; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex,nofollow">
   <title>WonderLynx · Panel administratora</title>
   <style>STYLE</style>
@@ -36,7 +36,7 @@
   </section>
   <section id="dashboard" hidden>
     <div class="info-bar"><p id="info"></p><!--PUBLIC_LINK--></div>
-    <div class="row heading"><h1>Projekty</h1><button id="new" class="primary">＋ Nowy projekt</button></div>
+    <div class="row heading"><h1>Projekty</h1><button id="apps">Aplikacje</button><button id="documents">Dokumentacja z Drive</button><button id="new" class="primary">＋ Nowy projekt</button></div>
     <div id="stats"></div>
     <div class="filters">
       <label>Szukaj<input type="search" id="search" placeholder="Nazwa, opis, tag, WL…"></label>
@@ -72,6 +72,45 @@
     <div id="save-status" role="status" aria-live="polite"></div>
   </section>
 </main>
+<dialog id="documentation" aria-labelledby="doc-title">
+  <div class="row dialog-title"><h2 id="doc-title">Dokumentacja z Drive</h2><button class="exit" aria-label="Zamknij dokumentację">✕</button></div>
+  <div class="panel">
+    <p>Wskaż folder dokumentacji pedagogicznej na Dysku Google na komputerze lub wybierz pliki. Ich treść pozostaje w przeglądarce do końca analizy.</p>
+    <div class="file-options">
+      <label>Folder na komputerze<input type="file" webkitdirectory multiple></label>
+      <label>Pojedyncze pliki<input type="file" accept=".pdf,.docx,.odt,.xlsx,.txt,.csv,.tsv,.md" multiple></label>
+    </div>
+    <small>DOCX, ODT, XLSX, TXT, CSV, TSV, MD i PDF z tekstem (do 150 stron). Maksymalnie 250 plików po 8 MiB, razem 64 MiB. Dokumenty Google (.gdoc) pobierz jako DOCX. Skany wymagają rozpoznania tekstu.</small>
+    <p><strong>Zaznacz tylko potwierdzone zajęcia.</strong> Szukamy numerów WL i nazw. Wzmianka może też oznaczać plan. Sprawdź treść wskazanego pliku.</p>
+    <p id="doc-result" role="status"></p>
+    <div id="mentions"></div>
+    <small>Zmieni się tylko „Próba z grupą”. Gotowość i publikację wybierzesz w tabeli przed zatwierdzeniem.</small>
+    <button id="confirm-trials" class="primary" disabled>Oznacz w tabeli jako wypróbowane</button>
+  </div>
+</dialog>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="row dialog-title"><h2 id="library-title">Aplikacje i materiały</h2><button class="exit" aria-label="Zamknij listę aplikacji">✕</button></div>
+  <div class="panel">
+    <p id="migration" hidden>Wykonaj jednorazową aktualizację WonderLynx2-03.sql w SQL Editor projektu Supabase. Potem odśwież tabelę.</p>
+    <div id="app-list">
+      <div class="row"><label>Szukaj aplikacji<input type="search" id="app-search"></label><button id="add-app">＋ Dodaj</button></div>
+      <div id="app-rows"></div>
+    </div>
+    <form id="app-form" hidden>
+      <fieldset>
+        <label>Nazwa<input name="appName" required maxlength="100"></label>
+        <label>Podpis przycisku po niemiecku<input name="label" lang="de-AT" maxlength="80" required></label>
+        <label>Publiczny adres HTTPS<input name="url" type="url" placeholder="https://" maxlength="2048"></label>
+        <small>Wklej wyłącznie adres publiczny bez haseł i tokenów.</small>
+        <label>Status<select name="status"><option value="idea">Pomysł</option><option value="review">Do sprawdzenia</option><option value="active">Aktywna</option></select></label>
+        <p id="impact"></p>
+        <a id="test-link" target="_blank" rel="noopener noreferrer" hidden>Sprawdź adres ↗</a>
+        <p id="app-result" role="status"></p>
+        <div class="row"><button id="save-app" class="primary">Zapisz aplikację</button><button type="button" id="app-cancel">Anuluj</button></div>
+      </fieldset>
+    </form>
+  </div>
+</dialog>
 <dialog id="editor" aria-labelledby="edit-title">
   <div class="row dialog-title"><h2 id="edit-title">Edycja projektu</h2><button id="close" aria-label="Zamknij">✕</button></div>
   <form id="details">
@@ -90,6 +129,12 @@
       <label>Bezpieczeństwo<textarea name="safety" rows="2" lang="de-AT"></textarea></label>
       <label>Kategoria<select name="topic" required></select></label>
       <label>Tagi po niemiecku, oddzielone przecinkami<input name="tags" placeholder="Experiment, Natur"></label>
+      <fieldset id="app-picker" hidden>
+        <legend>Powiązane aplikacje i materiały</legend>
+        <div id="chosen-apps"></div>
+        <label>Dodaj do projektu<select id="choose-app"></select></label>
+        <small>Wybierz kilka pozycji w kolejności ich wyświetlania. W katalogu pojawią się tylko aktywne adresy.</small>
+      </fieldset>
       <small id="publication"></small>
       <div class="row actions"><button class="primary" id="save">Zapisz projekt</button><button type="button" id="cancel">Anuluj</button></div>
       <p id="result" role="status"></p>

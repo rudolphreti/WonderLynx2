@@ -37,7 +37,21 @@ Otwórz pobrany HTML w przeglądarce z włączonym JavaScriptem. **Plik zawiera 
 
 ## Ilustracje i rozwój
 
-- W `images/` są 124 osobne ilustracje WebP wygenerowane dla katalogu. Nazwa pliku odpowiada trwałej referencji, np. `WL-077.webp`. Przy zmianie nazwy aktywności zachowaj jej referencję, UUID i aliasy.
+- W `images/` są 130 osobnych ilustracji WebP wygenerowane dla katalogu. Nazwa pliku odpowiada trwałej referencji, np. `WL-077.webp`. Przy zmianie nazwy aktywności zachowaj jej referencję, UUID i aliasy.
 - W `catalog.js` znajdują się przypisania kategorii, wyszukiwanie i rozpoznawanie dawnych adresów. Kategorie są propozycją redakcyjną. Tag `Experiment` obejmuje też karty oznaczone wcześniej jako `Experimente`. Wyszukiwarka przyjmuje obie formy.
 - Czcionka Nunito pochodzi z pakietu `@fontsource-variable/nunito` 5.3.1. Licencję SIL OFL dołączono w `fonts/OFL.txt`.
 - Priorytety integracji z Google Drive są opisane w [TODO.md](TODO.md).
+
+## Wydanie 03
+
+Wersja demonstracyjna i aktualizacja SQL korzystają z tych samych poprawek w `admin/edition.json`. Bazowy zestaw `data.json` pozostaje punktem odniesienia do wykrywania wcześniejszych zmian. Stare UUID i aliasy nadal działają. Nowe karty WL-125–130 są szkicami. Otwieranie karty działa także przez `?id=WL-004`. Karty z tagiem Ankeruhr lub Astronomie wskazują inne opublikowane karty tego samego tematu. [Karta pracy do druku](ankeruhr/index.html) jest samodzielna.
+
+Polecenie `node tools/edition.mjs ../WonderLynx2-03.sql` tworzy nowy plik poza repozytorium. Opcjonalny drugi argument to prywatny plik JSON mapujący numery WL na notatki do dopisania. Wariant z notatkami należy przygotować przed pierwszym wykonaniem. Po 01 i 02 uruchom kompletny plik 03 w SQL Editor. Wersja jest rejestrowana w `wl_migrations`, ponowne wykonanie nie importuje danych drugi raz. Zmiany w już opublikowanych kartach wchodzą w życie od razu. Sprawdź `skipped_fields` w wyniku. Nie umieszczaj wygenerowanego SQL, dokumentacji ani notatek w repozytorium lub na serwerze WWW.
+
+Aplikacje mają wspólne adresy w `wl_apps`. Pole `wl_activities.app_ids` określa kolejność przycisków. RLS udostępnia tylko aktywne adresy wykorzystane w publicznych kartach. [Instrukcja administratora](admin/README.md) opisuje obsługę aplikacji i porównywanie dokumentacji z folderu na komputerze.
+
+### Prywatny odczyt przez Google Drive API
+
+Opcjonalne narzędzie do pracy agenta z wybranym folderem działa poza GitHub Pages. Wymaga dostępu do www.googleapis.com i aktualnego tokenu OAuth z prawem odczytu dokumentów, najlepiej konta mającego dostęp wyłącznie do wskazanego folderu. Zakres Drive `drive.readonly` obejmuje wszystkie pliki dostępne dla konta. Użyj dedykowanego konta z uprawnieniami czytelnika. Sam identyfikator folderu nie przyznaje dostępu. W środowisku Cloud podaj token wyłącznie w osobistym sekrecie `WL_DRIVE_READ_TOKEN` ograniczonym do www.googleapis.com. Token wygasa. Nie wstawiaj go do pliku, repozytorium, parametrów polecenia ani rozmowy.
+
+Polecenie `python3 tools/drive.py ID_FOLDERU ../prywatny-import` pobiera obsługiwane dokumenty i podfoldery do nowego prywatnego katalogu poza repozytorium. Pliki są nazwane identyfikatorami, aby nie przenosić prywatnych nazw. Google Docs są eksportowane do TXT, w przypadku arkuszy Google CSV zawiera tylko pierwszy arkusz. Skróty nie są śledzone. Narzędzie nie zapisuje danych na Dysku ani w Supabase. Użyj osobnego folderu roboczego poza ścieżkami serwowanymi lub publikowanymi. Nie umieszczaj dokumentów w obrazie środowiska udostępnianym innym osobom. Test bez połączenia z kontem uruchom przez `python3 -B -m unittest discover -s tests -p '*_test.py'`.

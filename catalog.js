@@ -26,7 +26,8 @@ export function prepare(activity) {
   const topic = Object.hasOwn(topics, activity.topic) ? activity.topic :
     Object.keys(topics).find(key => topics[key][1].includes(ref));
   const { title, description, steps, materials, tags, summary, benefits } = activity;
-  const text = [title, summary, description, steps, materials, benefits, ...tags, topics[topic]?.[0]].join(' ');
+  const tools = (activity.apps ?? []).flatMap(app => [app.name, app.label]);
+  const text = [activity.ref, title, ...tools, summary, description, steps, materials, benefits, ...tags, topics[topic]?.[0]].join(' ');
   return { ...activity, topic, search: normalize(text), name: normalize(title) };
 }
 
@@ -45,5 +46,5 @@ export function results(activities, { query = '', topic, tags = [], favorites, s
 }
 
 export function resolveId(activities, id) {
-  return id ? activities.find(a => a.id === id || a.legacyIds.includes(id)) : undefined;
+  return id ? activities.find(a => a.id === id || a.ref === id || a.legacyIds.includes(id)) : undefined;
 }
