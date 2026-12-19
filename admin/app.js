@@ -4,7 +4,7 @@ import { normalize, topics } from '../catalog.js';
 const url = 'https://zthyzpbkqeapkgmmhitb.supabase.co';
 const key = 'sb_publishable_vBCFOsClTmN3CDr8Li-r6Q_-fgbrdiD';
 const $ = selector => document.querySelector(selector);
-const { demo, media } = JSON.parse($('#examples').textContent);
+const examples = $('#examples') && JSON.parse($('#examples').textContent);
 const states = {
   readiness: { unknown:'Nie ustalono', idea:'Pomysł', in_progress:'W opracowaniu', ready:'Gotowy', needs_revision:'Do poprawy' },
   trial_status: { unknown:'Brak informacji', not_tried:'Niewypróbowany', tried:'Wypróbowany' },
@@ -56,8 +56,12 @@ function element(tag, text, className) {
 }
 
 function thumbnail(img,a) {
-  const data = media[a.images?.[0]];
-  img.src = data ? 'data:image/webp;base64,' + data : $('.brand img').src;
+  const file = a.images?.[0];
+  const fallback = $('.brand img').src;
+  img.onerror = () => { img.onerror = null; img.src = fallback; };
+  if (!/^WL-\d{3,}\.webp$/.test(file)) img.src = fallback;
+  else if (!examples) img.src = '../images/' + file;
+  else img.src = examples.media[file] ? 'data:image/webp;base64,' + examples.media[file] : fallback;
 }
 
 function clearFilters() {
@@ -151,7 +155,7 @@ async function start(demoRequested) {
   message('#login-error');
   try {
     if (demoMode) {
-      items = structuredClone(demo);
+      items = structuredClone(examples.demo);
     } else {
       client = createClient(url,key,{auth:{
         persistSession:false, detectSessionInUrl:false, autoRefreshToken:true
@@ -187,7 +191,10 @@ async function start(demoRequested) {
   }
 }
 $('#login').onsubmit = event => { event.preventDefault(); start(false); };
-$('#demo').onclick = () => start(true);
+if (examples) $('#demo').onclick = () => start(true);
+window.addEventListener('pageshow', event => {
+  if (event.persisted && !demoMode) location.reload();
+});
 $('#logout').onclick = async () => {
   $('#dashboard').hidden = $('#logout').hidden = true;
   $('#welcome').hidden = false;

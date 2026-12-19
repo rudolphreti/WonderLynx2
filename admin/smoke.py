@@ -5,8 +5,9 @@ from pathlib import Path
 import json, time, base64
 import sys, shutil
 path = Path(sys.argv[1] if len(sys.argv) > 1 else 'WonderLynx2-Admin.html').resolve()
-assert path.is_file(), path
-base = 'http://127.0.0.1:3917/'
+hosted = path.is_dir()
+assert (path / 'admin/index.html' if hosted else path).is_file(), path
+base = 'http://127.0.0.1:3917/WonderLynx2/'
 project = 'https://zthyzpbkqeapkgmmhitb.supabase.co'
 errors = []
 calls = []
@@ -22,6 +23,13 @@ sample = dict(id=uid, title='Testprojekt', description='Beschreibung', ref='WL-0
 def mock(route):
     global note, sample
     req = route.request
+    if hosted and req.url.startswith(base):
+        name = req.url[len(base):].split('?')[0]
+        if name.endswith('/') or not name:
+            name += 'index.html'
+        file = (path / name).resolve()
+        assert file.is_relative_to(path) and file.is_file(), name
+        return route.fulfill(path=file)
     if req.url == base:
         return route.fulfill(path=path, content_type='text/html')
     assert req.url.startswith(project + '/')
@@ -62,43 +70,61 @@ with sync_playwright() as pw:
     p.route('**/*', mock)
     p.goto(base)
     q = p.locator
-    q('#demo').click()
-    expect(q('.card')).to_have_count(122)
-    p.set_viewport_size(dict(width=390, height=844))
-    q('#by-tag').select_option('Experiment')
-    expect(q('.card')).to_have_count(17)
-    q('#by-tag').select_option('')
-    q('#search').fill('Experiment')
-    assert q('.card').count() >= 17
-    q('.card').first.click()
-    assert p.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth")
-    q('[name=readiness]').select_option('ready')
-    q('[name=trial_status]').select_option('tried')
-    q('#save').click()
-    expect(q('#result')).to_contain_text('demo')
-    q('#body').fill('Notatka')
-    q('#save-note').click()
-    q('#close').click()
-    q('#stats button').nth(1).click()
-    expect(q('.card')).to_have_count(1)
-    q('.card').click()
-    expect(q('#body')).to_have_value('Notatka')
-    q('#close').click()
-    q('#new').click()
-    q('[name=title]').fill('Boot')
-    q('[name=description]').fill(' ')
-    q('[name=topic]').select_option('art')
-    q('#save').click()
-    expect(q('#result')).to_contain_text('konkretny')
-    q('[name=description]').fill('Beschreibung')
-    q('#save').click()
-    q('#close').click()
-    q('#reset').click()
-    expect(q('.card')).to_have_count(123)
-    q('#logout').click()
-    assert not calls, calls
-    print('Demo passed', errors)
-
+    if hosted:
+        expect(q('.activity-card')).to_have_count(124)
+        p.evaluate('document.fonts.ready')
+        for width in [1280, 875, 721, 390, 320]:
+            p.set_viewport_size(dict(width=width, height=844))
+            expect(q('.admin-link')).to_be_visible()
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        q('.admin-link').click()
+        expect(p).to_have_url(base + 'admin/')
+        expect(q('#login')).to_be_visible()
+        expect(q('#demo, #examples, .card')).to_have_count(0)
+        expect(q('#dashboard')).to_be_hidden()
+        assert not calls, calls
+        q('#login a').click()
+        expect(p).to_have_url(base)
+        q('.admin-link').click()
+        p.set_viewport_size(dict(width=390, height=844))
+        print('Pages navigation passed')
+    else:
+        q('#demo').click()
+        expect(q('.card')).to_have_count(122)
+        p.set_viewport_size(dict(width=390, height=844))
+        q('#by-tag').select_option('Experiment')
+        expect(q('.card')).to_have_count(17)
+        q('#by-tag').select_option('')
+        q('#search').fill('Experiment')
+        assert q('.card').count() >= 17
+        q('.card').first.click()
+        assert p.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth")
+        q('[name=readiness]').select_option('ready')
+        q('[name=trial_status]').select_option('tried')
+        q('#save').click()
+        expect(q('#result')).to_contain_text('demo')
+        q('#body').fill('Notatka')
+        q('#save-note').click()
+        q('#close').click()
+        q('#stats button').nth(1).click()
+        expect(q('.card')).to_have_count(1)
+        q('.card').click()
+        expect(q('#body')).to_have_value('Notatka')
+        q('#close').click()
+        q('#new').click()
+        q('[name=title]').fill('Boot')
+        q('[name=description]').fill(' ')
+        q('[name=topic]').select_option('art')
+        q('#save').click()
+        expect(q('#result')).to_contain_text('konkretny')
+        q('[name=description]').fill('Beschreibung')
+        q('#save').click()
+        q('#close').click()
+        q('#reset').click()
+        expect(q('.card')).to_have_count(123)
+        q('#logout').click()
+        assert not calls, calls
+        print('Demo passed', errors)
 
     def login():
         q('#email').fill('user@example.test')
@@ -111,6 +137,9 @@ with sync_playwright() as pw:
     authorized = True
     login()
     expect(q('.card')).to_have_count(1)
+    if hosted:
+        expect(q('.card img')).to_have_attribute('src', '../images/WL-001.webp')
+        assert q('.card img').evaluate('image => image.decode().then(() => image.naturalWidth > 0)')
     q('.card').click()
     q('[name=visibility]').select_option('published')
     p.once('dialog', lambda d: d.dismiss())

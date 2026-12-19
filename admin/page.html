@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://zthyzpbkqeapkgmmhitb.supabase.co; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://zthyzpbkqeapkgmmhitb.supabase.co; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex,nofollow">
   <title>WonderLynx · Panel administratora</title>
   <style>STYLE</style>
 </head>
@@ -21,13 +22,16 @@
     </div>
     <form id="login">
       <h2>Zaloguj się</h2>
-      <p>Użyj konta z Authentication → Users w projekcie WonderLynx2.</p>
+      <p>Użyj konta administratora WonderLynx2.</p>
       <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
       <label>Hasło do aplikacji<input id="password" type="password" autocomplete="current-password" required></label>
       <button class="primary">Zaloguj przez Supabase</button>
       <p id="login-error" role="alert"></p>
+      <!--CATALOG-->
+      <!--LOCAL-->
       <button id="demo" type="button">Wypróbuj bez logowania</button>
       <small>Wersja demonstracyjna działa lokalnie i traci zmiany po zamknięciu.</small>
+      <!--ENDLOCAL-->
     </form>
   </section>
   <section id="dashboard" hidden>
@@ -76,6 +80,6 @@
     <p id="note-result" role="status"></p>
   </form>
 </dialog>
-<script type="application/json" id="examples">EXAMPLES</script>
+<!--LOCAL--><script type="application/json" id="examples">EXAMPLES</script><!--ENDLOCAL-->
 <script>APP_JS</script>
 </body></html>

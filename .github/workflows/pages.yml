@@ -20,12 +20,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build admin login without the offline demo
+        working-directory: admin
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p ../_site/admin
+          npm run build -- --pages ../_site/admin/index.html
+          grep -q 'id="login"' ../_site/admin/index.html
+          if grep -Eq 'id="(examples|demo)"' ../_site/admin/index.html; then
+            echo 'Refusing to publish offline demo data'
+            exit 1
+          fi
       - name: Collect public site files
         run: |
           mkdir -p _site/images _site/fonts
           cp index.html styles.css script.js catalog.js data.json _site/
           cp images/mark.svg images/lynx.webp images/WL-*.webp _site/images/
           cp fonts/nunito.woff2 fonts/OFL.txt _site/fonts/
+          grep -q 'href="admin/"' _site/index.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
@@ -43,3 +59,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify the public catalog and admin login
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 15 "${PAGE_URL%/}/?v=$GITHUB_SHA" -o home.html &&
+               grep -q 'href="admin/"' home.html &&
+               curl -fsSL --max-time 15 "${PAGE_URL%/}/admin/?v=$GITHUB_SHA" -o login.html &&
+               grep -q 'id="login"' login.html &&
+               ! grep -Eq 'id="(examples|demo)"' login.html; then
+              echo "Verified ${PAGE_URL%/}/ and ${PAGE_URL%/}/admin/"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Pages did not serve the expected catalog and login'
+          exit 1

@@ -42,6 +42,8 @@ header { border-bottom: 1px solid var(--line); background: white }
 .brand { font-size: 1.65rem; letter-spacing: -.055em; font-weight: 1000; gap: 8px }
 nav { min-height: 78px; align-self: stretch; gap: 36px }
 nav button { position: relative; color: var(--muted) }
+.admin-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-weight: 800 }
+.preview .admin-link { display: none }
 nav [aria-pressed=true] { color: var(--teal) }
 nav [aria-pressed=true]::after {
   content: ''; position: absolute; bottom: 0; width: 100%; height: 3px;
@@ -176,7 +178,9 @@ dialog .heart { right: 60px }
 @media (max-width: 870px) {
   .wrap { width: 93% }
   .top { min-height: 68px }
-  nav { min-height: 68px; gap: 20px }
+  nav { min-height: 68px; gap: 14px }
+  nav button, .admin-link { gap: 5px }
+  #random { padding-inline: 13px }
   .hero { padding: 26px 3% }
   .hero > div { width: 65% }
   .hero > img { width: 34%; right: 0 }
@@ -188,14 +192,17 @@ dialog .heart { right: 60px }
   .caption { padding: 12px 14px 16px }
   .caption h3 { font-size: 1.06rem }
 }
+@media (min-width: 721px) and (max-width: 800px) {
+  #random span { display: none }
+}
 @media (max-width: 720px) {
   .top { flex-wrap: wrap; padding-top: 12px; gap: 4px }
   .brand { font-size: 1.4rem; gap: 5px }
   .brand img { width: 36px; height: 36px }
   #random { min-height: 38px; font-size: .87rem; padding-inline: 13px }
   #random svg { width: 17px }
-  nav { min-height: 46px; order: 1; width: 100%; justify-content: space-evenly; font-size: .94rem }
-  nav button { min-height: 46px; padding-inline: 5px }
+  nav { min-height: 46px; order: 1; width: 100%; justify-content: space-evenly; gap: 4px; font-size: .94rem }
+  nav button, .admin-link { min-height: 46px; padding-inline: 3px }
   .hero { padding: 0; background: transparent; margin: 12px 0 16px; border-radius: 0 }
   .hero > div { width: 100% }
   h1 { width: 100%; border-radius: 18px; font-size: clamp(1.55rem, 6vw, 2rem); background: #fff0cb; padding: 20px 46% 20px 18px; line-height: 1.12; position: relative; z-index: -2 }
@@ -242,6 +249,8 @@ dialog .heart { right: 60px }
   .caption h3 { font-size: .88rem }
   .search input::placeholder { font-size: .78rem }
   #random span { display: none }
+  nav { font-size: .88rem }
+  nav button svg { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   .activity-card { transition: none }

@@ -2,6 +2,12 @@
 
 Mobilny katalog aktywności dla pedagogów. Interfejs jest w języku niemieckim (de-AT). Wersja z repozytorium zawiera 124 różne aktywności i obsługuje 54 dotychczasowe adresy z parametrem `?id=`. Ulubione są zapisywane lokalnie w przeglądarce.
 
+## GitHub Pages
+
+Po każdej zmianie na `main` workflow `.github/workflows/pages.yml` buduje i publikuje [katalog](https://rudolphreti.github.io/WonderLynx2/) oraz [logowanie administratora](https://rudolphreti.github.io/WonderLynx2/admin/). Po wdrożeniu sprawdza oba adresy. Panel otwiera się też po kliknięciu **Admin** w górnym menu.
+
+Katalog korzysta z publicznego `data.json`. [Panel administratora](admin/README.md) zarządza oddzielnymi rekordami w Supabase. Zapis zmian w bazie nie aktualizuje pliku w repozytorium.
+
 ## Uruchomienie
 
 Z katalogu projektu uruchom `python3 -m http.server 3000 --bind 127.0.0.1` i otwórz port 3000 na tym samym komputerze. Strona pobiera lokalny plik `data.json` przez HTTP. Do samego działania strony nie potrzeba Node.js, CDN ani kluczy API.

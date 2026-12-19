@@ -25,6 +25,7 @@ small{display:block;font-size:.88rem}
 .poster img{width:100%;margin-top:auto}
 #login{padding:38px;display:grid;gap:16px}
 #login button{width:100%;min-height:46px}
+#login a{color:var(--green);font-weight:800;text-align:center;text-underline-offset:4px}
 label{display:grid;gap:5px;min-width:0;font-size:.9rem;font-weight:850}
 input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nunito;background:white;border-radius:11px;color:inherit;border:1px solid #becac9;resize:vertical}
 :focus-visible{outline:3px solid #167bc3;outline-offset:2px}
