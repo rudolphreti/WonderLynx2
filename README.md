@@ -48,7 +48,7 @@ Otwórz pobrany HTML w przeglądarce z włączonym JavaScriptem. **Plik zawiera 
 - W `images/` są 130 osobnych ilustracji WebP wygenerowane dla katalogu. Nazwa pliku odpowiada trwałej referencji, np. `WL-077.webp`. Przy zmianie nazwy aktywności zachowaj jej referencję, UUID i aliasy.
 - W `catalog.js` znajdują się przypisania kategorii, wyszukiwanie i rozpoznawanie dawnych adresów. Kategorie są propozycją redakcyjną. Tag `Experiment` obejmuje też karty oznaczone wcześniej jako `Experimente`. Wyszukiwarka przyjmuje obie formy.
 - Czcionka Nunito pochodzi z pakietu `@fontsource-variable/nunito` 5.3.1. Licencję SIL OFL dołączono w `fonts/OFL.txt`.
-- Priorytety integracji z Google Drive są opisane w [TODO.md](TODO.md).
+- Wspólna [lista zadań projektu](todo.md) obejmuje także integrację z Google Drive.
 
 ## Wydanie 03
 
