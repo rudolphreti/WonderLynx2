@@ -227,7 +227,8 @@ function render() {
   stats.replaceChildren();
   for (const [label,k,value] of [
     ['Wszystkie projekty'], ['Gotowe do zajęć','readiness','ready'],
-    ['Wypróbowane','trial_status','tried'], ['Szkice','visibility','draft']
+    ['Wypróbowane','trial_status','tried'], ['Szkice','visibility','draft'],
+    ['Publiczne','visibility','published']
   ]) {
     const button = element('button',label);
     button.append(element('b',String(items.filter(a=>!k || a[k] === value).length)));

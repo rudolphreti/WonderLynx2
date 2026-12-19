@@ -22,6 +22,7 @@ function examples() {
 const html = text('page.html')
   .replace(/<!--LOCAL-->([\s\S]*?)<!--ENDLOCAL-->/g, hosted ? '' : '$1')
   .replace('<!--CATALOG-->', hosted ? '<a href="../">← Wróć do katalogu</a>' : '')
+  .replace('<!--PUBLIC_LINK-->', hosted ? '<a href="../" target="_blank" rel="noopener">Otwórz katalog ↗</a>' : '')
   .replace('SCRIPT_HASH',hash)
   .replace('MARK',asset('../images/mark.svg'))
   .replace('LYNX',asset('../images/lynx.webp'))

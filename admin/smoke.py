@@ -243,6 +243,10 @@ with sync_playwright() as pw:
     visibility.select_option('published')
     expect(q('#refresh')).to_be_enabled()
     assert sample['visibility']=='published'
+    public_stat = q('#stats button').filter(has_text='Publiczne')
+    expect(public_stat.locator('b')).to_have_text('1')
+    public_stat.click()
+    expect(q('#by-visibility')).to_have_value('published')
     if hosted:
         expect(public.locator('.activity-card')).to_have_count(1)
         expect(public.locator('.grade-line')).to_contain_text('1. Klasse · 2. Klasse · 3. Klasse')
@@ -252,6 +256,8 @@ with sync_playwright() as pw:
     visibility.select_option('archived')
     expect(q('#refresh')).to_be_enabled()
     assert sample['visibility']=='archived'
+    expect(public_stat.locator('b')).to_have_text('0')
+    expect(q('#cards tr')).to_have_count(0)
     if hosted:
         expect(public.locator('.activity-card')).to_have_count(0)
         expect(public.locator('#detail')).to_be_hidden()

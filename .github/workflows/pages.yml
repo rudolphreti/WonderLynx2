@@ -46,13 +46,15 @@ jobs:
           grep -q 'href="admin/"' _site/index.html
           test ! -f _site/data.json
       - name: Check anonymous read of the published catalog
+        id: catalog
         run: |
-          node --input-type=module <<'JS'
+          node --input-type=module >> "$GITHUB_OUTPUT" <<'JS'
           import { publishedActivities } from './supabase.js';
           const activities = await publishedActivities();
-          console.log('Published activities accessible on Supabase:', activities.length);
+          console.log('count=' + activities.length);
           JS
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - name: Upload Pages · ${{ steps.catalog.outputs.count }} public activities in Supabase at build time
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
 
