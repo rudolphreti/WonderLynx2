@@ -16,6 +16,8 @@ jobs:
   package:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      dragon_sha: ${{ steps.thumbnail.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,6 +49,9 @@ jobs:
           cp fonts/nunito.woff2 fonts/OFL.txt _site/fonts/
           grep -q 'href="admin/"' _site/index.html
           test ! -f _site/data.json
+      - name: Record the paper dragon thumbnail checksum
+        id: thumbnail
+        run: echo "sha=$(sha256sum _site/images/WL-110.webp | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Check anonymous read of the published catalog
         id: catalog
         run: |
@@ -73,14 +78,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - name: Verify the public catalog and admin login
+      - name: Verify the public catalog, paper dragon thumbnail and admin login
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          DRAGON_SHA: ${{ needs.package.outputs.dragon_sha }}
         run: |
           for attempt in {1..12}; do
             if curl -fsSL --max-time 15 "${PAGE_URL%/}/?v=$GITHUB_SHA" -o home.html &&
                grep -q 'href="admin/"' home.html &&
                grep -q "script.js?v=$GITHUB_SHA" home.html &&
+               curl -fsSL --max-time 15 "${PAGE_URL%/}/images/WL-110.webp?v=$GITHUB_SHA" -o dragon.webp &&
+               echo "$DRAGON_SHA  dragon.webp" | sha256sum --check &&
                curl -fsSL --max-time 15 "${PAGE_URL%/}/admin/?v=$GITHUB_SHA" -o login.html &&
                grep -q 'id="login"' login.html &&
                grep -q 'lang="de-AT"' login.html &&
@@ -88,11 +96,11 @@ jobs:
                grep -q 'id="commit"' login.html &&
                grep -q 'id="retry-session"' login.html &&
                grep -q 'id="keep-local"' login.html &&
-               ! grep -Eq 'id="(examples|demo)"' login.html; then
+               ! grep -Eq 'id="(examples|demo|head-readiness|head-trial_status)"' login.html; then
               echo "Verified ${PAGE_URL%/}/ and ${PAGE_URL%/}/admin/"
               exit 0
             fi
             sleep 5
           done
-          echo 'Pages did not serve the expected catalog and login'
+          echo 'Pages did not serve the expected catalog, thumbnail and login'
           exit 1
