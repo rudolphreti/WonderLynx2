@@ -20,7 +20,7 @@ Kolejne decyzje dotyczą dostępu do Drive i sprawdzenia kart z pedagogami. Wido
 - [x] Zmienić nazwę kategorii **Technik** na **IT**.
 - [x] **Dodać pory roku do taksonomii** niezależnie od decyzji o kategoriach. Uwzględnić wszystkie cztery pory roku (Frühling, Sommer, Herbst, Winter).
 - [x] **Rozbudować filtrowanie według tagów.**
-  - [x] Wyświetlać tagi w kontenerze (`div`), który dopasowuje się do szerokości ekranu. Tagi powinny zawijać się do kolejnych wierszy.
+  - [x] Dopasowywać liczbę kolumn do szerokości okna. Każda litera pozostaje ze swoimi tagami w jednej kolumnie. Tagi zawijają się w obrębie grupy.
   - [x] Posortować tagi alfabetycznie zgodnie z językiem interfejsu (`de-AT`). Każdą grupę poprzedzić nagłówkiem z odpowiednią literą alfabetu.
   - [x] Przy każdym tagu wyświetlać w nawiasie liczbę pasujących aktywności, np. **Musik (12)**.
   - [x] Po każdym wyborze zawężać wyniki do aktywności, które mają wszystkie zaznaczone tagi. Spośród pozostałych tagów pokazywać tylko te, które występują w aktualnych wynikach. Aktualizować liczniki i ukrywać puste grupy literowe.

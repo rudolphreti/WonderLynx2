@@ -150,28 +150,37 @@ dialog { border: none; border-radius: 23px; padding: 0; max-height: 90dvh; max-w
 dialog::backdrop { background: #10253599 }
 dialog .bar { margin-top: 0; justify-content: space-between }
 dialog .heart { right: 60px }
-#filters { width: 720px }
+#filters { width: 94% }
 #filters form { padding: 22px; display: flex; flex-direction: column; max-height: 89dvh }
-#filters h3 { font-size: 1rem }
-#tag-hint { color: var(--muted); font-size: .9rem; margin: 3px 0 10px }
+.filter-head {
+  display: grid; align-items: center; grid-template-columns: 1fr min(40%, 32rem) auto;
+  grid-template-areas: 'title search close' 'hint search close'; column-gap: 16px;
+}
+#filter-title { grid-area: title }
+#cancel-filters { grid-area: close }
+#tag-hint { grid-area: hint; color: var(--muted); font-size: .9rem; margin-top: 3px }
+#tag-search { grid-area: search; width: 100%; border-radius: 12px; border: 1px solid #bcc4c4; padding: 10px 14px }
+#pilot-option { margin-top: 12px; font-weight: 750 }
 #chosen-tags { flex-shrink: 0; max-height: max(48px, 20dvh); overflow-y: auto; margin: 9px -4px 0; padding: 4px }
-#tags .tag-group { align-items: center; padding: 9px 0 13px }
-.tag-group + .tag-group { border-top: 1px solid var(--line) }
-.tag-group h4 { flex: 0 0 100%; margin: 0; font-size: .92rem; color: var(--teal); font-weight: 900 }
+/* Keep the columns unconstrained so taller lists scroll down, never sideways. */
+#tags { padding: 4px; overflow-y: auto; margin: 12px -4px }
+.tag-columns { column-width: 15rem; column-gap: 1.5rem }
+.tag-group { break-inside: avoid; align-items: center; padding: 4px 0 14px }
+.tag-group h3 {
+  display: flex; align-items: center; gap: 10px; flex: 0 0 100%; margin: 0;
+  font-size: .95rem; color: var(--teal); font-weight: 900;
+}
+.tag-group h3::after { content: ''; flex: 1; height: 1px; background: var(--line) }
 #filters .chip { max-width: 100%; min-height: 40px }
 #filters .actions { flex-shrink: 0 }
 @media (max-height: 530px) {
-  #filters .bar { margin-bottom: 6px }
-  #filters h3, #tag-hint { display: none }
+  #tag-hint { display: none }
   #filters form { padding-block: 8px }
   #filters .actions { padding-top: 5px }
   #filters #tags { margin-block: 2px; min-height: 78px; padding-block: 0 }
   #filters #chosen-tags { margin-top: 2px; max-height: 48px }
 }
-#pilot-option { margin-bottom: 16px; font-weight: 750 }
-#tag-search { width: 100%; border-radius: 12px; border: 1px solid #bcc4c4; padding: 10px 14px; flex-shrink: 0 }
 #chosen-tags, .tag-group, .links, #selected { display: flex; flex-wrap: wrap; gap: 8px }
-#tags { padding: 8px 4px; overflow-y: auto; margin: 12px -4px }
 #selected:not(:empty), .links:not(:empty) { margin-top: 20px }
 .chip { min-height: 36px; font-size: .9rem; padding: 5px 13px; overflow-wrap: anywhere }
 .chip svg { width: 15px }
@@ -257,6 +266,11 @@ dialog .heart { right: 60px }
   .content { padding: 20px }
   .content h2 { font-size: 1.5rem }
   #filters form { padding-inline: 16px }
+  .filter-head {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'title close' 'hint hint' 'search search';
+  }
+  #tag-search { margin-top: 8px }
   .actions { font-size: .86rem }
   .actions .pill { padding-inline: 12px }
   footer { font-size: .75rem }

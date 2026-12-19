@@ -466,15 +466,22 @@ with sync_playwright() as pw:
     if hosted:
         expect(public.locator('.activity-card')).to_have_count(1)
         expect(public.locator('.grade-line')).to_contain_text('1. Klasse · 2. Klasse · 3. Klasse')
-        public.set_viewport_size(dict(width=320, height=568))
         public.locator('#filter').click()
+        # Resize the open picker. Each initial stays with its tags in one column.
+        for width, columns in [(1280, 4), (768, 2), (320, 1)]:
+            public.set_viewport_size(dict(width=width, height=568))
+            tags = public.locator('#tags')
+            assert tags.evaluate('el => el.scrollWidth <= el.clientWidth'), width
+            groups = tags.locator('.tag-group')
+            assert groups.evaluate_all('gs => gs.every(g => g.getClientRects().length === 1)')
+            assert groups.evaluate_all('gs => new Set(gs.map(g => Math.round(g.getBoundingClientRect().left))).size') == columns, width
         public.locator('#tags button').filter(has_text='Physik (1)').click()
         expect(public.locator('#chosen-tags button')).to_have_text('Physik (1)')
         assert public.locator('#chosen-tags').evaluate('el => el.clientHeight >= 40 && el.scrollWidth <= el.clientWidth')
         public.locator('#tag-search').fill('ohnetreffer')
-        expect(public.locator('#tags h4')).to_have_count(0)
+        expect(public.locator('#tags h3')).to_have_count(0)
         public.locator('#chosen-tags button').click()
-        expect(public.locator('#tags h4')).not_to_have_count(0)
+        expect(public.locator('#tags h3')).not_to_have_count(0)
         public.locator('#cancel-filters').click()
         public.locator('.activity-card a').click()
         expect(public.locator('#detail')).to_contain_text('Beschreibung 2')

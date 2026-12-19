@@ -224,15 +224,15 @@ function showFilters() {
     chosen.replaceChildren(...Array.from(selection, tag => chip(tag, matches.length, true)));
     chosen.hidden = !selection.size;
     const groups = tagGroups(matches, selection, input.value);
-    list.replaceChildren();
+    const columns = element('div', '', 'tag-columns');
     for (const [letter, options] of groups) {
-      const row = element('div', '', 'tag-group');
-      row.setAttribute('role','group');
-      row.setAttribute('aria-label',letter);
-      row.append(element('h4',letter), ...options.map(({tag,count}) => chip(tag,count,false)));
-      list.append(row);
+      const group = element('div', '', 'tag-group');
+      group.setAttribute('role','group');
+      group.setAttribute('aria-label',letter);
+      group.append(element('h3',letter), ...options.map(({tag,count}) => chip(tag,count,false)));
+      columns.append(group);
     }
-    if (!groups.size) list.append(element('p', !matches.length
+    list.replaceChildren(groups.size ? columns : element('p', !matches.length
       ? 'Keine Treffer. Entferne einen Filter.'
       : input.value ? 'Kein passendes Schlagwort gefunden.' : 'Keine weiteren Schlagwörter.'));
     list.scrollTop = 0;
