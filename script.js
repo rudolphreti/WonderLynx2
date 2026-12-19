@@ -56,7 +56,7 @@ function picture(a) {
   img.alt = '';
   img.loading = 'lazy';
   const file = a.images?.[0];
-  img.src = media?.[a.ref] ?? (/^WL-\d{3,}\.webp$/.test(file) ? 'images/' + file : 'images/lynx.webp');
+  img.src = media?.[a.ref] ?? (/^WL-\d{3,}\.webp$/.test(file) ? 'images/' + file + (file === 'WL-110.webp' ? '?v=2' : '') : 'images/lynx.webp');
   img.onerror = () => { img.onerror = null; img.src = $('img[fetchpriority]').src; };
   return img;
 }

@@ -32,17 +32,15 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 #restoring{margin:12vh auto;text-align:center}
 .heading{margin:28px 0 18px}
 #stats,.filters,.columns{display:grid;gap:12px}
-#stats{grid-template-columns:repeat(5,1fr)}
+#stats{grid-template-columns:repeat(3,1fr)}
 #stats button{display:grid;gap:4px;text-align:left;border-radius:18px;padding:18px}
 #stats button b{font-size:1.85rem;color:var(--green)}
 #stats button:hover{background:#e5f4ed}
-.filters{grid-template-columns:1.55fr 1.15fr 1.15fr 1.28fr 1fr 1fr auto;align-items:end;margin:22px 0 12px}
+.filters{grid-template-columns:2fr 1.25fr 1fr 1fr auto;align-items:end;margin:22px 0 12px}
 .toolbar{margin:10px 0}
 #projects{width:100%;border-spacing:0 7px;table-layout:fixed;text-align:left}
-#projects .readiness{width:16%}
-#projects .trial{width:17%}
-#projects .visibility{width:13%}
-#projects .grades{width:19%}
+#projects .visibility{width:18%}
+#projects .grades{width:24%}
 #projects th,#projects td{padding:10px 8px;vertical-align:middle}
 #projects tr>:first-child{border-radius:14px 0 0 14px;padding-left:13px}
 #projects tr>:last-child{border-radius:0 14px 14px 0;padding-right:13px}
@@ -55,9 +53,9 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 #cards th{position:relative}
 #cards .changed th{box-shadow:inset 4px 0 #d3931b}
 #cards .failed th{box-shadow:inset 4px 0 #a53621}
-#cards .changed .card{padding-right:60px}
+#cards .changed .card{padding-right:72px}
 #cards .undo-row{position:absolute;top:50%;right:6px;transform:translateY(-50%);padding:6px 8px;font-size:.78rem}
-#cards .row-error:not(:empty){font-size:.8rem;margin-top:6px;padding-right:60px}
+#cards .row-error:not(:empty){font-size:.8rem;margin-top:6px;padding-right:72px}
 #cards .modified{outline:2px solid #d3931b;outline-offset:1px;border-radius:10px}
 #cards .modified:focus-visible,#cards .modified:focus-within{outline-color:#167bc3}
 .card{display:flex;width:100%;align-items:center;text-align:left;gap:12px;padding:0;border:none;border-radius:8px;background:transparent}
@@ -67,8 +65,7 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 .name{overflow-wrap:anywhere;line-height:1.3}
 .name small{font-size:.76rem;letter-spacing:.03em;margin-bottom:3px;font-weight:750}
 #cards select{cursor:pointer;min-height:38px;padding:7px 5px 7px 9px;border-radius:10px;font-size:.86rem;font-weight:800;color:#465664;background-color:#f6f7f5;border-color:#dde2de}
-#cards select:is(.ready,.tried,.published){background-color:#ddf3e7;color:#09644c;border-color:#b6dfcb}
-#cards select:is(.not_tried,.in_progress,.needs_revision){background-color:#fff0ca;color:#77471a;border-color:#ebd5a5}
+#cards select.published{background-color:#ddf3e7;color:#09644c;border-color:#b6dfcb}
 #cards select:hover{border-color:var(--green)}
 #cards select option{background:white;color:#142f41}
 .mobile-label{display:none}
@@ -96,7 +93,7 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 #cards :is(select,input,button){scroll-margin-block:80px 130px}
 @media(max-width:850px){
   #batch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
-  #batch .summary{grid-column:span 2;padding-right:115px;font-size:.92rem}
+  #batch .summary{grid-column:span 2;padding-right:136px;font-size:.92rem}
   #batch #review{position:absolute;right:9px;top:9px;padding:7px;font-size:.82rem}
   #batch :is(#discard,#commit){font-size:.87rem;padding:10px 4px}
   #dashboard:has(#batch:not([hidden])){padding-bottom:180px}
@@ -106,7 +103,6 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 @media(min-width:971px) and (max-width:1150px){
   #projects th,#projects td{padding-inline:4px}
   #projects .grades{width:20%}
-  #projects .trial{width:18%}
   #cards select{font-size:.82rem;padding-left:5px}
   .card img{width:52px}
   .grade-picker{gap:2px}
@@ -128,12 +124,12 @@ fieldset{padding:0}
 #private button{justify-self:start}
 .intro img{width:105px;border-radius:10px}
 .intro label{flex:1}
-.columns{grid-template-columns:repeat(3,1fr)}
+.columns{grid-template-columns:1fr 1fr;align-items:end}
 #login-error,.error{color:#a53621}
 [role=status]:not(.error){color:var(--green)}
 [role=alert]:empty,[role=status]:empty{display:none}
-@media(max-width:1150px){
-.filters{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1020px){
+.filters{grid-template-columns:repeat(3,1fr)}
 .filters label:first-child{grid-column:span 2}
 }
 @media(max-width:970px){
@@ -148,12 +144,12 @@ fieldset{padding:0}
 .mobile-label{display:block;font-size:.8rem;color:#445b69;font-weight:800}
 #cards td:last-child .mobile-label{margin-bottom:5px}
 #cards td :is(input,select){scroll-margin-top:96px}
-.columns{grid-template-columns:1fr}
 }
 @media(max-width:680px){
+.columns{grid-template-columns:1fr}
 .filters{grid-template-columns:1fr 1fr;gap:9px}
-.filters button{grid-column:span 2;justify-self:end}
-#cards tr{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px}
+.filters button{min-height:44px}
+#cards tr{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
 #cards select{font-size:.82rem;padding-left:4px}
 .grade-picker{gap:3px}
 .grade-picker label{gap:2px}
@@ -166,7 +162,8 @@ fieldset{padding:0}
 #login{padding:22px;gap:12px}
 #stats{grid-template-columns:1fr 1fr;gap:8px}
 #stats button:first-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}
-#stats button{padding:12px}
+#stats button{padding:10px 12px}
+#stats button b{font-size:1.45rem}
 .row{gap:8px}
 .brand{font-size:1.15rem}
 .brand img{width:30px}
@@ -176,6 +173,11 @@ button{font-size:.85rem;padding:10px 13px}
 h2{font-size:1.32rem}
 }
 
+@media(max-width:380px){
+  #batch .summary{padding-right:0}
+  #batch #review{position:static;grid-column:span 2;padding:3px}
+  #batch{gap:4px}
+}
 @media(max-width:370px){
 #cards tr{grid-template-columns:1fr}
 header .row{flex-wrap:wrap}
@@ -186,11 +188,6 @@ header .row{flex-wrap:wrap}
 #new{margin-left:0}
 .panel,.panel fieldset{display:grid;gap:14px;min-width:0}
 .panel{padding:clamp(14px,3vw,24px);grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
-.file-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px}
-#mentions label{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
-#mentions input{flex:none;width:18px;height:18px;accent-color:var(--green)}
-#mentions label:has(:checked){background:#effaf4}
-#mentions label:has(:disabled){color:#536e74;cursor:default}
 #app-list label{flex:1}
 #app-rows,#chosen-apps{display:grid;gap:8px;margin-top:8px}
 #app-rows button,.chosen{display:flex;align-items:center;text-align:left;gap:8px;justify-content:space-between;overflow-wrap:anywhere;border-radius:12px;padding:12px}
@@ -212,6 +209,11 @@ header .row{flex-wrap:wrap}
 #catalog-back:hover,#catalog-back:focus-visible{background:#e2f2eb}
 #catalog-back:focus-visible{outline:2px solid currentColor}
 #info{margin:12px 0}
+@media(max-width:380px){
+  #batch .summary{padding-right:0}
+  #batch #review{position:static;grid-column:span 2;padding:3px}
+  #batch{gap:4px}
+}
 @media(max-width:370px){header .brand img{display:none}}
 .attachments{min-width:0;font-size:.9rem}
 .attachments input{margin-top:6px}

@@ -1,7 +1,7 @@
 import { normalize } from '../catalog.js';
 import { webAddress } from '../supabase.js';
 
-const statuses = {idea:'Pomysł',review:'Do sprawdzenia',active:'Aktywna'};
+const statuses = {idea:'Idee',review:'Zu prüfen',active:'Aktiv'};
 const $ = selector => document.querySelector(selector);
 const dialog = $('#library');
 const form = $('#app-form');
@@ -14,7 +14,7 @@ export function appLibrary({records, save, message, element, explain, modified})
       url:fields.url.value.trim() || null, status:fields.status.value };
   }
   const dirty = () => !form.hidden && JSON.stringify(values()) !== original;
-  const leave = () => !saving && (!dirty() || confirm('Porzucić niezapisane zmiany aplikacji?'));
+  const leave = () => !saving && (!dirty() || confirm('Ungespeicherte Änderungen an der App verwerfen?'));
   function draw() {
     form.hidden = true;
     $('#migration').hidden = !!apps;
@@ -32,7 +32,7 @@ export function appLibrary({records, save, message, element, explain, modified})
       button.onclick = () => edit(app);
       list.append(button);
     }
-    if (!list.childElementCount) list.textContent = 'Brak pasujących aplikacji.';
+    if (!list.childElementCount) list.textContent = 'Keine passenden Apps gefunden.';
   }
   function preview() {
     const data = values();
@@ -44,8 +44,8 @@ export function appLibrary({records, save, message, element, explain, modified})
     fields.url.required = data.status === 'active';
     const linked = records().filter(a => a.app_ids?.includes(editing.id));
     const visible = linked.filter(a => a.visibility === 'published').length;
-    $('#impact').textContent = 'Powiązane projekty: ' + linked.length + ', w tym publiczne: ' + visible +
-      '. Zmiana dotyczy wszystkich od razu. Tylko aktywne adresy są widoczne w katalogu.';
+    $('#impact').textContent = 'Verknüpfte Projekte: ' + linked.length + ', davon öffentlich: ' + visible +
+      '. Änderungen gelten sofort für alle verknüpften Projekte. Im Katalog erscheinen nur aktive Links.';
   }
   function edit(app) {
     editing = app;
@@ -75,13 +75,13 @@ export function appLibrary({records, save, message, element, explain, modified})
   form.onsubmit = async event => {
     event.preventDefault();
     const data = values();
-    if (!data.name || !data.label) return message('#app-result','Wpisz nazwę i podpis.',true);
+    if (!data.name || !data.label) return message('#app-result','Gib einen Namen und einen Schaltflächentext ein.',true);
     if ((data.url || data.status === 'active') && !webAddress(data.url)) {
-      return message('#app-result','Podaj prawidłowy adres HTTPS bez danych logowania.',true);
+      return message('#app-result','Gib eine gültige HTTPS-Adresse ohne Anmeldedaten ein.',true);
     }
     if (saving) return;
     $('#app-form fieldset').disabled = saving = true;
-    message('#app-result','Zapisywanie…');
+    message('#app-result','Speichere…');
     try {
       const row = await save(editing,data);
       if (editing.id) Object.assign(editing,row);
@@ -99,23 +99,23 @@ export function appLibrary({records, save, message, element, explain, modified})
     $('#app-picker').hidden = !apps;
     const list = $('#chosen-apps');
     list.replaceChildren();
-    select.replaceChildren(new Option('Wybierz…',''));
+    select.replaceChildren(new Option('Auswählen …',''));
     if (!apps) return;
     for (const id of picked) {
       const app = apps.find(a => a.id === id);
       const row = element('div','','chosen');
-      const name = element('span',app?.name || 'Niedostępna aplikacja');
+      const name = element('span',app?.name || 'App nicht verfügbar');
       if (app) {
         name.append(element('small',statuses[app.status] + ' · ' + app.label));
         if (webAddress(app.url)) {
-          const preview = element('a','Sprawdź adres ↗');
+          const preview = element('a','Link prüfen ↗');
           preview.href = app.url;
           preview.target = '_blank';
           preview.rel = 'noopener noreferrer';
           name.append(preview);
         }
       }
-      const remove = element('button','Odłącz');
+      const remove = element('button','Verknüpfung lösen');
       remove.type = 'button';
       remove.onclick = () => { showPicked(picked.filter(key => key !== id)); modified(); };
       row.append(name,remove);

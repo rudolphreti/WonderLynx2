@@ -1,8 +1,9 @@
 import { gradesOf, normalTags } from '../catalog.js';
 
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
-const statuses = ['readiness','trial_status','visibility'];
-const fields = ['title','description','steps','materials','benefits','safety','topic','tags','app_ids',...statuses];
+const fields = ['title','description','steps','materials','benefits','safety','topic','tags','app_ids','visibility'];
+
+export const activityColumns = ['id','ref','images','edit_version',...fields].join(',');
 
 // Keep concurrent edits to unrelated fields. Publishing always requires reviewing
 // the current contents, even if the only local edit was a visibility change.
@@ -33,8 +34,9 @@ export function reconcile(base, current, proposed) {
 
 export async function saveExisting(client, base, proposed) {
   const table = client.from('wl_activities');
+  const columns = base.edit_version == null ? '*' : activityColumns;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const {data:current,error} = await table.select('*').eq('id',base.id).single();
+    const {data:current,error} = await table.select(columns).eq('id',base.id).single();
     if (error) throw error;
     const {changes,conflicts} = reconcile(base,current,proposed);
     if (conflicts.length) throw {code:'WL_CONFLICT',current,changes,conflicts};
@@ -46,9 +48,6 @@ export async function saveExisting(client, base, proposed) {
     } else {
       // Older installations without migration 05 retain the previous guards.
       const publishing = changes.visibility === 'published';
-      for (const key of ['readiness','trial_status']) {
-        if (publishing || key in changes) update = update.eq(key,current[key]);
-      }
       if (current.app_ids && (publishing || 'app_ids' in changes)) {
         update = update.eq('app_ids','{' + current.app_ids.join(',') + '}');
       }
@@ -56,7 +55,7 @@ export async function saveExisting(client, base, proposed) {
         update = update.eq('tags','{' + current.tags.map(t=>JSON.stringify(t)).join(',') + '}');
       }
     }
-    const result = await update.select().single();
+    const result = await update.select(columns).single();
     if (!result.error) return result.data;
     if (result.error.code !== 'PGRST116' || attempt) throw result.error;
     // The row may have changed between the read and the write. Compare again.

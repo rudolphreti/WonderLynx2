@@ -2,16 +2,13 @@ import { createClient } from '@supabase/supabase-js';
 import { normalize, topics, gradeTags, normalTags, gradesOf } from '../catalog.js';
 
 import { cardFiles } from './resources.js';
-import { saveExisting } from './activity-save.js';
+import { activityColumns, saveExisting } from './activity-save.js';
 import { appLibrary } from './apps.js';
-import { documentsPanel } from './documents.js';
 import { url, key } from '../supabase.js';
 const $ = selector => document.querySelector(selector);
 const examples = $('#examples') && JSON.parse($('#examples').textContent);
 const states = {
-  readiness: { unknown:'Nie ustalono', idea:'Pomysł', in_progress:'W opracowaniu', ready:'Gotowy', needs_revision:'Do poprawy' },
-  trial_status: { unknown:'Brak informacji', not_tried:'Niewypróbowany', tried:'Wypróbowany' },
-  visibility: { draft:'Szkic', published:'Publiczny', archived:'Archiwum' }
+  visibility: { draft:'Entwurf', published:'Öffentlich', archived:'Archiviert' }
 };
 const dialog = $('#editor');
 const fields = $('#details').elements;
@@ -26,7 +23,8 @@ const client = createClient(url, key, {auth:{
 }});
 let sessionUser;
 let demoMode = false;
-const blank = { readiness:'unknown', trial_status:'unknown', visibility:'draft' };
+let columns = activityColumns;
+const blank = { visibility:'draft' };
 
 function message(target, text = '', error = false) {
   $(target).textContent = text;
@@ -34,26 +32,26 @@ function message(target, text = '', error = false) {
 }
 
 function explain(error) {
-  if (error.code === 'invalid_credentials') return 'Sprawdź adres e-mail i hasło do aplikacji.';
-  if (error.code === 'email_not_confirmed') return 'Najpierw potwierdź adres e-mail w Supabase.';
-  if (error.code === '42501') return 'Brak uprawnień do tej operacji.';
-  if (error.code === 'PGRST116') return 'Nie zapisano. Sprawdź dostęp do rekordu i ponów próbę. Twoje zmiany pozostały w formularzu.';
-  if (error.code === '23505') return 'Nie zapisano. Taki wpis już istnieje w bazie.';
-  if (error.code === 'PGRST301' || error.status === 401) return 'Sprawdź sesję i klucz publiczny projektu. Zaloguj się ponownie.';
-  if (error.status === 429) return 'Za dużo prób. Odczekaj chwilę przed kolejną.';
-  return 'Nie można potwierdzić operacji. Sprawdź połączenie z Supabase i odśwież listę przed ponowieniem.' +
-    (error.code ? ' Kod: ' + error.code : '');
+  if (error.code === 'invalid_credentials') return 'Prüfe deine E-Mail-Adresse und dein Passwort.';
+  if (error.code === 'email_not_confirmed') return 'Bestätige zuerst deine E-Mail-Adresse in Supabase.';
+  if (error.code === '42501') return 'Für diese Aktion fehlt dir die Berechtigung.';
+  if (error.code === 'PGRST116') return 'Nicht gespeichert. Prüfe deine Zugriffsrechte und versuche es erneut. Deine Änderungen bleiben im Formular.';
+  if (error.code === '23505') return 'Nicht gespeichert. Dieser Eintrag ist bereits vorhanden.';
+  if (error.code === 'PGRST301' || error.status === 401) return 'Prüfe die Sitzung und den öffentlichen Projektschlüssel. Melde dich erneut an.';
+  if (error.status === 429) return 'Zu viele Versuche. Bitte warte einen Moment.';
+  return 'Die Aktion konnte nicht bestätigt werden. Prüfe die Verbindung zu Supabase und aktualisiere die Liste vor dem nächsten Versuch.' +
+    (error.code ? ' Fehlercode ' + error.code : '');
 }
 
 for (const [k, labels] of Object.entries(states)) {
   const filter = $('#by-' + k);
-  filter.add(new Option('Wszystkie',''));
+  filter.add(new Option('Alle',''));
   for (const [value, text] of Object.entries(labels)) {
     filter.add(new Option(text,value));
     fields[k].add(new Option(text,value));
   }
 }
-fields.topic.add(new Option('Wybierz…',''));
+fields.topic.add(new Option('Auswählen …',''));
 for (const [k,[label]] of Object.entries(topics)) fields.topic.add(new Option(label,k));
 
 function element(tag, text, className) {
@@ -68,7 +66,7 @@ function thumbnail(img,a) {
   const fallback = $('.brand img').src;
   img.onerror = () => { img.onerror = null; img.src = fallback; };
   if (!/^WL-\d{3,}\.webp$/.test(file)) img.src = fallback;
-  else if (!examples) img.src = '../images/' + file;
+  else if (!examples) img.src = '../images/' + file + (file === 'WL-110.webp' ? '?v=2' : '');
   else img.src = examples.media[file] ? 'data:image/webp;base64,' + examples.media[file] : fallback;
 }
 
@@ -82,7 +80,7 @@ function updateTags() {
   const filter = $('#by-tag');
   const previous = filter.value;
   const tags = new Set(items.flatMap(a => normalTags(a.tags)));
-  filter.replaceChildren(new Option('Wszystkie',''));
+  filter.replaceChildren(new Option('Alle',''));
   for (const tag of [...tags].sort((a,b) => a.localeCompare(b,'de-AT'))) {
     filter.add(new Option(tag,tag));
   }
@@ -92,13 +90,13 @@ function updateTags() {
 function gradePicker(title) {
   const group = element('div', '', 'grade-picker');
   group.setAttribute('role','group');
-  group.setAttribute('aria-label','Klasy · ' + title);
+  group.setAttribute('aria-label','Klassen · ' + title);
   for (const [index,tag] of gradeTags.entries()) {
     const label = element('label');
     const box = element('input');
     box.type = 'checkbox';
     box.value = tag;
-    box.setAttribute('aria-label','Klasa ' + (index + 1) + ' · ' + title);
+    box.setAttribute('aria-label',tag + ' · ' + title);
     label.append(box, String(index + 1));
     group.append(label);
   }
@@ -115,7 +113,7 @@ function chosenGrades(group) {
 
 const editorGrades = gradePicker('Projekt');
 $('#editor-grades').append(editorGrades);
-for (const [i,tag] of gradeTags.entries()) $('#by-grade').add(new Option('Klasa ' + (i+1), tag));
+for (const tag of gradeTags) $('#by-grade').add(new Option(tag, tag));
 
 const rows = new WeakMap();
 const edits = new Map();
@@ -137,9 +135,9 @@ function makeRow(a) {
   image.loading = 'lazy';
   button.append(image, element('span','','name'));
   button.onclick = () => openEditor(a);
-  const undo = element('button','Cofnij','undo-row');
+  const undo = element('button','Zurück','undo-row');
   undo.type = 'button';
-  undo.setAttribute('aria-label','Cofnij zmiany · ' + a.title);
+  undo.setAttribute('aria-label','Änderungen verwerfen · ' + a.title);
   undo.onclick = () => {
     edits.delete(a);
     message('#save-status');
@@ -155,8 +153,7 @@ function makeRow(a) {
     const select = element('select');
     select.dataset.field = key;
     for (const [value,text] of Object.entries(states[key])) select.add(new Option(text,value));
-    select.onchange = () => stage(a, key === 'trial_status' && select.value === 'tried'
-      ? {trial_status:'tried', readiness:'ready'} : {[key]:select.value});
+    select.onchange = () => stage(a, {[key]:select.value});
     label.append(element('span',caption,'mobile-label'), select);
     cell.append(label);
     row.append(cell);
@@ -167,7 +164,7 @@ function makeRow(a) {
     const tags = draft(a).tags;
     stage(a, {tags:[...normalTags(tags), ...chosenGrades(grades)]});
   };
-  cell.append(element('span','Klasy','mobile-label'), grades);
+  cell.append(element('span','Klassen','mobile-label'), grades);
   row.append(cell);
   rows.set(a,row);
   syncRow(a);
@@ -219,7 +216,7 @@ function updateBatch() {
   const total = edits.size;
   $('#batch').hidden = !total;
   $('#refresh').disabled = !!total;
-  $('#refresh').title = total ? 'Najpierw zatwierdź lub cofnij zmiany.' : '';
+  $('#refresh').title = total ? 'Speichere oder verwirf zuerst die Änderungen.' : '';
   if (!total) return;
   let publish = 0, withdraw = 0, hidden = 0, errors = 0;
   for (const [a, {changes, error}] of edits) {
@@ -229,15 +226,15 @@ function updateBatch() {
     if (error) errors++;
   }
   const impact = [];
-  if (publish) impact.push('Do publikacji: ' + publish);
-  if (withdraw) impact.push('Do wycofania: ' + withdraw);
-  if (hidden) impact.push('Poza widokiem: ' + hidden);
-  if (errors) impact.push('Błędy zapisu: ' + errors);
-  $('#batch-count').textContent = 'Zmienione projekty: ' + total;
-  message('#batch-impact', impact.join(' · ') || 'Czekają na zatwierdzenie', errors > 0);
-  $('#review').textContent = reviewing ? 'Wróć do listy' : 'Pokaż zmiany';
+  if (publish) impact.push('Zur Veröffentlichung: ' + publish);
+  if (withdraw) impact.push('Aus dem Katalog entfernen: ' + withdraw);
+  if (hidden) impact.push('Ausgeblendet: ' + hidden);
+  if (errors) impact.push('Speicherfehler: ' + errors);
+  $('#batch-count').textContent = 'Geänderte Projekte: ' + total;
+  message('#batch-impact', impact.join(' · ') || 'Noch nicht gespeichert', errors > 0);
+  $('#review').textContent = reviewing ? 'Zurück zur Liste' : 'Änderungen anzeigen';
   $('#review').setAttribute('aria-pressed', reviewing);
-  $('#commit').textContent = errors ? 'Ponów zapis' : 'Zatwierdź zmiany';
+  $('#commit').textContent = errors ? 'Erneut speichern' : 'Änderungen speichern';
 }
 
 $('#review').onclick = () => {
@@ -251,7 +248,7 @@ $('#discard').onclick = () => {
   edits.clear();
   changed.forEach(syncRow);
   render();
-  notify('Cofnięto zmiany w tabeli.');
+  notify('Tabellenänderungen verworfen.');
 };
 
 function refreshPublicCatalog() {
@@ -266,12 +263,12 @@ $('#commit').onclick = async () => {
   if (committing || !edits.size) return;
   committing = true;
   const entries = [...edits.entries()];
-  const controls = [$('#apps'), $('#documents'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
+  const controls = [$('#apps'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
   for (const control of controls) control.disabled = true;
   $('#projects').inert = $('#stats').inert = $('.filters').inert = true;
   message('#save-status');
   let done = 0, refresh = false;
-  const progress = () => { $('#commit').textContent = 'Zapisywanie ' + done + ' / ' + entries.length; };
+  const progress = () => { $('#commit').textContent = 'Speichere ' + done + ' / ' + entries.length; };
   progress();
 
   // Save each project once. A failed write must never roll back a successful one.
@@ -286,7 +283,7 @@ $('#commit').onclick = async () => {
     } catch (e) {
       edit.conflict = e.code === 'WL_CONFLICT' ? e : null;
       edit.error = edit.conflict
-        ? 'Karta zmieniła się w bazie. Kliknij tytuł, aby porównać wersje.'
+        ? 'Das Projekt wurde inzwischen geändert. Klicke auf den Titel, um die Versionen zu vergleichen.'
         : explain(e);
     } finally {
       row.removeAttribute('aria-busy');
@@ -310,8 +307,8 @@ $('#commit').onclick = async () => {
   }
   if (refresh) refreshPublicCatalog();
   const saved = entries.length - edits.size;
-  if (edits.size) notify('Zapisano: ' + saved + '. Nie zapisano: ' + edits.size + '. Sprawdź oznaczone projekty.',true);
-  else notify((demoMode ? 'Zapisano w demo: ' : 'Zapisano projekty: ') + saved);
+  if (edits.size) notify('Gespeichert: ' + saved + '. Nicht gespeichert: ' + edits.size + '. Prüfe die markierten Projekte.',true);
+  else notify((demoMode ? 'In der Demo gespeichert: ' : 'Gespeicherte Projekte: ') + saved);
 };
 
 function render() {
@@ -319,9 +316,8 @@ function render() {
   const stats = $('#stats');
   stats.replaceChildren();
   for (const [label,k,value] of [
-    ['Wszystkie projekty'], ['Gotowe do zajęć','readiness','ready'],
-    ['Wypróbowane','trial_status','tried'], ['Szkice','visibility','draft'],
-    ['Publiczne','visibility','published']
+    ['Alle Projekte'], ['Entwürfe','visibility','draft'],
+    ['Öffentlich','visibility','published']
   ]) {
     const button = element('button',label);
     button.append(element('b',String(items.filter(a=>!k || a[k] === value).length)));
@@ -346,7 +342,7 @@ function render() {
       return !value || a[k] === value;
     });
   });
-  $('#count').textContent = 'Wyniki: ' + matches.length;
+  $('#count').textContent = 'Treffer: ' + matches.length;
   const body = $('#cards');
   const next = matches.map(a => rows.get(a) || makeRow(a));
   // Reuse inputs so editing does not move keyboard focus.
@@ -380,7 +376,14 @@ const library = appLibrary({
 
 async function load() {
   if (!demoMode) {
-    const { data,error } = await client.from('wl_activities').select('*').order('title');
+    const projects = () => client.from('wl_activities').select(columns).order('title');
+    let result = await projects();
+    if (result.error?.code === '42703' && columns === activityColumns) {
+      // Older databases may lack app_ids or edit_version.
+      columns = '*';
+      result = await projects();
+    }
+    const {data,error} = result;
     if (error) throw error;
     let apps;
     if (data.length === 0 || data[0].app_ids) {
@@ -429,15 +432,15 @@ async function start(mode) {
       if (!check.data) {
         sessionUser = undefined;
         await client.auth.signOut({scope:'local'});
-        message('#login-error','To konto nie ma uprawnień administratora.',true);
+        message('#login-error','Dieses Konto hat keine Administratorrechte.',true);
         return;
       }
     }
     await load();
     $('#publication').textContent = demoMode
-      ? 'Tryb demonstracyjny. Zapis i zmiana widoczności działają tylko w tej karcie.'
-      : 'Po publikacji treść projektu będzie widoczna na stronie. Nie wpisuj danych dzieci.';
-    $('#logout').textContent = demoMode ? 'Wyjdź' : 'Wyloguj';
+      ? 'Demo. Änderungen und Veröffentlichungen gelten nur für diesen Tab.'
+      : 'Nach der Veröffentlichung ist das Projekt öffentlich sichtbar. Bitte keine Daten von Kindern eintragen.';
+    $('#logout').textContent = demoMode ? 'Demo beenden' : 'Abmelden';
     $('#info').hidden = !demoMode;
     $('#dashboard').hidden = $('#logout').hidden = false;
   } catch (e) {
@@ -471,7 +474,7 @@ window.addEventListener('pageshow', event => {
   if (event.persisted && !demoMode) location.reload();
 });
 $('#logout').onclick = async () => {
-  if (edits.size && !confirm('Wylogować się i porzucić niezatwierdzone zmiany?')) return;
+  if (edits.size && !confirm('Abmelden und ungespeicherte Änderungen verwerfen?')) return;
   edits.clear();
   $('#dashboard').hidden = $('#logout').hidden = true;
   $('#welcome').hidden = false;
@@ -496,10 +499,10 @@ $('.filters').oninput = () => { reviewing = false; render(); };
 $('#reset').onclick = () => { reviewing = false; clearFilters(); render(); };
 $('#new').onclick = () => openEditor({...blank,tags:[]});
 $('#refresh').onclick = async () => {
-  $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
-  try { await load(); message('#notice','Odświeżono'); }
+  $('#apps').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
+  try { await load(); message('#notice','Aktualisiert'); }
   catch(e) { message('#notice',explain(e),true); }
-  finally { $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
+  finally { $('#apps').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
 };
 
 function snapshot() {
@@ -510,7 +513,7 @@ function dirty() {
     (oldNote !== undefined && note.value !== (oldNote ?? '')));
 }
 function close() {
-  if (pending || (dirty() && !confirm('Porzucić niezapisane zmiany?'))) return;
+  if (pending || (dirty() && !confirm('Ungespeicherte Änderungen verwerfen?'))) return;
   sources.reset();
   dialog.close();
   clearConflict();
@@ -535,7 +538,7 @@ async function openEditor(a) {
   clearConflict();
   message('#result');
   message('#note-result');
-  $('#edit-title').textContent = a.id ? 'Edycja projektu' : 'Nowy projekt';
+  $('#edit-title').textContent = a.id ? 'Projekt bearbeiten' : 'Neues Projekt';
   thumbnail($('#image'),a);
   fillForm(draft(a));
   note.value = '';
@@ -550,7 +553,7 @@ async function openEditor(a) {
 }
 
 async function loadNote(a) {
-  message('#note-result','Wczytywanie…');
+  message('#note-result','Wird geladen …');
   try {
     let value = notes.get(a.id) ?? null;
     if (!demoMode) {
@@ -571,15 +574,15 @@ async function loadNote(a) {
 async function saveActivity(a, changes) {
   if (demoMode) return {...a, ...changes, id:a.id ?? crypto.randomUUID()};
   if (a.id) return saveExisting(client,a,changes);
-  const {data,error} = await client.from('wl_activities').insert(changes).select().single();
+  const {data,error} = await client.from('wl_activities').insert(changes).select(columns).single();
   if (error) throw error;
   return data;
 }
 
 const labels = {
-  title:'Tytuł',description:'Opis zajęć',steps:'Przebieg',materials:'Materiały',benefits:'Cele i korzyści',
-  safety:'Bezpieczeństwo',topic:'Kategoria',tags:'Tagi i klasy',app_ids:'Aplikacje',
-  readiness:'Gotowość',trial_status:'Próba z grupą',visibility:'Widoczność'
+  title:'Titel',description:'Kurzbeschreibung',steps:'Ablauf',materials:'Material',benefits:'Lernziele',
+  safety:'Sicherheit',topic:'Kategorie',tags:'Schlagwörter und Klassen',app_ids:'Apps',
+  visibility:'Sichtbarkeit'
 };
 function fieldText(key,value) {
   if (key === 'app_ids') return library.search({app_ids:value}) || '—';
@@ -598,14 +601,14 @@ function showConflict({current,changes,conflicts}) {
   const versions = $('#versions');
   versions.replaceChildren();
   for (const key of conflicts) {
-    versions.append(element('strong',labels[key]), element('p','W bazie · ' + fieldText(key,current[key])));
-    if (key in changes) versions.append(element('p','Twoja wersja · ' + fieldText(key,changes[key])));
+    versions.append(element('strong',labels[key]), element('p','Gespeichert · ' + fieldText(key,current[key])));
+    if (key in changes) versions.append(element('p','Deine Version · ' + fieldText(key,changes[key])));
   }
   box.hidden = false;
   $('#keep-local').hidden = !overlap.length;
-  $('#use-current').textContent = overlap.length ? 'Użyj wersji z bazy' : 'Sprawdź aktualną kartę';
+  $('#use-current').textContent = overlap.length ? 'Gespeicherte Version übernehmen' : 'Aktuelle Version prüfen';
   $('#details fieldset').disabled = true;
-  message('#result','Nie zapisano. Porównaj zmienione pola poniżej.',true);
+  message('#result','Nicht gespeichert. Vergleiche die geänderten Felder unten.',true);
   function resolve(keepLocal) {
     const retained = {...changes};
     if (!keepLocal) for (const key of overlap) delete retained[key];
@@ -627,8 +630,8 @@ function showConflict({current,changes,conflicts}) {
     }
     updateTags();
     render();
-    message('#result',staged ? 'Sprawdź kartę i zatwierdź zmiany w tabeli.' :
-      'Aktualna karta jest w formularzu. Sprawdź poprawki przed zapisem.');
+    message('#result',staged ? 'Prüfe das Projekt und speichere die Änderungen in der Tabelle.' :
+      'Das Formular zeigt die aktuelle Version. Prüfe die Änderungen vor dem Speichern.');
     dialog.scrollTop = 0;
   }
   $('#keep-local').onclick = () => resolve(true);
@@ -655,22 +658,17 @@ function useBatch(values) {
 
 function updateSaveLabel() {
   const values = snapshot();
-  $('#save').textContent = useBatch(values) ? 'Zastosuj w tabeli' :
-    values.visibility === 'published' ? 'Zapisz i opublikuj' : 'Zapisz projekt';
+  $('#save').textContent = useBatch(values) ? 'In Tabelle übernehmen' :
+    values.visibility === 'published' ? 'Speichern und veröffentlichen' : 'Projekt speichern';
 }
-$('#details').oninput = event => {
-  if (event.target === fields.trial_status && fields.trial_status.value === 'tried') {
-    fields.readiness.value = 'ready';
-  }
-  updateSaveLabel();
-};
+$('#details').oninput = updateSaveLabel;
 
 $('#details').onsubmit = async event => {
   event.preventDefault();
   if (pending) return;
   const values = snapshot();
   if (!values.title.trim() || !values.description.trim()) {
-    message('#result','Uzupełnij tytuł i konkretny opis zajęć.',true);
+    message('#result','Gib einen Titel und eine kurze Beschreibung ein.',true);
     return;
   }
   const creating = !selected.id;
@@ -682,21 +680,21 @@ $('#details').onsubmit = async event => {
       if (!changedTags && JSON.stringify(values.grades) === JSON.stringify(original.grades)) continue;
       const tags = changedTags ? [...new Set(values.tags.split(',').map(t=>t.trim()).filter(Boolean))]
         : normalTags(draft(selected).tags);
-      if (gradesOf(tags).length) return message('#result','Wybierz klasy za pomocą pól wyboru nad opisem.',true);
+      if (gradesOf(tags).length) return message('#result','Wähle die Klassen über der Kurzbeschreibung aus.',true);
       changes.tags = [...tags,...values.grades];
     } else if (creating || values[k] !== original[k]) {
       changes[k] = values[k].trim() || null;
     }
   }
-  if (!Object.keys(changes).length) return message('#result','Brak zmian w projekcie.');
+  if (!Object.keys(changes).length) return message('#result','Keine Änderungen am Projekt.');
   if (useBatch(values)) {
     stage(selected, changes);
     fillForm(draft(selected));
-    message('#result','Zmiany przeniesiono do tabeli. Zatwierdź je na dole listy.');
+    message('#result','Änderungen in die Tabelle übernommen. Speichere sie unten in der Liste.');
     return;
   }
   busy(true);
-  message('#result','Zapisywanie…');
+  message('#result','Speichere…');
   try {
     const saved = await saveActivity(selected,changes);
     if (saved.visibility === 'published') refreshPublicCatalog();
@@ -708,8 +706,8 @@ $('#details').onsubmit = async event => {
     items.sort((a,b)=>a.title.localeCompare(b.title,'de-AT'));
     updateTags();
     render();
-    $('#edit-title').textContent = 'Edycja projektu';
-    message('#result',demoMode ? 'Zapisano w demo.' : 'Projekt zapisany w Supabase.');
+    $('#edit-title').textContent = 'Projekt bearbeiten';
+    message('#result',demoMode ? 'In der Demo gespeichert.' : 'Projekt in Supabase gespeichert.');
     if (oldNote === undefined) {
       $('#private').hidden = false;
       await loadNote(saved);
@@ -725,7 +723,7 @@ $('#private').onsubmit = async event => {
   event.preventDefault();
   if (oldNote === undefined || !selected.id || pending) return;
   const body = note.value;
-  if (body === (oldNote ?? '')) return message('#note-result','Brak zmian w notatce.');
+  if (body === (oldNote ?? '')) return message('#note-result','Keine Änderungen an der Notiz.');
   busy(true);
   try {
     const id = selected.id;
@@ -743,26 +741,7 @@ $('#private').onsubmit = async event => {
       if (error) throw error;
     }
     oldNote = body;
-    message('#note-result',demoMode ? 'Notatka zapisana w demo.' : 'Zapisano prywatną notatkę.');
+    message('#note-result',demoMode ? 'Notiz in der Demo gespeichert.' : 'Private Notiz gespeichert.');
   } catch(e) { message('#note-result',explain(e),true); }
   finally { busy(false); }
 };
-
-documentsPanel({
-  records: () => items.map(a => ({...draft(a), source:a, aliases: {
-    'WL-004':['Ankeruhr'], 'WL-005':['ANTON-Lernfenster'], 'WL-006':['Stellarium'],
-    'WL-007':['Celestia'], 'WL-008':['Ballrollen'], 'WL-011':['Bechersuche'],
-    'WL-128':['SpaceEngine'], 'WL-129':['SkyView']
-  }[a.ref]})),
-  markTried: selection => {
-    for (const entry of selection) {
-      const changes = {trial_status:'tried', readiness:'ready'};
-      if (entry.addGrades?.length) changes.tags = [...entry.tags, ...entry.addGrades];
-      stage(entry.source, changes);
-    }
-    reviewing = true;
-    render();
-    $('#projects').scrollIntoView({block:'start'});
-  },
-  message
-});

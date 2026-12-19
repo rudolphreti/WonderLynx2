@@ -1,164 +1,140 @@
 <!doctype html>
-<html lang="pl">
+<html lang="de-AT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; worker-src WORKER_SRC; connect-src https://zthyzpbkqeapkgmmhitb.supabase.co; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://zthyzpbkqeapkgmmhitb.supabase.co; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex,nofollow">
-  <title>WonderLynx · Panel administratora</title>
+  <title>WonderLynx · Verwaltung</title>
   <style>STYLE</style>
 </head>
 <body>
 <header><div class="wrap row">
   <!--CATALOG-->
   <strong class="brand"><img src="data:image/svg+xml;base64,MARK" alt="">WonderLynx</strong>
-  <button id="logout" hidden>Wyloguj</button>
+  <button id="logout" hidden>Abmelden</button>
 </div></header>
 <main class="wrap">
-  <p id="restoring" role="status" hidden>Otwieram panel i sprawdzam uprawnienia…</p>
+  <p id="restoring" role="status" hidden>Zugriffsrechte werden geprüft …</p>
   <section id="welcome">
-    <div class="poster"><h1>Panel administratora</h1>
-      <p>Opisy zajęć, przygotowanie do realizacji i obserwacje po zajęciach.</p>
+    <div class="poster"><h1>Verwaltung</h1>
+      <p>Projekte bearbeiten, Klassen auswählen und Ideen veröffentlichen.</p>
       <img src="data:image/webp;base64,LYNX" alt="">
     </div>
     <form id="login">
-      <h2>Zaloguj się</h2>
-      <p>Użyj konta administratora WonderLynx2.</p>
-      <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
-      <label>Hasło do aplikacji<input id="password" type="password" autocomplete="current-password" required></label>
-      <button class="primary">Zaloguj się</button>
-      <small id="remember-info" hidden>Ta przeglądarka zapamięta sesję. Na wspólnym komputerze po pracy kliknij „Wyloguj”.</small>
+      <h2>Anmelden</h2>
+      <p>Melde dich mit deinem WonderLynx-Administratorkonto an.</p>
+      <label>E-Mail<input id="email" type="email" autocomplete="username" required></label>
+      <label>Passwort<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary">Anmelden</button>
+      <small id="remember-info" hidden>Du bleibst in diesem Browser angemeldet. Melde dich auf gemeinsam genutzten Geräten nach der Arbeit ab.</small>
       <p id="login-error" role="alert"></p>
-      <button id="retry-session" type="button" hidden>Spróbuj ponownie bez hasła</button>
+      <button id="retry-session" type="button" hidden>Ohne Passwort erneut versuchen</button>
       <!--LOCAL-->
-      <button id="demo" type="button">Wypróbuj bez logowania</button>
-      <small>Wersja demonstracyjna działa lokalnie i traci zmiany po zamknięciu.</small>
+      <button id="demo" type="button">Demo öffnen</button>
+      <small>Die Demo läuft lokal. Beim Schließen gehen Änderungen verloren.</small>
       <!--ENDLOCAL-->
     </form>
   </section>
   <section id="dashboard" hidden>
-    <p id="info" hidden>Tryb demonstracyjny · Zmiany pozostają tylko w tej karcie do chwili wyjścia lub odświeżenia.</p>
-    <div class="row heading"><h1>Projekty</h1><button id="apps">Aplikacje</button><button id="documents">Import prób</button><button id="new" class="primary">＋ Nowy projekt</button></div>
+    <p id="info" hidden>Demo · Änderungen bleiben in diesem Tab, bis du ihn schließt oder neu lädst.</p>
+    <div class="row heading"><h1>Projekte</h1><button id="apps">Apps</button><button id="new" class="primary">＋ Neues Projekt</button></div>
     <div id="stats"></div>
     <div class="filters">
-      <label>Szukaj<input type="search" id="search" placeholder="Nazwa, opis, tag, WL…"></label>
-      <label>Tag<select id="by-tag"><option value="">Wszystkie</option></select></label>
-      <label>Gotowość<select id="by-readiness"></select></label>
-      <label>Próba z grupą<select id="by-trial_status"></select></label>
-      <label>Widoczność<select id="by-visibility"></select></label>
-      <label>Klasa<select id="by-grade"><option value="">Wszystkie</option><option value="unassigned">Nie ustalono</option></select></label>
-      <button id="reset">Wyczyść</button>
+      <label>Suche<input type="search" id="search" placeholder="Titel, Text, Schlagwort, WL-Nr."></label>
+      <label>Schlagwort<select id="by-tag"><option value="">Alle</option></select></label>
+      <label>Sichtbarkeit<select id="by-visibility"></select></label>
+      <label>Klasse<select id="by-grade"><option value="">Alle</option><option value="unassigned">Nicht zugeordnet</option></select></label>
+      <button id="reset">Zurücksetzen</button>
     </div>
-    <div class="row toolbar"><b id="count"></b><span role="status" id="notice"></span><button id="refresh">Odśwież</button></div>
-    <table id="projects" aria-label="Lista projektów">
-      <colgroup><col><col class="readiness"><col class="trial"><col class="visibility"><col class="grades"></colgroup>
+    <div class="row toolbar"><b id="count"></b><span role="status" id="notice"></span><button id="refresh">Aktualisieren</button></div>
+    <table id="projects" aria-label="Projektliste">
+      <colgroup><col><col class="visibility"><col class="grades"></colgroup>
       <thead><tr>
         <th scope="col">Projekt</th>
-        <th scope="col" id="head-readiness">Gotowość</th>
-        <th scope="col" id="head-trial_status">Próba z grupą</th>
-        <th scope="col" id="head-visibility">Widoczność</th>
-        <th scope="col">Klasy</th>
+        <th scope="col" id="head-visibility">Sichtbarkeit</th>
+        <th scope="col">Klassen</th>
       </tr></thead>
       <tbody id="cards"></tbody>
     </table>
-    <p id="no-results" hidden>Brak projektów spełniających te warunki.</p>
-    <section id="batch" aria-label="Niezatwierdzone zmiany" hidden>
+    <p id="no-results" hidden>Keine passenden Projekte gefunden.</p>
+    <section id="batch" aria-label="Ungespeicherte Änderungen" hidden>
       <div class="summary" role="status">
         <strong id="batch-count"></strong>
         <small id="batch-impact"></small>
       </div>
-      <button id="review" aria-pressed="false">Pokaż zmiany</button>
-      <button id="discard">Cofnij wszystkie</button>
-      <button id="commit" class="primary">Zatwierdź zmiany</button>
+      <button id="review" aria-pressed="false">Änderungen anzeigen</button>
+      <button id="discard">Alles verwerfen</button>
+      <button id="commit" class="primary">Änderungen speichern</button>
     </section>
     <div id="save-status" role="status" aria-live="polite"></div>
   </section>
 </main>
-<dialog id="documentation" aria-labelledby="doc-title">
-  <div class="row dialog-title"><h2 id="doc-title">Import prób</h2><button class="exit" aria-label="Zamknij dokumentację">✕</button></div>
-  <div class="panel">
-    <label>Raport prób WonderLynx (.tsv)<input type="file" id="trial-file" accept=".tsv"></label>
-    <small>Raport zaznacza potwierdzone zajęcia i proponuje klasy tylko tam, gdzie ich brakuje. Pliki i uzasadnienia pozostają w przeglądarce.</small>
-    <p><strong>Lub wyszukaj wzmianki w dokumentach</strong></p>
-    <div class="file-options">
-      <label>Folder na komputerze<input type="file" webkitdirectory multiple></label>
-      <label>Pojedyncze pliki<input type="file" accept=".pdf,.docx,.odt,.xlsx,.txt,.csv,.tsv,.md" multiple></label>
-    </div>
-    <small>DOCX, ODT, XLSX, TXT, CSV, TSV, MD i PDF z tekstem (do 150 stron). Maksymalnie 250 plików po 8 MiB, razem 64 MiB. Dokumenty Google (.gdoc) pobierz jako DOCX. Skany wymagają rozpoznania tekstu.</small>
-    <p>Zaznacz tylko potwierdzone zajęcia. Wzmianka w dokumencie może też oznaczać plan.</p>
-    <p id="doc-result" role="status"></p>
-    <div id="mentions"></div>
-    <small>Wybrane projekty otrzymają statusy „Wypróbowany” i „Gotowy”. Widoczność pozostanie bez zmian. Zapiszesz zmiany po sprawdzeniu tabeli.</small>
-    <button id="confirm-trials" class="primary" disabled>Przenieś do tabeli</button>
-  </div>
-</dialog>
 <dialog id="library" aria-labelledby="library-title">
-  <div class="row dialog-title"><h2 id="library-title">Aplikacje i materiały</h2><button class="exit" aria-label="Zamknij listę aplikacji">✕</button></div>
+  <div class="row dialog-title"><h2 id="library-title">Apps und Materialien</h2><button class="exit" aria-label="App-Liste schließen">✕</button></div>
   <div class="panel">
-    <p id="migration" hidden>Wykonaj jednorazową aktualizację WonderLynx2-03.sql w SQL Editor projektu Supabase. Potem odśwież tabelę.</p>
+    <p id="migration" hidden>Führe WonderLynx2-03.sql einmal im SQL-Editor des Supabase-Projekts aus. Aktualisiere anschließend die Tabelle.</p>
     <div id="app-list">
-      <div class="row"><label>Szukaj aplikacji<input type="search" id="app-search"></label><button id="add-app">＋ Dodaj</button></div>
+      <div class="row"><label>Apps suchen<input type="search" id="app-search"></label><button id="add-app">＋ Hinzufügen</button></div>
       <div id="app-rows"></div>
     </div>
     <form id="app-form" hidden>
       <fieldset>
-        <label>Nazwa<input name="appName" required maxlength="100"></label>
-        <label>Podpis przycisku po niemiecku<input name="label" lang="de-AT" maxlength="80" required></label>
-        <label>Publiczny adres HTTPS<input name="url" type="url" placeholder="https://" maxlength="2048"></label>
-        <small>Wklej wyłącznie adres publiczny bez haseł i tokenów.</small>
-        <label>Status<select name="status"><option value="idea">Pomysł</option><option value="review">Do sprawdzenia</option><option value="active">Aktywna</option></select></label>
+        <label>Name<input name="appName" required maxlength="100"></label>
+        <label>Schaltflächentext<input name="label" maxlength="80" required></label>
+        <label>Öffentliche HTTPS-Adresse<input name="url" type="url" placeholder="https://" maxlength="2048"></label>
+        <small>Verwende nur öffentliche Adressen ohne Passwörter oder Zugriffstoken.</small>
+        <label>Status<select name="status"><option value="idea">Idee</option><option value="review">Zu prüfen</option><option value="active">Aktiv</option></select></label>
         <p id="impact"></p>
-        <a id="test-link" target="_blank" rel="noopener noreferrer" hidden>Sprawdź adres ↗</a>
+        <a id="test-link" target="_blank" rel="noopener noreferrer" hidden>Link prüfen ↗</a>
         <p id="app-result" role="status"></p>
-        <div class="row"><button id="save-app" class="primary">Zapisz aplikację</button><button type="button" id="app-cancel">Anuluj</button></div>
+        <div class="row"><button id="save-app" class="primary">App speichern</button><button type="button" id="app-cancel">Abbrechen</button></div>
       </fieldset>
     </form>
   </div>
 </dialog>
 <dialog id="editor" aria-labelledby="edit-title">
-  <div class="row dialog-title"><h2 id="edit-title">Edycja projektu</h2><button id="close" aria-label="Zamknij">✕</button></div>
+  <div class="row dialog-title"><h2 id="edit-title">Projekt bearbeiten</h2><button id="close" aria-label="Schließen">✕</button></div>
   <form id="details">
     <fieldset>
-      <div class="row intro"><img id="image" alt=""><label>Tytuł po niemiecku<input name="title" lang="de-AT" required></label></div>
+      <div class="row intro"><img id="image" alt=""><label>Titel<input name="title" required></label></div>
       <div class="columns">
-        <label>Gotowość<select name="readiness"></select></label>
-        <label>Próba z grupą<select name="trial_status"></select></label>
-        <label>Widoczność<select name="visibility"></select></label>
+        <label>Sichtbarkeit<select name="visibility"></select></label>
+        <fieldset id="editor-grades"><legend>Klassen</legend></fieldset>
       </div>
-      <fieldset id="editor-grades"><legend>Klasy</legend></fieldset>
-      <label>Opis zajęć *<textarea name="description" rows="4" lang="de-AT" required></textarea></label>
+      <label>Kurzbeschreibung *<textarea name="description" rows="2" required></textarea></label>
       <section id="card-files" class="attachments" hidden></section>
-      <label>Przebieg krok po kroku<textarea name="steps" rows="4" lang="de-AT"></textarea></label>
-      <label>Materiały<textarea name="materials" rows="2" lang="de-AT"></textarea></label>
-      <label>Cele i korzyści<textarea name="benefits" rows="2" lang="de-AT"></textarea></label>
-      <label>Bezpieczeństwo<textarea name="safety" rows="2" lang="de-AT"></textarea></label>
-      <label>Kategoria<select name="topic" required></select></label>
-      <label>Tagi po niemiecku, oddzielone przecinkami<input name="tags" placeholder="Experiment, Natur"></label>
+      <label>Ablauf in Schritten<textarea name="steps" rows="4"></textarea></label>
+      <label>Material<textarea name="materials" rows="2"></textarea></label>
+      <label>Lernziele<textarea name="benefits" rows="2"></textarea></label>
+      <label>Sicherheit<textarea name="safety" rows="2"></textarea></label>
+      <label>Kategorie<select name="topic" required></select></label>
+      <label>Schlagwörter, durch Kommas getrennt<input name="tags" placeholder="Experiment, Natur"></label>
       <fieldset id="app-picker" hidden>
-        <legend>Powiązane aplikacje i materiały</legend>
+        <legend>Verknüpfte Apps und Materialien</legend>
         <div id="chosen-apps"></div>
-        <label>Dodaj do projektu<select id="choose-app"></select></label>
-        <small>Wybierz kilka pozycji w kolejności ich wyświetlania. W katalogu pojawią się tylko aktywne adresy.</small>
+        <label>Zum Projekt hinzufügen<select id="choose-app"></select></label>
+        <small>Die Reihenfolge der Auswahl bestimmt die Anzeige. Im Katalog erscheinen nur aktive Links.</small>
       </fieldset>
       <small id="publication"></small>
-      <div class="row actions"><button class="primary" id="save">Zapisz projekt</button><button type="button" id="cancel">Anuluj</button></div>
+      <div class="row actions"><button class="primary" id="save">Projekt speichern</button><button type="button" id="cancel">Abbrechen</button></div>
       <p id="result" role="status"></p>
     </fieldset>
     <section id="conflict" hidden aria-labelledby="conflict-title">
-      <h3 id="conflict-title">Karta zmieniła się w bazie</h3>
+      <h3 id="conflict-title">Das Projekt wurde inzwischen geändert</h3>
       <div id="versions"></div>
-      <p>Wybór dotyczy tylko pokazanych różnic. Pozostałe poprawki zostaną zachowane. Sprawdź widoczność przed zapisem.</p>
+      <p>Deine Auswahl gilt nur für die angezeigten Unterschiede. Andere Änderungen bleiben erhalten. Prüfe vor dem Speichern die Sichtbarkeit.</p>
       <div class="row">
-        <button type="button" id="keep-local">Zachowaj moje poprawki</button>
-        <button type="button" id="use-current">Użyj wersji z bazy</button>
+        <button type="button" id="keep-local">Meine Änderungen behalten</button>
+        <button type="button" id="use-current">Gespeicherte Version übernehmen</button>
       </div>
     </section>
   </form>
   <form id="private" hidden>
-    <h3>Prywatna notatka administratora</h3>
-    <label>Obserwacje i pomysły na poprawę<textarea id="body" rows="3" disabled></textarea></label>
-    <small>Zapisywana oddzielnie. Unikaj danych osobowych.</small>
-    <button id="save-note" disabled>Zapisz notatkę</button>
+    <h3>Private Notiz</h3>
+    <label>Beobachtungen und Verbesserungsideen<textarea id="body" rows="3" disabled></textarea></label>
+    <small>Die Notiz wird separat gespeichert. Bitte keine personenbezogenen Daten eintragen.</small>
+    <button id="save-note" disabled>Notiz speichern</button>
     <p id="note-result" role="status"></p>
   </form>
 </dialog>

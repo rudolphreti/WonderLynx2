@@ -6,7 +6,7 @@ Mobilny katalog aktywności dla pedagogów. Interfejs jest w języku niemieckim 
 
 Po każdej zmianie na `main` workflow `.github/workflows/pages.yml` buduje i publikuje [katalog](https://rudolphreti.github.io/WonderLynx2/) oraz [logowanie administratora](https://rudolphreti.github.io/WonderLynx2/admin/). Po wdrożeniu sprawdza oba adresy. Panel otwiera się też po kliknięciu **Admin** w górnym menu.
 
-Katalog i [panel administratora](admin/README.md) korzystają z tej samej tabeli `wl_activities`. Odczyt publiczny wymaga polityki RLS zezwalającej anonimowym użytkownikom wyłącznie na wiersze z `visibility = 'published'`. Katalog dodatkowo filtruje widoczność i pobiera tylko pola potrzebne do wyświetlenia kart. Notatki pozostają w oddzielnej tabeli. Stan **Publiczny** udostępnia projekt bez ponownego wdrażania kodu. Szkic i archiwum ukrywają go.
+Katalog i [panel administratora](admin/README.md) korzystają z tej samej tabeli `wl_activities`. Odczyt publiczny wymaga polityki RLS zezwalającej anonimowym użytkownikom wyłącznie na wiersze z `visibility = 'published'`. Katalog dodatkowo filtruje widoczność i pobiera tylko pola potrzebne do wyświetlenia kart. Notatki pozostają w oddzielnej tabeli. Stan **Öffentlich** udostępnia projekt bez ponownego wdrażania kodu. Szkic i archiwum ukrywają go.
 
 Katalog odświeża się po wejściu na stronę, po powrocie do karty i po informacji o zmianie z panelu otwartego w tej samej przeglądarce. Plik `data.json` zawiera starsze 124 rekordy do testów i demonstracji. Workflow wyklucza go z publikacji. Strona rozróżnia brak opublikowanych projektów i błąd pobierania danych. W obu przypadkach pozostaje dostępny przycisk **Admin**.
 
@@ -48,7 +48,7 @@ Wersja demonstracyjna i aktualizacja SQL korzystają z tych samych poprawek w `a
 
 Polecenie `node tools/edition.mjs ../WonderLynx2-03.sql` tworzy nowy plik poza repozytorium. Opcjonalny drugi argument to prywatny plik JSON mapujący numery WL na notatki do dopisania. Wariant z notatkami należy przygotować przed pierwszym wykonaniem. Po 01 i 02 uruchom kompletny plik 03 w SQL Editor. Wersja jest rejestrowana w `wl_migrations`, ponowne wykonanie nie importuje danych drugi raz. Zmiany w już opublikowanych kartach wchodzą w życie od razu. Sprawdź `skipped_fields` w wyniku. Nie umieszczaj wygenerowanego SQL, dokumentacji ani notatek w repozytorium lub na serwerze WWW.
 
-Aplikacje mają wspólne adresy w `wl_apps`. Pole `wl_activities.app_ids` określa kolejność przycisków. RLS udostępnia tylko aktywne adresy wykorzystane w publicznych kartach. [Instrukcja administratora](admin/README.md) opisuje obsługę aplikacji i porównywanie dokumentacji z folderu na komputerze.
+Aplikacje mają wspólne adresy w `wl_apps`. Pole `wl_activities.app_ids` określa kolejność przycisków. RLS udostępnia tylko aktywne adresy wykorzystane w publicznych kartach. [Instrukcja administratora](admin/README.md) opisuje obsługę aplikacji i prywatnych załączników.
 
 ### Prywatny odczyt przez Google Drive API
 

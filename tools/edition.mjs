@@ -67,10 +67,10 @@ begin
   insert into public.wl_apps(id,name,label,url,status)
     select id,name,label,url,status from jsonb_to_recordset(apps)
       as a(id uuid,name text,label text,url text,status text);
-  insert into public.wl_activities(id,ref,title,description,steps,materials,safety,topic,tags,images,readiness,app_ids)
-    select id,ref,title,description,steps,materials,safety,topic,tags,images,coalesce(readiness,'unknown'),app_ids
+  insert into public.wl_activities(id,ref,title,description,steps,materials,safety,topic,tags,images,app_ids)
+    select id,ref,title,description,steps,materials,safety,topic,tags,images,app_ids
     from jsonb_to_recordset(additions) as c(id uuid,ref text,title text,description text,steps text,
-      materials text,safety text,topic text,tags text[],images text[],readiness text,app_ids uuid[]);
+      materials text,safety text,topic text,tags text[],images text[],app_ids uuid[]);
   for entry in select value from jsonb_array_elements(changes) loop
     select * into strict card from public.wl_activities
       where ref = entry->>'ref' and id = (entry->>'id')::uuid for update;
@@ -102,7 +102,6 @@ commit;
 
 select count(*) as activities,
        count(*) filter (where visibility='published') as published,
-       count(*) filter (where trial_status='tried') as tried,
        (select count(*) from public.wl_apps) as apps,
        (select conflicts from public.wl_migrations where version='03-apps') as skipped_fields
 from public.wl_activities;

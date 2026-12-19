@@ -20,7 +20,7 @@ test('attachments replace the separate dialog and the return arrow opens the sam
   assert.match(page,/name="description"[^>]*><\/textarea><\/label>\s*<section id="card-files"/);
   assert.doesNotMatch(page,/id="sources|PUBLIC_LINK/);
   const build = readFileSync(new URL('../admin/build.mjs',import.meta.url),'utf8');
-  assert.match(build,/id="catalog-back" href="\.\.\/" aria-label="Wróć do katalogu"/);
+  assert.match(build,/id="catalog-back" href="\.\.\/" aria-label="Zurück zum Katalog"/);
   assert.doesNotMatch(build,/Otwórz katalog/);
 });
 test('a late response cannot reveal files after the editor closes', async () => {

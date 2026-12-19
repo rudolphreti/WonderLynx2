@@ -83,7 +83,8 @@ jobs:
                grep -q "script.js?v=$GITHUB_SHA" home.html &&
                curl -fsSL --max-time 15 "${PAGE_URL%/}/admin/?v=$GITHUB_SHA" -o login.html &&
                grep -q 'id="login"' login.html &&
-               grep -q 'id="head-readiness"' login.html &&
+               grep -q 'lang="de-AT"' login.html &&
+               grep -q 'id="head-visibility"' login.html &&
                grep -q 'id="commit"' login.html &&
                grep -q 'id="retry-session"' login.html &&
                grep -q 'id="keep-local"' login.html &&

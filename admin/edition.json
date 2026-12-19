@@ -198,15 +198,22 @@
     }
   ],
   "changes": {
+    "WL-001": {
+      "description": "Zeichnet einen Würfel oder eine Treppe. Mit Schatten wirkt die Zeichnung räumlich."
+    },
     "WL-002": {
       "app_ids": [
         "1dbcf6f3-0a1c-5d22-b587-e2cbf55f7474"
       ],
-      "steps": "Programmiert in Scratch eine kurze Folge aus Bewegung und Drehung. Wie ändert sich das Muster, wenn ihr nur den Winkel verändert?"
+      "steps": "Programmiert in Scratch eine kurze Folge aus Bewegung und Drehung. Wie ändert sich das Muster, wenn ihr nur den Winkel verändert?",
+      "description": "Wie wird aus einer einzigen Linie ein Stern? Lasst eine Figur in Scratch immer wieder zeichnen und abbiegen."
+    },
+    "WL-003": {
+      "description": "Hört Musik von einer Schallplatte und einer digitalen Aufnahme. Was klingt anders?"
     },
     "WL-004": {
       "title": "Ankeruhr – Ausflug zum Hohen Markt",
-      "description": "Wie zeigt eine Uhr die Zeit an, wenn Figuren über eine Brücke wandern? Am Hohen Markt in Wien beobachten die Kinder die Ankeruhr und halten fest, was sich bewegt und was gleich bleibt.",
+      "description": "Beobachtet die Ankeruhr am Hohen Markt in Wien. Wie zeigen die wandernden Figuren die Uhrzeit an?",
       "steps": "1. Vor dem Ausflug Weg, Vorführzeiten, Aufsicht und einen sicheren Treffpunkt prüfen. In Paaren je eine Beobachtungsfrage wählen.\n2. Von einem sicheren Platz aus eine Figur skizzieren. Wo befindet sie sich zuerst, wo ein paar Minuten später? Wer Musik hört, zeichnet ihren Rhythmus als Punkte oder Striche.\n3. Zurück in der Klasse die Skizzen zeitlich ordnen und mit der Uhr im Leseblatt vergleichen.",
       "materials": "Klemmbretter, Stifte und Beobachtungsblatt",
       "safety": "Als Gruppe auf dem Gehsteig bleiben, Einfahrten und Durchgänge freihalten. Bei Ausfall des Figurenspiels ein Detail der Fassade zeichnen.",
@@ -223,20 +230,21 @@
         "e1cae392-188b-5ab9-b054-cea87ac799c1"
       ],
       "title": "ANTON",
-      "steps": "Eine kurze Übung in ANTON vereinbaren. Danach das Gerät zur Seite legen. Zu zweit eine ähnliche Aufgabe erfinden, auf Papier lösen und die Rechenwege oder Antworten vergleichen."
+      "steps": "Eine kurze Übung in ANTON vereinbaren. Danach das Gerät zur Seite legen. Zu zweit eine ähnliche Aufgabe erfinden, auf Papier lösen und die Rechenwege oder Antworten vergleichen.",
+      "description": "Löst eine kurze Aufgabe in ANTON. Erklärt einander danach ohne Bildschirm euren Lösungsweg."
     },
     "WL-006": {
       "app_ids": [
         "c7a197dd-7f5f-51fa-88d3-6eb8d36779ab"
       ],
       "title": "Stellarium – der Himmel über Wien",
-      "description": "Die Kinder vergleichen den Wiener Abendhimmel zu zwei Uhrzeiten. Sie finden ein Sternbild und zeichnen seine Lage relativ zum Horizont.",
+      "description": "Sucht in Stellarium ein Sternbild über Wien. Zeichnet seine Lage am Abend und zwei Stunden später.",
       "steps": "1. Wien und das heutige Datum einstellen. Eine Uhrzeit nach Einbruch der Dunkelheit wählen.\n2. Ein Sternbild suchen und es über dem Horizont skizzieren. Die Himmelsrichtung dazuschreiben.\n3. Die Zeit zwei Stunden weiterstellen, ohne die Blickrichtung zu ändern. Die neue Position in einer zweiten Farbe ergänzen.",
       "materials": "Stellarium Web, Bildschirm, Papier und zwei Farbstifte"
     },
     "WL-007": {
       "title": "Celestia – Reise von der Erde zum Mond",
-      "description": "Bei einer virtuellen Reise wechseln die Kinder den Standpunkt. Was sieht man von der Erde aus und was vom Mond aus?",
+      "description": "Reist in Celestia zum Mond. Wie sieht die Erde von dort aus?",
       "steps": "1. Die Erde in Celestia auswählen und den Mond suchen. Vor der Reise aufzeichnen, wie die Erde vom Mond aus aussehen könnte.\n2. Zum Mond fliegen und den Blick zurück zur Erde richten.\n3. Vorhersage und Ansicht vergleichen. Was ist am selben Tag von den beiden Standorten aus verschieden?",
       "materials": "Computer mit installiertem Celestia, Bildschirm, Papier und Stifte",
       "benefits": "Räumliche Orientierung, Perspektivenwechsel und das Verhältnis von Erde und Mond",
@@ -244,15 +252,24 @@
         "6c0ef258-e038-55eb-8967-4e6352a49c3d"
       ]
     },
+    "WL-008": {
+      "description": "Rollt euch im Sitzen leise den Ball zu. Unter Aufsicht Abstand halten, nicht werfen oder laufen."
+    },
+    "WL-009": {
+      "description": "Übt im Hof das Passen und Werfen auf den Korb. Spielt danach in kleinen Teams nach fairen Regeln."
+    },
+    "WL-010": {
+      "description": "Baut verschiedene Pyramiden aus Bechern. Welche steht am stabilsten?"
+    },
     "WL-011": {
       "title": "Gegenstände verstecken und suchen",
-      "description": "Eine Person versteckt einen vereinbarten Gegenstand. Die anderen suchen ihn mit Hilfe von Hinweisen. Eine Spielfigur, ein Tuch oder ein bemalter Stein eignen sich dafür.",
+      "description": "Versteckt einen Gegenstand im Spielbereich. Gebt den Suchenden nach und nach Hinweise.",
       "steps": "1. Grenzen des Suchbereichs festlegen und den Gegenstand allen zeigen. Die Suchenden schließen die Augen.\n2. Den Gegenstand so verstecken, dass er vom Boden aus erreichbar ist. Wer sucht, darf drei Ja-Nein-Fragen stellen, etwa „Liegt er unter etwas?“.\n3. Nach dem Fund verraten, welcher Hinweis geholfen hat. Rollen wechseln. In der stillen Variante zeigt die Spielleitung mit dem Abstand der Hände, wie nah die Gruppe ist.",
       "materials": "Ein gut erkennbarer Gegenstand",
       "safety": "Nur im vereinbarten Bereich suchen. Keine Taschen oder Kästen öffnen und nicht auf Möbel klettern."
     },
     "WL-012": {
-      "description": "Wer sorgt dafür, dass ein Schulhaus morgens öffnen kann? In drei kurzen Spielen erkunden die Kinder Tätigkeiten, Werkzeuge und eigene Stärken. Jede Runde lässt sich einzeln spielen.",
+      "description": "Erratet Berufe anhand von Gesten, ordnet Werkzeuge zu und entdeckt eure eigenen Stärken.",
       "steps": "1. Berufe pantomimisch erraten. Ein Kind zieht eine Karte und zeigt eine Tätigkeit, etwa einen Reifen flicken oder Brot kneten. Die Gruppe errät zuerst die Tätigkeit und nennt dann Berufe, in denen sie vorkommt. Danach wechseln.\n\n2. Wem gehört der Werkzeugkoffer? Bildkarten mit Maßband, Pinsel, Schere und Tablet auslegen. Jedes Paar wählt einen Gegenstand und zeigt zwei verschiedene Berufe, die ihn brauchen. Wer findet noch eine Verwendung?\n\n3. Ein Fest für die Schule. Teams ziehen Aufträge wie „Wir brauchen eine Bühne“, „Ein Gast braucht Hilfe“ oder „Es soll eine Jause geben“. Sie verteilen Rollen, spielen die Lösung vor und tauschen die Aufgaben. Welche Arbeit war unsichtbar und trotzdem wichtig?\n\nZum Schluss ergänzt jedes Kind den Satz „Ich kann gut … und möchte einmal … ausprobieren.“",
       "materials": "Berufskarten, Bilder von Werkzeugen, Auftragskarten und Papier für eine eigene Berufsmappe",
       "benefits": "Eigene Stärken entdecken, Aufgaben im Team verteilen, unterschiedliche Berufe wertschätzen und Rollenklischees hinterfragen.",
@@ -263,87 +280,244 @@
         "57a769bc-dc22-52cd-8634-e01140074d9e"
       ]
     },
+    "WL-013": {
+      "description": "Wählt in der Bibliothek ein Buch aus. Wie heißt es und wer hat es geschrieben?"
+    },
+    "WL-014": {
+      "description": "Zeichnet ein Bild nur mit geraden Linien. Wo viele Linien einander kreuzen, entstehen Schatten."
+    },
+    "WL-015": {
+      "description": "Übt unter fachkundiger Leitung an der Schusslinie. Schießt nur auf Kommando und holt die Pfeile erst auf Signal."
+    },
+    "WL-016": {
+      "description": "Zeichnet Bilder zu einem Buch und schreibt Hinweise dazu. Wer findet zu jedem Hinweis das passende Bild?"
+    },
+    "WL-017": {
+      "description": "Legt euer Motiv mit Bügelperlen auf eine Steckplatte. Eine erwachsene Person übernimmt das Bügeln."
+    },
+    "WL-018": {
+      "description": "Sucht die Fibonacci-Folge in Pflanzen und Sechsecke in Bienenwaben. Welche Muster entdeckt ihr noch?"
+    },
+    "WL-019": {
+      "description": "Baut einen Fallschirm, der möglichst langsam sinkt, oder einen Drachen, der eine Nachricht trägt."
+    },
+    "WL-020": {
+      "description": "Wie lässt sich eigene Musik auf SoundCloud oder YouTube teilen? Klärt zuerst Rechte und Datenschutz."
+    },
+    "WL-021": {
+      "description": "Zeichnet eine Figur in leicht veränderten Posen. Fotografiert die Bilder und spielt sie als Trickfilm ab."
+    },
+    "WL-022": {
+      "description": "Plant und baut unter Anleitung einen Bilderrahmen oder ein Futterhäuschen aus Holz."
+    },
+    "WL-023": {
+      "description": "Füllt gefärbtes Wasser in verschiedene Formen. Bei welcher Temperatur gefriert es?"
+    },
+    "WL-024": {
+      "description": "Baut mit einem kindersicheren Bausatz einen Stromkreis. Wann leuchtet die Lampe?"
+    },
+    "WL-025": {
+      "description": "Tragt Zahlen in eine Excel-Tabelle ein und berechnet mit einer Formel die Summe."
+    },
+    "WL-026": {
+      "description": "Legt Spielfeld, Startsignal, Stoppzeichen und erlaubte Berührungen fest. Spielt kurze Fangrunden."
+    },
+    "WL-027": {
+      "description": "Bastelt Masken, spielt mit Musik oder probt eine kurze Faschingsszene. Zeigt einander eure Ideen."
+    },
     "WL-028": {
       "app_ids": [
         "e1408097-20ac-523e-b9b0-dc28216ba383"
       ],
-      "steps": "Variante: Wenn zwei Fragen gleich viele Stimmen bekommen, ordnet jeder Frage eine Münzseite zu und werft die virtuelle Münze."
+      "steps": "Variante: Wenn zwei Fragen gleich viele Stimmen bekommen, ordnet jeder Frage eine Münzseite zu und werft die virtuelle Münze.",
+      "description": "Sammelt Fragen und wählt gemeinsam eine für diese Woche aus."
+    },
+    "WL-029": {
+      "description": "Sammelt Fragen in einer Box. Zieht eine und sucht gemeinsam nach einer Antwort."
+    },
+    "WL-030": {
+      "description": "Erfindet zur Musik eigene Bewegungen. Bleibt im Tanzbereich und lasst einander Platz."
+    },
+    "WL-031": {
+      "description": "Spielt eine Alltagsszene mit zwei verschiedenen Antworten. Welche Worte helfen weiter?"
+    },
+    "WL-032": {
+      "description": "Wärmt euch auf, übt Dribbeln und Passen und spielt dann in kleinen Teams."
     },
     "WL-033": {
       "app_ids": [
         "bf4342cc-0b40-5823-bb9a-e08ef91c3dbc"
       ],
-      "description": "Schreibt einen kurzen Fantasiesatz und probiert Cicla zu zweit aus. Eine Person verschlüsselt den Satz, die andere liest ihn mit dem vereinbarten Schlüssel. Wechselt dann die Rollen."
+      "description": "Schreibt in Cicla eine Geheimbotschaft. Tauscht die Rollen beim Schreiben und Lesen."
     },
     "WL-034": {
       "app_ids": [
         "1e67b217-ea76-5be8-9a8c-bcdb1766ff73"
-      ]
+      ],
+      "description": "Sortiert Einnahmen und Ausgaben. Was konnte man früher und was kann man heute für denselben Betrag kaufen?"
     },
     "WL-035": {
       "app_ids": [
         "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
       ],
-      "steps": "Variante: Sucht im Glockenspiel eine bekannte Melodie aus. Summt die ersten Takte und singt die Melodie danach ohne Begleitung."
+      "steps": "Variante: Sucht im Glockenspiel eine bekannte Melodie aus. Summt die ersten Takte und singt die Melodie danach ohne Begleitung.",
+      "description": "Wählt gemeinsam geeignete Lieblingslieder aus. Übt den Refrain und singt ihn zusammen."
+    },
+    "WL-036": {
+      "description": "Verhandelt einen erfundenen Streit vor Gericht. Hört beide Seiten an und begründet euer Urteil."
     },
     "WL-037": {
       "app_ids": [
         "57a769bc-dc22-52cd-8634-e01140074d9e"
-      ]
+      ],
+      "description": "Gestaltet mit Timagio unter Anleitung ein eigenes Leseblatt."
     },
     "WL-038": {
       "app_ids": [
         "b6f63ec9-6d52-5572-97c2-93f8f0b5715b"
       ],
-      "steps": "Findet Wien zuerst auf dem Globus und dann auf der digitalen Karte. Welche Einzelheiten werden beim Vergrößern sichtbar?"
+      "steps": "Findet Wien zuerst auf dem Globus und dann auf der digitalen Karte. Welche Einzelheiten werden beim Vergrößern sichtbar?",
+      "description": "Sucht Orte auf dem Globus und beschreibt ihre Lage. Welche Meere und Länder liegen dazwischen?"
+    },
+    "WL-039": {
+      "description": "Vergleicht Gramm, Unze und Feinunze mithilfe der Sammelvorlage zur Münze „Wiener Philharmoniker“."
+    },
+    "WL-040": {
+      "description": "Welche Instrumente erkennt ihr auf der Münze „Wiener Philharmoniker“? Hört euch ihren Klang an."
     },
     "WL-041": {
       "app_ids": [
         "b6f63ec9-6d52-5572-97c2-93f8f0b5715b"
       ],
-      "steps": "Vergleicht in Google Maps zwei Wege vom Stephansplatz zum Hohen Markt. An welchen Stellen müsst ihr abbiegen?"
+      "steps": "Vergleicht in Google Maps zwei Wege vom Stephansplatz zum Hohen Markt. An welchen Stellen müsst ihr abbiegen?",
+      "description": "Vergleicht in Google Maps den Fußweg, die Öffi-Verbindung und die Luftlinie zwischen zwei öffentlichen Orten."
+    },
+    "WL-042": {
+      "description": "Vergleicht an Beispielen, wie sich Sparen und Anlegen unterscheiden. Wann kann Geld an Wert verlieren?"
+    },
+    "WL-043": {
+      "description": "Sammelt Begrüßungen in verschiedenen Sprachen. Zeigt auf der Weltkarte, wo man sie hört."
+    },
+    "WL-044": {
+      "description": "Übt im Herzkreis freundliche Sätze. Wofür möchtet ihr jemandem ein Lob aussprechen?"
+    },
+    "WL-045": {
+      "description": "Sammelt Ideen für die Gruppe in einer Box. Wählt gemeinsam eine aus und plant den ersten Schritt."
     },
     "WL-046": {
       "app_ids": [
         "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
       ],
-      "steps": "Variante: Hört euch im Glockenspiel ein kurzes Motiv an und spielt es auf euren Orff-Instrumenten nach."
+      "steps": "Variante: Hört euch im Glockenspiel ein kurzes Motiv an und spielt es auf euren Orff-Instrumenten nach.",
+      "description": "Spielt ein kurzes Stück aus einem Lieblingslied auf Orff-Instrumenten nach."
+    },
+    "WL-047": {
+      "description": "Bereitet gemeinsam ein einfaches Gericht wie polnischen Gemüsesalat zu. Vergleicht eure Essgewohnheiten."
     },
     "WL-048": {
       "app_ids": [
         "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4",
         "c217c473-6c13-5a79-80a8-cc4eec53e158"
       ],
-      "steps": "Variante: Wählt im Glockenspiel den Klang „Klavier“ und hört euch drei Töne an. Findet dieselben Töne auf dem Keyboard.\nDie Lehrperson teilt die verfügbare Spielzeit mit dem Zeitkuchen auf. Verwendet dafür Nummern anstelle von Namen."
+      "steps": "Variante: Wählt im Glockenspiel den Klang „Klavier“ und hört euch drei Töne an. Findet dieselben Töne auf dem Keyboard.\nDie Lehrperson teilt die verfügbare Spielzeit mit dem Zeitkuchen auf. Verwendet dafür Nummern anstelle von Namen.",
+      "description": "Probiert am Keyboard oder Klavier kurze Tonfolgen aus. Setzt sie zu einer Melodie zusammen."
+    },
+    "WL-049": {
+      "description": "Lasst eine KI ohne persönliche Angaben eine Geschichte erfinden. Prüft gemeinsam, was daran stimmen kann."
+    },
+    "WL-050": {
+      "description": "Beschreibt der KI eine erfundene Figur auf zwei Arten. Vergleicht die Ausmalbilder."
+    },
+    "WL-051": {
+      "description": "Lost Rolle, Ort und Zeit für ein KI-Bild aus. Prüft das Bild auf sachliche Fehler und Klischees."
     },
     "WL-052": {
       "app_ids": [
         "f18b7815-9660-5a33-9053-a02b84a24dd8"
-      ]
+      ],
+      "description": "Schreibt einen kurzen Text ohne persönliche Angaben. Wählt in Suno Musikstil, Tempo und Instrumente."
+    },
+    "WL-053": {
+      "description": "Gebt einem KI-Musikprogramm denselben Auftrag mit zwei verschiedenen Tempi. Wie wirkt die Musik jeweils?"
+    },
+    "WL-054": {
+      "description": "Wählt einen altersgerechten Kinofilm aus. Besprecht vor dem Ausflug die Regeln für Weg und Kinosaal."
     },
     "WL-055": {
       "app_ids": [
         "d38fe305-8388-585e-853b-37a5766e44e8"
       ],
-      "steps": "Wählt sechs Motive aus euren Zeichnungen aus. Erstellt mit Memory PDF sechs Bildpaare, druckt die Karten aus und schneidet sie zu."
+      "steps": "Wählt sechs Motive aus euren Zeichnungen aus. Erstellt mit Memory PDF sechs Bildpaare, druckt die Karten aus und schneidet sie zu.",
+      "description": "Zeichnet sechs Motive und erstellt mit Memory PDF passende Kartenpaare zum Ausdrucken."
     },
     "WL-056": {
       "app_ids": [
         "f46a6c07-17ac-5519-80d2-0165cf7928d1"
       ],
-      "steps": "Gestaltet im Peeper Reisetagebuch eine Seite für das Klassenmaskottchen. Zeigt mit einer Zeichnung oder einem Foto eines Gegenstands, was es unterwegs erlebt hat."
+      "steps": "Gestaltet im Peeper Reisetagebuch eine Seite für das Klassenmaskottchen. Zeigt mit einer Zeichnung oder einem Foto eines Gegenstands, was es unterwegs erlebt hat.",
+      "description": "Das Klassenmaskottchen kommt zu Besuch. Zeichnet oder schreibt in sein Reisetagebuch, was es erlebt hat."
+    },
+    "WL-057": {
+      "description": "Spielt einen kleinen Betrieb. Was kostet euer Produkt in der Herstellung und zu welchem Preis verkauft ihr es?"
+    },
+    "WL-058": {
+      "description": "Formt am Tisch Figuren aus Knetmasse. Lasst die Knete am Platz und räumt danach gemeinsam auf."
+    },
+    "WL-059": {
+      "description": "Skizziert ein Bauwerk und baut es aus Kartons. Welche Verbindungen halten am besten?"
+    },
+    "WL-060": {
+      "description": "Gestaltet eine Uhr mit Rechenaufgaben. Jede Lösung ergibt die passende Zahl auf dem Zifferblatt."
+    },
+    "WL-061": {
+      "description": "Baut Instrumente aus Restmaterial. Wie klingt der Lebensraum eines Tieres bei Ruhe und bei Gefahr?"
+    },
+    "WL-062": {
+      "description": "Baut ein LEGO-Modell. Welches Teil könnt ihr in Bewegung setzen?"
+    },
+    "WL-063": {
+      "description": "Hört ein Lieblingslied genau an. Welche Instrumente erkennt ihr und wann kehrt der Refrain wieder?"
+    },
+    "WL-064": {
+      "description": "Woran erkennt ihr, dass ein Hund oder eine Katze Ruhe braucht? Macht daraus einen kurzen Refrain."
+    },
+    "WL-065": {
+      "description": "Unter Aufsicht beobachten die Kinder, wie Schalenöl einen Latexballon platzen lässt. Abstand halten und vor dem Knall warnen."
+    },
+    "WL-066": {
+      "description": "Die Matten sind Schiffe auf Lava. Bewegt euch nur auf den vereinbarten Wegen und achtet aufeinander."
     },
     "WL-067": {
       "app_ids": [
         "d07c95ac-95c4-586b-bfab-671fddc6f6f2"
       ],
-      "steps": "Variante: Übt mit Lernwörter den deutschen Ausgangssatz als Diktat. Vergleicht ihn anschließend mit den vorbereiteten Übersetzungen."
+      "steps": "Variante: Übt mit Lernwörter den deutschen Ausgangssatz als Diktat. Vergleicht ihn anschließend mit den vorbereiteten Übersetzungen.",
+      "description": "Lasst einen Satz von einer KI übersetzen. Markiert Wörter mit gleicher Bedeutung in derselben Farbe."
+    },
+    "WL-068": {
+      "description": "Vergleicht an Modellen die Knochen, Muskeln und Organe von Menschen und Tieren. Was ist ähnlich?"
+    },
+    "WL-069": {
+      "description": "Grenzt das Spielfeld und sichere Laufwege ab. Spielt Merkball nach vereinbarten Regeln mit weichen Bällen."
+    },
+    "WL-070": {
+      "description": "Wählt einen Versuch aus der Kiste. Wie viel Gewicht trägt zum Beispiel eine Papierbrücke?"
+    },
+    "WL-071": {
+      "description": "Besprecht die Regeln und probiert in kleinen Gruppen passende Stationen im Motorikpark aus."
+    },
+    "WL-072": {
+      "description": "Schlagt Lieder vor. Die Lehrkraft prüft die Auswahl, dann entscheidet das Los oder ihr stimmt ab."
     },
     "WL-073": {
       "app_ids": [
         "3700e15d-01e2-5619-90a3-ffc3d18660a6"
       ],
-      "steps": "Variante: Nehmt mit Audacity drei Alltagsgeräusche auf und ordnet sie zu einer kurzen Klangfolge."
+      "steps": "Variante: Nehmt mit Audacity drei Alltagsgeräusche auf und ordnet sie zu einer kurzen Klangfolge.",
+      "description": "Nehmt Alltagsgeräusche auf und setzt sie am Computer zu einer Klangcollage zusammen."
+    },
+    "WL-074": {
+      "description": "Hört Musik aus den Ländern eurer Referate. Welche Instrumente oder Rhythmen erkennt ihr?"
     },
     "WL-075": {
       "app_ids": [
@@ -352,79 +526,196 @@
       ],
       "extraTags": [
         "Komponisten"
-      ]
+      ],
+      "description": "Vergleicht Musik aus verschiedenen Zeiten und Weltregionen. Ordnet die Hörbeispiele auf einer Zeitleiste an."
+    },
+    "WL-076": {
+      "description": "Geht beim Musikstopp zu einem Tierbild. Zeichnet oder schreibt dazu, was das Tier braucht."
+    },
+    "WL-077": {
+      "description": "Besucht regelmäßig dieselbe Stelle im Park, im Wald oder auf der Wiese. Was hat sich verändert?"
+    },
+    "WL-078": {
+      "description": "Wählt Material und Technik selbst aus und gestaltet in eurem Tempo ein eigenes Kunstwerk."
+    },
+    "WL-081": {
+      "description": "Erfindet auf den schwarzen Tasten oder Klangplatten eine kurze Melodie."
+    },
+    "WL-082": {
+      "description": "Was ist gerecht? Tauscht Beispiele aus und hört euch die Gründe der anderen an."
+    },
+    "WL-083": {
+      "description": "Zeichnet verschiedene Augen und Pupillen. Setzt sie zu einem Tier oder Fantasiewesen zusammen."
     },
     "WL-084": {
       "app_ids": [
         "81f8f5ef-b2b6-52e1-bae5-3c21886dcab3"
       ],
-      "steps": "Übt für die Rechenrunde in MatheMeister das Addieren und Subtrahieren bis 20. Erklärt anschließend zu zweit einen Rechenweg."
+      "steps": "Übt für die Rechenrunde in MatheMeister das Addieren und Subtrahieren bis 20. Erklärt anschließend zu zweit einen Rechenweg.",
+      "description": "Löst in kleinen Gruppen Rechenaufgaben oder beantwortet Fragen zu den Wiener Bezirken."
+    },
+    "WL-085": {
+      "description": "Füllt euren Regenmacher mit unterschiedlichen Mengen. Wann klingt er wie leichter Regen?"
+    },
+    "WL-086": {
+      "description": "Wer möchte, erzählt von einer Reise oder einem Brauch aus der eigenen Familie."
+    },
+    "WL-087": {
+      "description": "Hört auf Herzschlag, Schritte und andere Alltagsgeräusche. Welche Rhythmen könnt ihr nachklatschen?"
     },
     "WL-088": {
       "app_ids": [
         "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
       ],
-      "steps": "Variante: Stellt das Metronom im Glockenspiel auf ein langsames Tempo. Klatscht den Puls mit und sprecht dazu einen kurzen Vers."
+      "steps": "Variante: Stellt das Metronom im Glockenspiel auf ein langsames Tempo. Klatscht den Puls mit und sprecht dazu einen kurzen Vers.",
+      "description": "Sprecht kurze Reime im Takt. Begleitet sie zuerst mit Klatschen, dann mit Stampfen."
+    },
+    "WL-089": {
+      "description": "Zieht in getrennten Bereichen langsam Seifenblasen. Wie wirken sich Wind und Form der Schlaufe aus?"
+    },
+    "WL-090": {
+      "description": "Erfindet eine Monsterszene. Vereinbart vorher die Spielregeln und wann ihr die Rollen tauscht."
+    },
+    "WL-091": {
+      "description": "Wählt eine Rätselkarte in einer von drei Stufen. Erklärt euren Lösungsweg und tauscht die Karten."
+    },
+    "WL-092": {
+      "description": "Spannt Gummiringe über Schachteln und zupft daran. Welcher Ton klingt höher?"
     },
     "WL-093": {
       "app_ids": [
         "4cead594-a33a-5dc7-85f3-6e6af5e54fa2"
       ],
-      "steps": "Variante: Übt die Züge einer Figur in der Lerneinheit und zeigt sie anschließend auf einem echten Schachbrett."
+      "steps": "Variante: Übt die Züge einer Figur in der Lerneinheit und zeigt sie anschließend auf einem echten Schachbrett.",
+      "description": "Übt die Schachregeln in einer App. Spielt danach eure erste Partie am Brett."
+    },
+    "WL-094": {
+      "description": "Zeichnet eine Schatzinsel mit Hafen und Höhle. Baut die einzelnen Orte aus Restmaterial nach."
+    },
+    "WL-095": {
+      "description": "Löst als Team die Hinweise. An jeder Station findet ihr einen Teil des Schatzes."
+    },
+    "WL-096": {
+      "description": "Zieht euch warm an und baut gemeinsam im vereinbarten Bereich eine Schneefigur."
+    },
+    "WL-097": {
+      "description": "Lost ein Land aus. Die Lehrkraft sucht dort eine Partnerschule für eure Klassenpost."
     },
     "WL-098": {
       "app_ids": [
         "2ec2e099-f433-5f86-b312-a8cb401e9969"
       ],
-      "steps": "Wählt eine Projektidee in Scratch aus. Verändert eine Figur und einen Klang und führt das Ergebnis vor."
+      "steps": "Wählt eine Projektidee in Scratch aus. Verändert eine Figur und einen Klang und führt das Ergebnis vor.",
+      "description": "Folgt gemeinsam den ersten sechs Schritten. Wählt danach zu zweit eine Figur, einen Hintergrund und einen Klang."
     },
     "WL-099": {
       "app_ids": [
         "1dbcf6f3-0a1c-5d22-b587-e2cbf55f7474"
       ],
-      "steps": "Öffnet den Scratch-Editor und testet euer Labyrinth zu zweit. Kann die Figur durch eine Wand gehen?"
+      "steps": "Öffnet den Scratch-Editor und testet euer Labyrinth zu zweit. Kann die Figur durch eine Wand gehen?",
+      "description": "Programmiert ein Labyrinth in Scratch. Lasst ein anderes Team testen, ob die Wände wirklich halten."
     },
     "WL-100": {
       "app_ids": [
         "1dbcf6f3-0a1c-5d22-b587-e2cbf55f7474"
       ],
-      "steps": "Lasst in Scratch zwei Figuren miteinander sprechen. Startet die Szene mit der grünen Flagge."
+      "steps": "Lasst in Scratch zwei Figuren miteinander sprechen. Startet die Szene mit der grünen Flagge.",
+      "description": "Programmiert in Scratch eine kurze Animation oder eine Geschichte zum Mitspielen."
+    },
+    "WL-101": {
+      "description": "Tanzt mit genug Abstand um die Sessel. Reagiert beim Musikstopp nach der vereinbarten Regel."
+    },
+    "WL-102": {
+      "description": "Probiert einfache Kraft- und Gleichgewichtsübungen aus. Achtet auf saubere Bewegungen."
+    },
+    "WL-103": {
+      "description": "Übt mit weichen Schwertern langsame Bewegungen. Haltet Abstand und achtet auf das Stoppzeichen."
+    },
+    "WL-104": {
+      "description": "Nur die Fachkraft führt den Versuch auf feuerfester Unterlage vor. Die Kinder beobachten aus sicherem Abstand."
     },
     "WL-105": {
       "app_ids": [
         "c7a197dd-7f5f-51fa-88d3-6eb8d36779ab"
       ],
-      "steps": "Ein Sternbild in der Sternkarte auswählen. Die hellsten Sterne als Punkte auf Papier übertragen. Leuchtsterne aufkleben und die Form im abgedunkelten Raum wiedererkennen."
+      "steps": "Ein Sternbild in der Sternkarte auswählen. Die hellsten Sterne als Punkte auf Papier übertragen. Leuchtsterne aufkleben und die Form im abgedunkelten Raum wiedererkennen.",
+      "description": "Wählt in Stellarium einen Himmelsausschnitt aus. Gestaltet daraus ein Sternenbild für zu Hause."
+    },
+    "WL-106": {
+      "description": "Schreibt Aufgaben auf Karten. Verschiebt sie auf der Tafel von „Zu erledigen“ über „In Arbeit“ zu „Erledigt“."
+    },
+    "WL-107": {
+      "description": "Druckt ein Symbol und einen kurzen Text auf Thermopapier. Bei welcher Größe sind beide gut erkennbar?"
+    },
+    "WL-108": {
+      "description": "Atmet langsam ein und aus. Wie fühlt ihr euch danach?"
     },
     "WL-109": {
       "app_ids": [
         "423ec4bc-6ca6-50e4-9b68-a0015a44e26a"
       ],
-      "steps": "Sammelt Wörter für einen erfundenen Traum. Tragt sie in Gemeinsamkeiten unter Gruppenkürzeln ein. Welche Wörter fallen in der Wortwolke besonders auf?"
+      "steps": "Sammelt Wörter für einen erfundenen Traum. Tragt sie in Gemeinsamkeiten unter Gruppenkürzeln ein. Welche Wörter fallen in der Wortwolke besonders auf?",
+      "description": "Sammelt Wörter zu euren Träumen und gestaltet daraus eine Wortwolke."
+    },
+    "WL-110": {
+      "description": "Geht langsam am Papierdrachen vorbei. Warum scheint er euch mit den Augen zu folgen?"
     },
     "WL-111": {
       "app_ids": [
         "9a167b02-0635-541d-8ec3-a5798e94b321"
       ],
-      "steps": "Öffnet das Klassenfotoalbum und wählt eine Vorlage. Gestaltet eine Seite mit Zeichnungen oder Bildern eurer Fundstücke und speichert sie als PNG."
+      "steps": "Öffnet das Klassenfotoalbum und wählt eine Vorlage. Gestaltet eine Seite mit Zeichnungen oder Bildern eurer Fundstücke und speichert sie als PNG.",
+      "description": "Wählt ein Thema wie „Mein Lieblingsort“. Gestaltet dazu eine Seite für das Klassenalbum."
+    },
+    "WL-112": {
+      "description": "Findet ein Alltagsproblem und entwerft eine Lösung. Fragt mögliche Kunden und berechnet den Preis."
+    },
+    "WL-113": {
+      "description": "Zeichnet eine Landkarte und färbt sie mit höchstens vier Farben. Gebiete mit gemeinsamer Grenze brauchen verschiedene Farben."
+    },
+    "WL-114": {
+      "description": "Haltet einen Moment des Tages mit Farben, Linien und eigenen Zeichen in einem Bildertagebuch fest."
+    },
+    "WL-115": {
+      "description": "Sät schnell wachsende Pflanzen, beobachtet sie und bereitet aus der Ernte eine Kleinigkeit zu."
+    },
+    "WL-116": {
+      "description": "Wie würdet ihr eine Million Euro aufteilen? Zeichnet euren Plan und erklärt eure Entscheidungen."
+    },
+    "WL-117": {
+      "description": "Leitet Wasser durch Rinnen. Wie verändert sich die Drehung des Wasserrads, wenn ihr die Rinne neigt?"
     },
     "WL-118": {
       "app_ids": [
         "ad052199-4480-5809-90d6-5579b6089548"
       ],
-      "steps": "Sucht in WienMobil eine Verbindung zwischen zwei öffentlichen Stationen und verfolgt die Strecke auf dem Liniennetzplan."
+      "steps": "Sucht in WienMobil eine Verbindung zwischen zwei öffentlichen Stationen und verfolgt die Strecke auf dem Liniennetzplan.",
+      "description": "Plant eine Fahrt mit den Wiener Öffis. Vergleicht den Linienplan mit dem Stadtplan und sucht Umsteigestellen."
+    },
+    "WL-119": {
+      "description": "Wählt einen sicheren Versuch. Was vermutet ihr vorher und was beobachtet ihr tatsächlich?"
+    },
+    "WL-120": {
+      "description": "Entwerft einen eigenen Katalog für Bücher, Orte oder Spiele. Welche Filter helfen bei der Suche?"
     },
     "WL-121": {
       "app_ids": [
         "4d1af9fd-d45b-5280-911b-99d95d7a0411"
       ],
-      "description": "Testet WonderLynx zu zweit. Findet eine Aktivität über die Suche und eine zweite über die Filter. Zeigt einander, was leicht zu finden war, und zeichnet einen Verbesserungsvorschlag."
+      "description": "Findet in WonderLynx eine Idee über die Suche und eine über die Filter. Zeichnet einen Verbesserungsvorschlag."
     },
     "WL-122": {
       "app_ids": [
         "9764fb77-4cef-5ca5-87ce-0a2b2507d7a4"
       ],
-      "steps": "Wählt im Glockenspiel eine Melodie aus. Blendet die Buchstaben ein und übt die ersten Takte langsam, bevor ihr die Stimmen in der Gruppe verteilt."
+      "steps": "Wählt im Glockenspiel eine Melodie aus. Blendet die Buchstaben ein und übt die ersten Takte langsam, bevor ihr die Stimmen in der Gruppe verteilt.",
+      "description": "Spielt eine Wunschmelodie nach Buchstabennoten. Teilt die Töne auf mehrere Glockenspiele auf."
+    },
+    "WL-123": {
+      "description": "Wer möchte, legt eine Zeichnung, eine Vorhersage oder einen Brief an das eigene spätere Ich in die Zeitkapsel."
+    },
+    "WL-124": {
+      "description": "Vergleicht Kunstwerke aus verschiedenen Zeiten. Gestaltet ein Bild im Stil eurer Lieblingsepoche."
     }
   },
   "additions": [
@@ -433,7 +724,7 @@
       "ref": "WL-125",
       "title": "Ankeruhr – die App planen",
       "topic": "tech",
-      "description": "Die Kinder entwerfen ein Hörquiz zur Ankeruhr. Sie testen die Idee zuerst auf Papier, auch wenn die App noch nicht verfügbar ist.",
+      "description": "Entwerft ein Hörquiz zur Ankeruhr und testet die App-Idee zuerst mit Papierkarten.",
       "steps": "1. Zwei Figuren aus dem Leseblatt auswählen und je einen kurzen Rhythmus erfinden.\n2. Eine Gruppe zeichnet den Startbildschirm und zwei Antwortfelder. Die andere hört einen Rhythmus und tippt auf das passende Bild.\n3. Eine Papierklappe zeigt die Lösung. Rollen tauschen und die Hinweise verbessern.",
       "materials": "Papier, Farbstifte, Figurenkarten und ein Instrument",
       "tags": [
@@ -446,7 +737,6 @@
         "WL-125.webp"
       ],
       "legacyIds": [],
-      "readiness": "idea",
       "app_ids": [
         "2dca47ed-39c1-5aef-b9df-94bde02a1cde",
         "d862a3b1-8ba9-58ec-bc1f-97d13c30ebf8"
@@ -457,7 +747,7 @@
       "ref": "WL-126",
       "title": "Klassenankeruhr bauen",
       "topic": "art",
-      "description": "Die Klasse baut eine eigene Wanderuhr. Jede Papierfigur steht für einen Moment im Schultag und hat ein eigenes Geräusch.",
+      "description": "Baut eine Ankeruhr für die Klasse. Jede Papierfigur zeigt einen Moment aus eurem Schultag.",
       "steps": "1. Gemeinsam vier Momente vom Ankommen bis zum Heimgehen ordnen. Jede Gruppe zeichnet eine passende Figur und erfindet ein leises Geräusch.\n2. Zwei Schlitze in einen Karton schneiden lassen. Einen langen Papierstreifen hindurchziehen. Darauf die Figuren in der vereinbarten Reihenfolge befestigen.\n3. Den Streifen langsam weiterschieben. Sobald eine Figur im Fenster erscheint, spielt ihre Gruppe den Klang. Was müsste man ändern, damit die Uhr morgen wieder von vorne beginnt?",
       "materials": "Karton, Papierstreifen, Klebstoff, Stifte und eine Schere",
       "tags": [
@@ -481,7 +771,7 @@
       "ref": "WL-127",
       "title": "Ankeruhr – Figuren, Zeit und Musik",
       "topic": "science",
-      "description": "Am Hohen Markt verbindet die Ankeruhr zwei Gebäude. Anstelle eines gewöhnlichen Stundenzeigers wandern historische Figuren über die Brücke. Sie tragen die Stunden als römische Zahlen. Um zwölf Uhr mittags ziehen beim Figurenspiel alle zwölf Gruppen mit Musik vorbei.",
+      "description": "Wie zeigen Figuren mit römischen Zahlen die Zeit an? Mittags ziehen alle zwölf Gruppen zur Musik über die Brücke.",
       "steps": "1. Im Leseblatt Ort, Zeitanzeige und Musik mit drei Farben markieren.\n2. Die Figurenkarten ausschneiden. Wer gehört zu welchem Hinweis? Bei jeder Lösung eine Textstelle zeigen.\n3. Eine Figur auswählen und mit eigenen Worten erklären, was sie mit Wien verbindet. Eine offene Frage für den Ausflug festhalten.",
       "materials": "Leseblatt mit Zuordnungsspiel und Beobachtungsbogen, Schere, Buntstifte",
       "tags": [
@@ -504,7 +794,7 @@
       "ref": "WL-128",
       "title": "SpaceEngine – von der Sonne zur Milchstraße",
       "topic": "science",
-      "description": "Die Kinder erkunden, wie sich der Blick auf unser Sonnensystem mit wachsender Entfernung verändert.",
+      "description": "Entfernt euch in SpaceEngine von der Sonne. Wann seht ihr die ganze Milchstraße?",
       "steps": "1. Vor dem Start Sonne, Erde und Milchstraße auf drei Karten zeichnen. Was ist Teil wovon?\n2. Die Lehrperson zeigt in der Simulation zuerst die Erde, dann das Sonnensystem und schließlich die Milchstraße. Bei jedem Halt ein sichtbares Detail beschreiben.\n3. Die Karten ordnen und begründen, warum man zuletzt die Erde nicht mehr erkennen kann.",
       "materials": "Vorbereitetes Gerät mit lizenzierter Installation von SpaceEngine, Bildschirm, drei Karten",
       "tags": [
@@ -525,7 +815,7 @@
       "ref": "WL-129",
       "title": "SkyView – Sterne mit dem Tablet finden",
       "topic": "science",
-      "description": "Die Gruppe nutzt das Tablet als Orientierungshilfe. Welche Punkte am Himmel gehören zum selben Sternbild?",
+      "description": "Sucht mit SkyView am Tablet nach Sternen. Welche bilden zusammen ein Sternbild?",
       "steps": "1. Von einem festen Beobachtungsplatz aus einen hellen Stern suchen.\n2. Die Lehrperson richtet das Gerät auf den Stern. Die Kinder zeichnen ein Muster aus drei Punkten der Anzeige.\n3. Bildschirm abdecken und die Punkte mit freiem Auge wiederfinden. Welche sind zu schwach oder verdeckt?",
       "materials": "Vorbereitetes Schulgerät mit SkyView, Papier, Stifte und ein freier Blick auf den Abendhimmel",
       "tags": [
@@ -547,7 +837,7 @@
       "ref": "WL-130",
       "title": "Komponisten – Idee für ein Kartenatelier",
       "topic": "music",
-      "description": "Eine Idee für die App Komponisten. Die Gruppe erprobt zuerst mit selbst gezeichneten Karten, wie sich ein Hörbeispiel mit einer Person und einer Epoche verbinden lässt.",
+      "description": "Zeichnet Karten für die App-Idee „Komponisten“. Welches Musikstück passt zu welcher Person und Epoche?",
       "steps": "1. Zwei kurze Musikbeispiele vorbereiten. Je eine Karte mit Name, Zeit und einem Hörmerkmal gestalten.\n2. Die Stücke in vertauschter Reihenfolge spielen. Die Kinder legen die passende Karte dazu und begründen ihre Wahl.\n3. Die Karten auf einer Zeitleiste anordnen. Welche Hilfe sollte die spätere App anbieten?",
       "materials": "Zwei erlaubte Hörbeispiele, Papier, Stifte und eine Schnur",
       "tags": [
@@ -559,7 +849,6 @@
         "WL-130.webp"
       ],
       "legacyIds": [],
-      "readiness": "idea",
       "app_ids": [
         "239f9096-d5eb-5d39-9387-f1ef88e37aac"
       ]

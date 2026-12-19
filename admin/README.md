@@ -1,81 +1,52 @@
-# Panel WonderLynx2
+# WonderLynx verwalten
 
-Na [GitHub Pages](https://rudolphreti.github.io/WonderLynx2/admin/) panel wymaga zalogowania. Wersja internetowa nie zawiera danych demonstracyjnych. Pobiera listę projektów po sprawdzeniu roli administratora. Ilustracje ładuje z katalogu `../images/`.
+Die [Verwaltung](https://rudolphreti.github.io/WonderLynx2/admin/) prüft bei jedem Aufruf die Administratorrechte in Supabase. Der Pfeil links oben führt im selben Tab zum Katalog zurück.
 
-Po pierwszym logowaniu panel na GitHub Pages przywraca sesję w tym samym profilu przeglądarki również po jej zamknięciu. Supabase odświeża sesję automatycznie. Panel sprawdza uprawnienia w bazie przy każdym otwarciu. Jeśli połączenie zostanie przerwane, użyj **Spróbuj ponownie bez hasła**. Po wygaśnięciu lub unieważnieniu sesji, wyczyszczeniu danych witryny albo zakończeniu sesji prywatnej trzeba się zalogować ponownie.
+## Anmeldung
 
-Na współdzielonym komputerze po zapisaniu zmian wybierz **Wyloguj**. To zamyka sesję we wszystkich kartach tego profilu. Przeglądarka przechowuje tokeny sesji w pamięci lokalnej witryny pod osobnym kluczem. Wszystkie strony w domenie `rudolphreti.github.io` mają dostęp do tej samej pamięci, więc publikuj tam tylko zaufany kod. Aplikacja nie zapisuje hasła.
+Im selben Browserprofil bleibst du auch nach dem Schließen angemeldet. Supabase aktualisiert die Sitzung automatisch. Bei Verbindungsproblemen hilft **Ohne Passwort erneut versuchen**. Nach Ablauf oder Widerruf der Sitzung, beim Löschen der Websitedaten oder nach dem Schließen eines privaten Fensters ist eine neue Anmeldung nötig.
 
-## Zarządzanie projektami
+Auf gemeinsam genutzten Geräten nach der Arbeit **Abmelden** wählen. Das beendet die Sitzung in allen Tabs des Profils. Der Browser speichert Sitzungstoken im lokalen Speicher der Website. Alle Seiten auf `rudolphreti.github.io` teilen sich diesen Speicher. Dort darf nur vertrauenswürdiger Code laufen. Die App speichert kein Passwort.
 
-W kolumnach **Gotowość**, **Próba z grupą**, **Widoczność** i **Klasy** możesz poprawić wiele projektów przed zapisem. Zmiany pozostają w pamięci bieżącej karty. Filtry i liczniki na górze dotyczą zapisanych danych. Zmiana filtra zachowuje wszystkie poprawki.
+## Projekte bearbeiten
 
-Dolny pasek pokazuje liczbę zmienionych projektów oraz planowane publikacje i wycofania. **Pokaż zmiany** wyświetla wszystkie poprawione wiersze, także ukryte przez filtry. Możesz cofnąć zmiany w pojedynczym wierszu lub we wszystkich naraz.
+In der Tabelle kannst du **Sichtbarkeit** und **Klassen** für mehrere Projekte ändern. Die Klassen 1 bis 4 sind frei kombinierbar. Ohne Auswahl ist noch keine Klasse zugeordnet. Die Filter und Zahlen oben beziehen sich auf die gespeicherten Werte.
 
-**Zatwierdź zmiany** zapisuje wszystkie poprawione projekty, również te poza bieżącym widokiem. Każdy projekt jest zapisywany oddzielnie. W razie częściowego niepowodzenia poprawnie zapisane zmiany zostają w bazie, a **Ponów zapis** dotyczy tylko pozostałych wierszy.
+* **Öffentlich** zeigt das Projekt im Katalog. **Entwurf** und **Archiviert** verbergen es.
+* **Änderungen anzeigen** zeigt auch geänderte Projekte außerhalb des aktuellen Filters.
+* **Zurück** verwirft die Änderungen in einer Zeile. **Alles verwerfen** setzt alle ungespeicherten Zeilen zurück.
+* **Änderungen speichern** speichert alle bearbeiteten Projekte einzeln. **Erneut speichern** wiederholt nur fehlgeschlagene Vorgänge.
 
-Tytuł i miniatura otwierają formularz. Jeśli zmienisz status lub klasy istniejącego projektu albo otworzysz projekt z oczekującymi poprawkami, wybierz **Zastosuj w tabeli**, a następnie zatwierdź zmiany na pasku. Sam opis bez zmian w tabeli, nowe projekty i prywatne notatki mają osobne przyciski zapisu.
+Klicke auf Titel oder Bild, um ein Projekt zu öffnen. Schreibe in der Kurzbeschreibung in ein bis zwei Sätzen, was die Kinder tun oder beobachten. Für Ablauf, Materialien, Lernziele und Sicherheit gibt es eigene Felder. Persönliche Daten von Kindern gehören nicht in die Eingabefelder.
 
-Klasy można łączyć dowolnie. Brak zaznaczeń oznacza, że klas jeszcze nie ustalono. Panel przechowuje wybór jako zarezerwowane tagi od `1. Klasse` do `4. Klasse` w kolumnie `tags`. Pozostałe tagi są edytowane osobno. Katalog pokazuje klasy na kartach i pozwala je filtrować. Zmiana klas lub tagów sprawdza poprzedni stan tablicy, aby nie nadpisać równoległej edycji. Jeśli w czasie edycji zmieni się inne pole, panel zachowa obie poprawki. Gdy w bazie jest już taki sam tekst, nie trzeba zapisywać go ponownie.
+Wenn du bei einem bestehenden Projekt die Sichtbarkeit, Klassen oder verknüpften Apps änderst, wähle **In Tabelle übernehmen** und speichere anschließend unten in der Liste. Das gilt auch für Projekte mit offenen Tabellenänderungen. Reine Textänderungen und neue Projekte lassen sich direkt speichern. Private Notizen werden separat gespeichert und bleiben für Besucher unsichtbar.
 
-Jeśli to samo pole ma dwie różne wersje, porównaj je w formularzu. W tabeli kliknij tytuł oznaczonego projektu. Wybierz **Zachowaj moje poprawki** albo **Użyj wersji z bazy**, sprawdź wynik i zapisz formularz lub zatwierdź zmiany w tabeli. Jeżeli w trakcie publikowania zmieniła się treść, przejrzyj kartę i ponownie ustaw widoczność **Publiczny**.
+Die Klassen werden als reservierte Schlagwörter von `1. Klasse` bis `4. Klasse` in `tags` gespeichert. Ältere Angaben zur Einsatzbereitschaft und zu Gruppenversuchen bleiben in der Datenbank erhalten. Die Verwaltung verwendet diese Felder nicht mehr.
 
-## Wersja lokalna
+## Apps und private Anhänge
 
-Otwórz gotowy plik `WonderLynx2-Admin.html` w aktualnej przeglądarce. Demo korzysta z lokalnej kopii 128 projektów i ich ilustracji. Zmiany w demo znikają po wyjściu lub odświeżeniu. Nie umieszczaj prywatnych danych w pliku `data.json`, ponieważ jego zawartość trafia do wersji demonstracyjnej.
+Unter **Apps** lassen sich Schaltflächentexte und öffentliche HTTPS-Adressen verwalten. Für **Idee** und **Zu prüfen** darf die Adresse leer bleiben. Nur aktive Links in öffentlichen Projekten erscheinen im Katalog. Änderungen an einer App gelten sofort für alle verknüpften Projekte.
 
-W samodzielnym pliku HTML sesja Supabase pozostaje w pamięci do odświeżenia lub zamknięcia strony. Po zalogowaniu panel odczytuje i zmienia dane bezpośrednio w Supabase. Publiczny klucz aplikacji może być w pliku. Klucze tajne i hasła muszą pozostać poza kodem.
+Private Google-Drive-Anhänge stehen für angemeldete Administratoren unter der Kurzbeschreibung, auch im öffentlichen Katalog. Ab neun Dateien erscheint eine Suche. Ein Klick öffnet das Original mit den bestehenden Drive-Berechtigungen. Über **…** und **Verschieben** lässt sich die Zuordnung im Editor sofort ändern. Bei einem Konflikt das Projekt erneut öffnen. Die App lädt nur die Anhänge des aktuellen Projekts. Neue Drive-Dateien werden nicht automatisch importiert.
 
-Uprawnienia wymuszają polityki RLS na tabelach `wl_admins`, `wl_activities` i `wl_notes` z kroku 01. Zapis ze statusem **Publiczny** udostępnia rekord w API bazy. Notatka pozostaje w osobnej tabeli dostępnej dla administratorów. Katalog na GitHub Pages korzysta bezpośrednio z opublikowanych rekordów.
+## Datenbank und gleichzeitige Änderungen
 
-## Budowanie
+Die Zugriffsrichtlinien von Supabase (RLS) und die Mitgliedschaft in `wl_admins` schützen die Verwaltungsdaten. Die Migration 03 ergänzt die Apps. `supabase/04-resources.sql` enthält das Schema für private Anhänge. Der private Import mit Dateiverzeichnis und Entwürfen bleibt außerhalb von Git und GitHub Pages.
 
-W folderze `admin` przy użyciu Node.js 22.18 lub nowszego uruchom
+`supabase/05-activity-version.sql` erhöht die Versionsnummer bei jeder Änderung. Die Verwaltung führt unabhängige Änderungen zusammen. Bei abweichenden Werten im selben Feld öffne das Projekt und vergleiche die Versionen. Wähle **Meine Änderungen behalten** oder **Gespeicherte Version übernehmen** und prüfe das Ergebnis. Wenn sich der Inhalt vor einer Veröffentlichung geändert hat, prüfe das Projekt und wähle erneut **Öffentlich**.
+
+## Lokale Version und Tests
+
+Im Ordner `admin` mit Node.js ab 22.18 ausführen.
 
 ```sh
 npm ci
 npm run build
+python3 smoke.py
 ```
 
-Wynikowy plik HTML zawiera skrypty, czcionkę i ilustracje. Zawsze buduj plik ponownie po zmianach w skryptach, aby zaktualizować skrót CSP.
+Die Datei `WonderLynx2-Admin.html` enthält Schrift, Bilder und 128 lokale Demoprojekte. Änderungen in der Demo gehen beim Schließen oder Neuladen verloren. Eine echte Anmeldung in der lokalen Datei greift direkt auf Supabase zu. Die Sitzung bleibt dort nur im Arbeitsspeicher. Keine vertraulichen Daten in `data.json` oder `edition.json` ablegen.
 
-Workflow używa `npm run build -- --pages ../_site/admin/index.html` po utworzeniu folderu docelowego. Do katalogu `_site/admin/` trafiają panel, moduł odczytu załączników i skrypt do analizy PDF. Pliki z Dysku i ich indeks pozostają poza wdrożeniem.
+Für GitHub Pages im angelegten Zielordner mit `npm run build -- --pages ../_site/admin/index.html` neu bauen. Das aktualisiert auch die Sicherheitsrichtlinie für das eingebettete Skript. Die Webversion enthält den Login und das Modul für Anhänge. Die Demodaten bleiben lokal.
 
-## Test przeglądarkowy
-
-Po zbudowaniu uruchom `python3 smoke.py` w środowisku z biblioteką Playwright i Chromium. Możesz też podać ścieżkę do innego pliku wynikowego. Test przechwytuje ruch przeglądarki i symuluje odpowiedzi Supabase. Obejmuje demo, filtry, odmowę dostępu, odwołanie publikacji, edytowanie projektu, zapis notatek i konflikt edycji. Rzeczywiste logowanie wymaga osobnego sprawdzenia na koncie administratora.
-
-Po przygotowaniu całego katalogu Pages uruchom `python3 smoke.py ../_site`, aby przetestować przejście z katalogu do logowania, powrót, brak trybu demonstracyjnego i wyświetlanie miniatur.
-
-## Krok 03 · aplikacje i materiały
-
-Krok 03 wykonuje właściciel w SQL Editor po 01 i 02. Do instalacji służy kompletny plik WonderLynx2-03.sql. Sam plik `supabase/03-apps.sql` zawiera wyłącznie schemat. Przed aktualizacją katalog i edycja projektów działają w dotychczasowym zakresie. W razie pominięcia ręcznie edytowanych pól wynik SQL pokazuje ich numery WL i nazwy w kolumnie `skipped_fields`.
-
-**Aplikacje** pozwalają dodawać i zmieniać publiczny adres HTTPS i niemiecki tekst przycisku. Status „Pomysł” lub „Do sprawdzenia” pozwala zostawić URL pusty. Link staje się publiczny dopiero wtedy, gdy jest aktywny i przypięty do publicznego projektu. Zapis aplikacji od razu dotyczy wszystkich jej powiązań. Żeby wycofać link, przełącz go na „Do sprawdzenia”.
-
-Otwórz projekt i przewiń do sekcji **Powiązane aplikacje i materiały**. Dodawaj przyciski w kolejności wyświetlania. **Odłącz** usuwa powiązanie z konkretnym projektem. Zastosuj w tabeli, a potem zatwierdź cały zestaw zmian. Można wyszukiwać projekty po nazwie przypisanej aplikacji.
-
-## Import prób
-
-1. Na Windows odszukaj w Eksploratorze plików folder z dokumentacją na Dysku Google na komputerze. Wystarczy też zwykły folder lokalny. Dokumenty Google w formacie skrótu .gdoc pobierz jako DOCX, a arkusze .gsheet jako XLSX.
-2. W panelu otwórz **Import prób** i wskaż ten folder albo wybrane pliki. Wybierz dokumentację przeprowadzonych zajęć. Katalog pomysłów dałby fałszywe trafienia.
-3. Dla każdej propozycji sprawdź nazwę wskazanego pliku i potwierdź w nim realizację zajęć. Zaznacz właściwe wiersze i kliknij **Przenieś do tabeli**. Wybrane zajęcia otrzymają statusy **Wypróbowany** i **Gotowy**. Zaznaczenie próby w tabeli lub formularzu również ustawia gotowość. Nadal możesz ją zmienić. Widoczność pozostaje bez zmian.
-4. Jeśli masz już sprawdzony raport, w tym samym oknie użyj osobnego pola **Raport prób WonderLynx (.tsv)**. Program porówna numery WL i identyfikatory UUID. Uzupełni tylko puste klasy. Wiersze ze sprzecznymi statusami wymagają ręcznego zaznaczenia. Wybierz **Przenieś do tabeli**, sprawdź podgląd, a potem **Zatwierdź zmiany**.
-
-Raport UTF-8 do 2 MiB zawiera maksymalnie 2000 wierszy danych. Nagłówki to `WonderLynx-Trials-v1`, `id`, `klasy`, `potwierdzenie`, oddzielone tabulatorami. Każdy wiersz zawiera numer WL, UUID karty, cyfry klas bez separatorów (np. `234`) i krótkie uzasadnienie bez danych osobowych. Uzasadnienie jest widoczne wyłącznie w podglądzie. Raport zachowaj poza repozytorium.
-
-Panel sprawdza oznaczenia WL, tytuły i wybrane dawne nazwy. Nie rozpoznaje dowolnych parafraz ani tekstu na zdjęciach. Obsługuje dokumenty DOCX, ODT, tekstowe komórki XLSX, tekstowe PDF-y do 150 stron, TXT, CSV, TSV i Markdown. Limit to 250 plików, 8 MiB na plik i 64 MiB łącznie. Pominięte dokumenty są sygnalizowane. Przeglądarka przetwarza dane lokalnie, pliki i ich nazwy nie są zapisywane w Supabase. Ponowne sprawdzenie wymaga ponownego wyboru plików.
-
-## Materiały z Drive · krok 04
-
-Po otwarciu projektu prywatne załączniki widać bezpośrednio pod opisem. Przy więcej niż ośmiu plikach można przeszukać ich nazwy i opisy. Kliknięcie nazwy otwiera oryginał na Dysku Google z dotychczasowymi uprawnieniami.
-
-Strzałka w nagłówku wraca do katalogu w tej samej karcie. Administrator z aktywną sesją widzi załączniki także pod opisem opublikowanej aktywności. Publikacja nie udostępnia prywatnych plików odwiedzającym. Na wspólnym komputerze wybierz **Wyloguj** przed odejściem.
-
-W edytorze **…** obok pliku pozwala przenieść go do innego projektu. **Przenieś** zapisuje przypisanie od razu. Przy konflikcie zamknij kartę projektu i otwórz ją ponownie. Aplikacja pobiera tylko materiały bieżącej karty. Nie synchronizuje nowych plików automatycznie.
-
-Do pierwszego uruchomienia służy kompletny prywatny plik SQL 04 z indeksami i szkicami. Uruchom go w SQL Editor projektu WonderLynx2. Plik w repozytorium `supabase/04-resources.sql` zawiera sam schemat i politykę dostępu. Nie umieszczaj prywatnego importu w Git ani w katalogu strony. Panel wymaga roli administratora z tabeli wl_admins. Materiały nie są dowodem przeprowadzenia zajęć i nie zmieniają statusu prób.
-
-## Krok 05 · ochrona równoczesnych zmian
-
-Skrypt `supabase/05-activity-version.sql` dodaje do kart numer wersji zwiększany w bazie przy każdej aktualizacji. Panel sprawdza wersję w chwili zapisu. Gdy wykryje równoczesny zapis, ponownie porównuje pola przed drugą próbą. Treści opisów nie trafiają do adresu zapytania. W instalacjach sprzed kroku 05 poprzednie zabezpieczenia statusów, aplikacji i tagów nadal działają.
+Mit Playwright und Chromium prüft `python3 smoke.py ../_site` das fertige Paket einschließlich Navigation, Sitzung, Berechtigungen, Klassen, Veröffentlichung, Anhängen und Konflikten. Die Tests simulieren Supabase und verwenden keine echten Zugangsdaten.

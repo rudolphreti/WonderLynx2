@@ -40,13 +40,13 @@ export function showFiles(host, rows, edit) {
   host.replaceChildren();
   host.hidden = !rows.length;
   if (!rows.length) return;
-  const heading = node('strong', (edit ? 'Załączniki prywatne' : 'Private Anhänge') + ' (' + rows.length + ')');
+  const heading = node('strong', 'Private Anhänge' + ' (' + rows.length + ')');
   const list = node('ul','','file-list');
   host.append(heading);
   if (rows.length > 8) {
     const search = node('input');
     search.type = 'search';
-    search.placeholder = edit ? 'Szukaj w załącznikach' : 'Anhänge durchsuchen';
+    search.placeholder = 'Anhänge durchsuchen';
     search.setAttribute('aria-label',search.placeholder);
     search.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
     search.oninput = () => {
@@ -60,7 +60,7 @@ export function showFiles(host, rows, edit) {
       }
       result.hidden = count > 0;
     };
-    const result = node('small',edit ? 'Brak wyników' : 'Keine Treffer');
+    const result = node('small','Keine Treffer');
     result.hidden = true;
     result.setAttribute('role','status');
     host.append(search,result);
@@ -77,7 +77,6 @@ export function showFiles(host, rows, edit) {
     const details = title.startsWith(first + ' · ') ? r.caption.slice(first.length).replace(/^\.\s*/,'') : r.caption;
     if (details && details !== title) {
       const caption = node('small',details);
-      caption.lang = 'pl';
       body.append(caption);
     }
     link.append(node('b',r.kind),body);
@@ -105,21 +104,21 @@ export function cardFiles({ host, records, connection, explain, busy, changed })
       if (turn !== sequence) return;
       showFiles(host,rows,(item,r,title) => {
         const move = node('button','…','move-file');
-        move.title = 'Przenieś do innego projektu';
+        move.title = 'In ein anderes Projekt verschieben';
         move.setAttribute('aria-label',move.title + ' – ' + title);
         item.append(move);
         move.onclick = () => {
           const actions = node('div','','file-actions');
           const choices = node('select');
-          choices.setAttribute('aria-label','Projekt docelowy');
-          choices.add(new Option('Wybierz projekt',''));
+          choices.setAttribute('aria-label','Zielprojekt');
+          choices.add(new Option('Projekt auswählen',''));
           for (const a of records()) {
             if (a.id && a.id !== id) choices.add(new Option([a.ref,a.title].filter(Boolean).join(' · '),a.id));
           }
-          const save = node('button','Przenieś','primary');
+          const save = node('button','Verschieben','primary');
           save.disabled = true;
           choices.onchange = () => { save.disabled = !choices.value; };
-          const cancel = node('button','Anuluj');
+          const cancel = node('button','Abbrechen');
           const error = node('small','','error');
           error.setAttribute('role','alert');
           cancel.onclick = () => { actions.remove(); move.hidden = false; move.focus(); };
@@ -146,10 +145,10 @@ export function cardFiles({ host, records, connection, explain, busy, changed })
       });
     } catch (e) {
       if (turn !== sequence) return;
-      const retry = node('button','Ponów próbę');
+      const retry = node('button','Erneut versuchen');
       retry.onclick = () => open(id);
       host.hidden = false;
-      host.append(node('small','Nie wczytano załączników. ' + explain(e)),retry);
+      host.append(node('small','Anhänge konnten nicht geladen werden. ' + explain(e)),retry);
     }
   }
   return {open, reset, pending:()=>saving};

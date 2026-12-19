@@ -3,7 +3,7 @@
 from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
 import json, time, base64
-import sys, shutil, io, zipfile
+import sys, shutil
 from urllib.parse import urlparse, parse_qs
 path = Path(sys.argv[1] if len(sys.argv) > 1 else 'WonderLynx2-Admin.html').resolve()
 hosted = path.is_dir()
@@ -73,7 +73,7 @@ def mock(route):
         assert authorized and req.headers.get('authorization') == 'Bearer ' + jwt
         assert req.method == 'GET' and 'activity_id' in params
         rows = [dict(drive_id='sample-file-123',activity_id=sample['id'],label='Testdatei.pdf',
-                     folder='Test',kind='PDF',caption='Materiał roboczy',position=1,revision=0)]
+                     folder='Test',kind='PDF',caption='Arbeitsmaterial',position=1,revision=0)]
         return route.fulfill(json=rows if params['activity_id'] == ['eq.' + sample['id']] else [], headers=hdr)
     calls.append((req.method,url))
     if url == '/auth/v1/token':
@@ -87,11 +87,13 @@ def mock(route):
         obj = [dict(user_id=uid)] if authorized else []
     elif url == '/rest/v1/wl_activities':
         assert authorized
+        assert not {'*','readiness','trial_status'}.intersection(params['select'][0].split(','))
         records = [sample, *extras]
         by_id = params.get('id', [''])[0].removeprefix('eq.')
         record = next((r for r in records if r['id'] == by_id), None)
         if req.method == 'PATCH':
             changes = req.post_data_json
+            assert not {'readiness', 'trial_status'}.intersection(changes)
             assert record and params['visibility'] == ['eq.' + record['visibility']]
             patches.append((by_id,changes))
             if by_id in rejected:
@@ -146,7 +148,7 @@ with sync_playwright() as pw:
         expect(q('#demo, #examples, .card')).to_have_count(0)
         expect(q('#dashboard')).to_be_hidden()
         assert not calls, calls
-        expect(q('#catalog-back')).to_have_accessible_name('Wróć do katalogu')
+        expect(q('#catalog-back')).to_have_accessible_name('Zurück zum Katalog')
         q('#catalog-back').click()
         expect(p).to_have_url(base)
         q('.admin-link').click()
@@ -155,29 +157,34 @@ with sync_playwright() as pw:
     else:
         q('#demo').click()
         expect(q('.card')).to_have_count(128)
-        expect(q('thead th')).to_have_text(['Projekt','Gotowość','Próba z grupą','Widoczność','Klasy'])
+        expect(q('thead th')).to_have_text(['Projekt','Sichtbarkeit','Klassen'])
         p.evaluate('window.scrollTo(0,1200)')
         assert abs(q('thead th').first.bounding_box()['y']) < 1
         p.evaluate('window.scrollTo(0,0)')
         p.set_viewport_size(dict(width=390, height=844))
+        q('#search').fill('WL-110')
+        expect(q('.card')).to_have_count(1)
+        expect(q('.card')).to_contain_text('Täuschungsdrache')
+        assert q('.card img').evaluate('el => el.decode().then(() => el.naturalWidth)') > 0
+        q('#search').fill('')
         q('#by-tag').select_option('Experiment')
         expect(q('.card')).to_have_count(17)
         q('#by-tag').select_option('')
         q('#search').fill('Experiment')
         assert q('.card').count() >= 17
         q('.card').first.click()
-        assert p.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth")
-        q('[name=trial_status]').select_option('tried')
-        expect(q('[name=readiness]')).to_have_value('ready')
+        assert p.evaluate("document.querySelector('#editor').scrollWidth<=document.querySelector('#editor').clientWidth")
+        q('[name=visibility]').select_option('published')
+        expect(q('#save')).to_have_text('In Tabelle übernehmen')
         q('#save').click()
-        expect(q('#result')).to_contain_text('tabeli')
+        expect(q('#result')).to_contain_text('Tabelle')
         q('#body').fill('Notatka')
         q('#save-note').click()
         q('#close').click()
-        expect(q('#batch-count')).to_have_text('Zmienione projekty: 1')
+        expect(q('#batch-count')).to_have_text('Geänderte Projekte: 1')
         q('#commit').click()
         expect(q('#batch')).to_be_hidden()
-        q('#stats button').nth(1).click()
+        q('#stats button').nth(2).click()
         expect(q('.card')).to_have_count(1)
         q('.card').click()
         expect(q('#body')).to_have_value('Notatka')
@@ -187,7 +194,7 @@ with sync_playwright() as pw:
         q('[name=description]').fill(' ')
         q('[name=topic]').select_option('art')
         q('#save').click()
-        expect(q('#result')).to_contain_text('konkretny')
+        expect(q('#result')).to_contain_text('Beschreibung')
         q('[name=description]').fill('Beschreibung')
         q('#save').click()
         q('#close').click()
@@ -203,7 +210,7 @@ with sync_playwright() as pw:
         q('#login button').first.click()
 
     login()
-    expect(q('#login-error')).to_contain_text('uprawnień')
+    expect(q('#login-error')).to_contain_text('Administratorrechte')
     assert not any(('wl_activities' in x[1] for x in calls))
     authorized = True
     login()
@@ -238,7 +245,7 @@ with sync_playwright() as pw:
         expect(restored.locator('.card')).to_have_count(1)
         authorized = False
         restored.reload()
-        expect(restored.locator('#login-error')).to_contain_text('uprawnień')
+        expect(restored.locator('#login-error')).to_contain_text('Administratorrechte')
         expect(restored.locator('#dashboard')).to_be_hidden()
         authorized = True
         reopened.close()
@@ -250,48 +257,10 @@ with sync_playwright() as pw:
         p.set_viewport_size(dict(width=width,height=844))
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
     p.set_viewport_size(dict(width=1200,height=820))
-    # Selection is local. Neither identifying file text nor metadata may be posted.
+    expect(q('html')).to_have_attribute('lang','de-AT')
+    expect(q('thead th')).to_have_text(['Projekt','Sichtbarkeit','Klassen'])
+    expect(q('[name=readiness], [name=trial_status], #documents, [id^=by-trial], #by-readiness')).to_have_count(0)
     p.set_viewport_size(dict(width=320,height=700))
-    q('#documents').click()
-    sheet = b.new_page()
-    sheet.set_content('<p>WL-001</p>')
-    document = sheet.pdf()
-    sheet.close()
-    doc=io.BytesIO()
-    with zipfile.ZipFile(doc,'w',zipfile.ZIP_DEFLATED) as z:
-        z.writestr('word/document.xml','<w:document xmlns:w="urn:test"><w:p><w:r><w:t>WL-0</w:t><w:t>01</w:t></w:r></w:p></w:document>')
-    q('#documentation input[type=file]').last.set_input_files([
-        dict(name='Protokoll.pdf',mimeType='application/pdf',buffer=document),
-        dict(name='Gruppe.docx',mimeType='application/octet-stream',buffer=doc.getvalue()),
-        dict(name='Plan.txt',mimeType='text/plain',buffer=b'Testprojekt'),
-        dict(name='Fake.gdoc',mimeType='application/json',buffer=b'{}')])
-    expect(q('#mentions label')).to_have_count(1)
-    expect(q('#mentions')).to_contain_text('Gruppe.docx')
-    expect(q('#mentions')).to_contain_text('Protokoll.pdf')
-    expect(q('#mentions')).to_contain_text('Plan.txt')
-    expect(q('#doc-result')).to_contain_text('Pominięte pliki: 1')
-    assert q('#documentation').evaluate('el => el.scrollWidth <= el.clientWidth')
-    expect(q('#confirm-trials')).to_be_disabled()
-    q('#mentions input').check()
-    q('#confirm-trials').click()
-    expect(q('#cards [data-field=trial_status]')).to_have_value('tried')
-    expect(q('#cards [data-field=readiness]')).to_have_value('ready')
-    expect(q('#cards [data-field=visibility]')).to_have_value('draft')
-    assert not patches
-    q('#discard').click()
-    q('#documents').click()
-    report = f'WonderLynx-Trials-v1\tid\tklasy\tpotwierdzenie\nWL-001\t{uid}\t34\tTestowy wpis'
-    q('#trial-file').set_input_files(dict(name='test.tsv',mimeType='text/tab-separated-values',buffer=report.encode()))
-    expect(q('#mentions input')).to_be_checked()
-    expect(q('#mentions')).to_contain_text('Testowy wpis')
-    q('#confirm-trials').click()
-    expect(q('#cards [data-field=readiness]')).to_have_value('ready')
-    expect(q('#cards [data-field=trial_status]')).to_have_value('tried')
-    expect(q('#cards [data-field=visibility]')).to_have_value('draft')
-    expect(q('#cards input:checked')).to_have_count(2)
-    assert not patches
-    q('#discard').click()
-    expect(q('#cards input:checked')).to_have_count(0)
     q('#apps').click()
     q('#app-rows button').first.click()
     assert q('#library').evaluate('el => el.scrollWidth <= el.clientWidth')
@@ -311,7 +280,7 @@ with sync_playwright() as pw:
     q('.file-actions button').last.click()
     q('#choose-app').select_option(tool_id)
     expect(q('#chosen-apps a')).to_have_attribute('href','https://example.org/karte')
-    expect(q('#save')).to_have_text('Zastosuj w tabeli')
+    expect(q('#save')).to_have_text('In Tabelle übernehmen')
     q('#save').click()
     q('#close').click()
     assert sample['app_ids']==[]
@@ -329,7 +298,7 @@ with sync_playwright() as pw:
     visibility = q('#cards [data-field=visibility]')
     visibility.select_option('published')
     expect(visibility).to_have_value('published')
-    expect(q('#batch-impact')).to_contain_text('Do publikacji: 1')
+    expect(q('#batch-impact')).to_contain_text('Zur Veröffentlichung: 1')
     expect(q('#refresh')).to_be_disabled()
     expect(q('#stats button').last.locator('b')).to_have_text('0')
     visibility.select_option('draft')
@@ -337,42 +306,40 @@ with sync_playwright() as pw:
     visibility.select_option('published')
     q('.card').click()
     expect(q('[name=visibility]')).to_have_value('published')
-    q('[name=trial_status]').select_option('not_tried')
-    expect(q('#save')).to_have_text('Zastosuj w tabeli')
+    q('#editor-grades input').first.check()
+    expect(q('#save')).to_have_text('In Tabelle übernehmen')
     q('#save').click()
-    expect(q('#result')).to_contain_text('tabeli')
+    expect(q('#result')).to_contain_text('Tabelle')
     q('#close').click()
-    expect(q('#cards [data-field=trial_status]')).to_have_value('not_tried')
+    expect(q('#cards input').first).to_be_checked()
     assert sample['visibility'] == 'draft' and not patches and not unexpected_dialogs
     q('#discard').click()
     expect(visibility).to_have_value('draft')
-    expect(q('#cards [data-field=trial_status]')).to_have_value('unknown')
+    expect(q('#cards input').first).not_to_be_checked()
     q('.card').click()
     q('[name=description]').fill('Beschreibung 2')
     q('[name=tags]').fill('Physik, Experiment')
     q('#save').click()
-    expect(q('#result')).to_contain_text('zapisany')
+    expect(q('#result')).to_contain_text('gespeichert')
     q('#body').fill('Notatka')
     q('#save-note').click()
-    expect(q('#note-result')).to_contain_text('Zapisano')
+    expect(q('#note-result')).to_contain_text('gespeichert')
     assert note == 'Notatka'
     assert sample['description'] == 'Beschreibung 2' and sample['tags'] == ['Physik', 'Experiment']
     q('#close').click()
-    q('#cards [data-field=trial_status]').select_option('tried')
-    expect(q('#cards [data-field=readiness]')).to_have_value('ready')
     checks = q('#cards input[type=checkbox]')
     checks.nth(0).check()
     checks.nth(2).check()
-    expect(q('#batch-count')).to_have_text('Zmienione projekty: 1')
+    expect(q('#batch-count')).to_have_text('Geänderte Projekte: 1')
     assert sample['readiness']=='unknown' and sample['tags']==['Physik','Experiment']
     before = len(patches)
     q('#commit').click()
     expect(q('#refresh')).to_be_enabled()
     assert len(patches)==before+1
     assert sample['tags']==['Physik','Experiment','1. Klasse','3. Klasse']
-    assert sample['readiness']=='ready' and sample['trial_status']=='tried'
+    assert sample['readiness']=='unknown' and sample['trial_status']=='unknown'
     expect(q('#stats button').nth(1).locator('b')).to_have_text('1')
-    expect(q('#stats button').nth(2).locator('b')).to_have_text('1')
+    expect(q('#stats button').nth(2).locator('b')).to_have_text('0')
     expect(q('#editor')).to_be_hidden()
     q('#by-grade').select_option('2. Klasse')
     expect(q('.card')).to_have_count(0)
@@ -388,7 +355,7 @@ with sync_playwright() as pw:
     expect(q('[name=tags]')).to_have_value('Physik, Experiment')
     q('#editor-grades input').nth(1).check()
     q('#save').click()
-    expect(q('#result')).to_contain_text('tabeli')
+    expect(q('#result')).to_contain_text('Tabelle')
     q('#close').click()
     q('#commit').click()
     expect(q('#batch')).to_be_hidden()
@@ -396,12 +363,12 @@ with sync_playwright() as pw:
     expect(q('#body')).to_have_value('Notatka')
     q('#body').fill('Notatka 2')
     q('#save-note').click()
-    expect(q('#note-result')).to_contain_text('Zapisano')
+    expect(q('#note-result')).to_contain_text('gespeichert')
     assert note == 'Notatka 2'
     q('[name=title]').fill('Change')
     sample['title'] = 'Someone else'
     q('#save').click()
-    expect(q('#result')).to_contain_text('Nie zapisano')
+    expect(q('#result')).to_contain_text('Nicht gespeichert')
     p.remove_listener('dialog',unexpected_dialog)
     p.once('dialog', lambda d: d.accept())
     q('#close').click()
@@ -411,11 +378,11 @@ with sync_playwright() as pw:
     sample['edit_version'] += 1
     checks.nth(3).check()
     q('#commit').click()
-    expect(q('#save-status')).to_contain_text('Nie zapisano')
+    expect(q('#save-status')).to_contain_text('Nicht gespeichert')
     expect(checks.nth(3)).to_be_checked()
-    expect(q('.row-error')).to_contain_text('Kliknij tytuł')
+    expect(q('.row-error')).to_contain_text('Klicke auf den Titel')
     q('.card').click()
-    expect(q('#versions')).to_contain_text('Tagi i klasy')
+    expect(q('#versions')).to_contain_text('Schlagwörter und Klassen')
     q('#use-current').click()
     q('#close').click()
     expect(q('#batch')).to_be_hidden()
@@ -439,7 +406,7 @@ with sync_playwright() as pw:
     q('#commit').click()
     expect(q('#refresh')).to_be_enabled()
     assert sample['visibility']=='published'
-    public_stat = q('#stats button').filter(has_text='Publiczne')
+    public_stat = q('#stats button').filter(has_text='Öffentlich')
     expect(public_stat.locator('b')).to_have_text('1')
     public_stat.click()
     expect(q('#by-visibility')).to_have_value('published')
@@ -456,12 +423,12 @@ with sync_playwright() as pw:
     # A stale public card can already contain our requested title. Keep all
     # unrelated concurrent edits and never send a redundant update.
     q('.card').click()
-    expect(q('#save')).to_have_text('Zapisz i opublikuj')
+    expect(q('#save')).to_have_text('Speichern und veröffentlichen')
     before = len(patches)
     sample.update(title='ANTON', steps='Neu', edit_version=sample['edit_version']+1)
     q('[name=title]').fill('ANTON')
     q('#save').click()
-    expect(q('#result')).to_contain_text('zapisany')
+    expect(q('#result')).to_contain_text('gespeichert')
     expect(q('[name=steps]')).to_have_value('Neu')
     assert len(patches) == before
     sample.update(description='Externer Text', edit_version=sample['edit_version']+1)
@@ -483,12 +450,12 @@ with sync_playwright() as pw:
     expect(q('[name=materials]')).to_have_value('Papier')
     assert len(patches)==before
     q('#save').click()
-    expect(q('#result')).to_contain_text('zapisany')
+    expect(q('#result')).to_contain_text('gespeichert')
     assert patches[-1]==(uid,dict(materials='Papier'))
     assert sample['description']=='Externer Text' and sample['visibility']=='published'
     q('#close').click()
     visibility.select_option('archived')
-    expect(q('#batch-impact')).to_contain_text('Do wycofania: 1')
+    expect(q('#batch-impact')).to_contain_text('Aus dem Katalog entfernen: 1')
     assert sample['visibility']=='published'
     q('#commit').click()
     expect(q('#refresh')).to_be_enabled()
@@ -508,12 +475,11 @@ with sync_playwright() as pw:
     before = len(patches)
     for i in [0,1]:
         visibility.nth(i).select_option('published')
-    q('#cards [data-field=readiness]').last.select_option('idea')
-    expect(q('#batch-count')).to_have_text('Zmienione projekty: 2')
-    expect(q('#batch-impact')).to_contain_text('Do publikacji: 2')
+    expect(q('#batch-count')).to_have_text('Geänderte Projekte: 2')
+    expect(q('#batch-impact')).to_contain_text('Zur Veröffentlichung: 2')
     q('#search').fill('WL-002')
     expect(q('#cards tr')).to_have_count(1)
-    expect(q('#batch-impact')).to_contain_text('Poza widokiem: 1')
+    expect(q('#batch-impact')).to_contain_text('Ausgeblendet: 1')
     q('#review').click()
     expect(q('#cards tr')).to_have_count(2)
     expect(q('#cards tr.changed')).to_have_count(2)
@@ -527,8 +493,8 @@ with sync_playwright() as pw:
     assert len(patches)==before and not unexpected_dialogs
     rejected.add(extra_id)
     q('#commit').click()
-    expect(q('#commit')).to_have_text('Ponów zapis')
-    expect(q('#batch-count')).to_have_text('Zmienione projekty: 1')
+    expect(q('#commit')).to_have_text('Erneut speichern')
+    expect(q('#batch-count')).to_have_text('Geänderte Projekte: 1')
     expect(q('#cards tr.failed')).to_have_count(1)
     assert sample['visibility']=='published' and extras[0]['visibility']=='draft'
     assert len(patches)==before+2
@@ -536,7 +502,7 @@ with sync_playwright() as pw:
     q('#commit').click()
     expect(q('#batch')).to_be_hidden()
     assert len(patches)==before+3
-    assert patches[-1] == (extra_id,dict(visibility='published',readiness='idea'))
+    assert patches[-1] == (extra_id,dict(visibility='published'))
     assert extras[0]['visibility']=='published' and not unexpected_dialogs
     expect(public_stat.locator('b')).to_have_text('2')
     if hosted:
