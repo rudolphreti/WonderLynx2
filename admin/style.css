@@ -121,6 +121,10 @@ dialog::backdrop{background:#0b253ba6}
 .dialog-title{position:sticky;top:0;padding:14px 22px;background:white;border-bottom:1px solid var(--line);z-index:1}
 #close{padding:8px 13px}
 #details,#private{padding:22px}
+#conflict{display:grid;gap:12px;padding:16px;margin-top:12px;background:#fff0ca;border-radius:14px;overflow-wrap:anywhere}
+#versions{display:grid;gap:6px;max-height:35dvh;overflow:auto;white-space:pre-wrap}
+#versions p{padding:10px;background:white;border-radius:8px}
+#conflict .row{flex-wrap:wrap}
 fieldset,#private{border:none;display:grid;gap:14px;min-width:0}
 fieldset{padding:0}
 #private{background:#eef6f2}

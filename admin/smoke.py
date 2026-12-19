@@ -30,6 +30,7 @@ sample = dict(id=uid, title='Testprojekt', description='Beschreibung', ref='WL-0
 tool_id = '11220000-1122-4123-a222-555555555555'
 tool = dict(id=tool_id,name='Karten',label='Karten öffnen',url='https://example.org/',status='active',revision=0)
 sample['app_ids'] = []
+sample['edit_version'] = 0
 
 def mock(route):
     global note, sample
@@ -89,7 +90,10 @@ def mock(route):
             patches.append((by_id,changes))
             if by_id in rejected:
                 return route.fulfill(status=403,json=dict(code='42501',message='denied'),headers=hdr)
-            if 'tags' in changes:
+            if 'edit_version' in record:
+                assert params.get('edit_version') == ['eq.' + str(record['edit_version'])]
+                record['edit_version'] += 1
+            elif 'tags' in changes:
                 literal = 'eq.{' + ','.join(json.dumps(t, ensure_ascii=False) for t in record['tags']) + '}'
                 if params.get('tags') != [literal]:
                     return route.fulfill(status=406,json=dict(code='PGRST116',message='conflict'),headers=hdr)
@@ -391,15 +395,26 @@ with sync_playwright() as pw:
     q('#close').click()
     p.on('dialog',unexpected_dialog)
     expect(checks.nth(1)).to_be_checked()
-    sample['tags'].append('Natur')
+    sample['tags'].remove('2. Klasse')
+    sample['edit_version'] += 1
     checks.nth(3).check()
     q('#commit').click()
     expect(q('#save-status')).to_contain_text('Nie zapisano')
     expect(checks.nth(3)).to_be_checked()
-    expect(q('.row-error')).to_contain_text('Cofnij ten wiersz')
-    q('.undo-row').click()
+    expect(q('.row-error')).to_contain_text('Kliknij tytuł')
+    q('.card').click()
+    expect(q('#versions')).to_contain_text('Tagi i klasy')
+    q('#use-current').click()
+    q('#close').click()
+    expect(q('#batch')).to_be_hidden()
     expect(checks.nth(3)).not_to_be_checked()
-    assert sample['tags'][-1] == 'Natur'
+    assert '2. Klasse' not in sample['tags']
+    checks.nth(1).check()
+    sample['tags'].append('Natur')
+    sample['edit_version'] += 1
+    q('#commit').click()
+    expect(q('#batch')).to_be_hidden()
+    assert 'Natur' in sample['tags'] and '2. Klasse' in sample['tags']
     q('#refresh').click()
     expect(q('#refresh')).to_be_enabled()
     if hosted:
@@ -424,6 +439,40 @@ with sync_playwright() as pw:
         expect(public.locator('body')).not_to_contain_text('Notatka')
         expect(public.locator('.resources a')).to_have_attribute('href','https://example.org/karte')
         expect(public.locator('.resources a')).to_have_attribute('rel','noopener noreferrer')
+    # A stale public card can already contain our requested title. Keep all
+    # unrelated concurrent edits and never send a redundant update.
+    q('.card').click()
+    expect(q('#save')).to_have_text('Zapisz i opublikuj')
+    before = len(patches)
+    sample.update(title='ANTON', steps='Neu', edit_version=sample['edit_version']+1)
+    q('[name=title]').fill('ANTON')
+    q('#save').click()
+    expect(q('#result')).to_contain_text('zapisany')
+    expect(q('[name=steps]')).to_have_value('Neu')
+    assert len(patches) == before
+    sample.update(description='Externer Text', edit_version=sample['edit_version']+1)
+    q('[name=description]').fill('Mein Text')
+    q('[name=materials]').fill('Papier')
+    q('#body').fill('Niezapisana notatka')
+    q('#save').click()
+    expect(q('#versions')).to_contain_text('Externer Text')
+    expect(q('#versions')).to_contain_text('Mein Text')
+    assert len(patches) == before
+    q('#use-current').click()
+    expect(q('[name=description]')).to_have_value('Externer Text')
+    expect(q('[name=materials]')).to_have_value('Papier')
+    expect(q('#body')).to_have_value('Niezapisana notatka')
+    q('#body').fill('Notatka 2')
+    sample.update(materials='Holz', edit_version=sample['edit_version']+1)
+    q('#save').click()
+    q('#keep-local').click()
+    expect(q('[name=materials]')).to_have_value('Papier')
+    assert len(patches)==before
+    q('#save').click()
+    expect(q('#result')).to_contain_text('zapisany')
+    assert patches[-1]==(uid,dict(materials='Papier'))
+    assert sample['description']=='Externer Text' and sample['visibility']=='published'
+    q('#close').click()
     visibility.select_option('archived')
     expect(q('#batch-impact')).to_contain_text('Do wycofania: 1')
     assert sample['visibility']=='published'

@@ -16,7 +16,9 @@ Dolny pasek pokazuje liczbę zmienionych projektów oraz planowane publikacje i 
 
 Tytuł i miniatura otwierają formularz. Jeśli zmienisz status lub klasy istniejącego projektu albo otworzysz projekt z oczekującymi poprawkami, wybierz **Zastosuj w tabeli**, a następnie zatwierdź zmiany na pasku. Sam opis bez zmian w tabeli, nowe projekty i prywatne notatki mają osobne przyciski zapisu.
 
-Klasy można łączyć dowolnie. Brak zaznaczeń oznacza, że klas jeszcze nie ustalono. Panel przechowuje wybór jako zarezerwowane tagi od `1. Klasse` do `4. Klasse` w kolumnie `tags`. Pozostałe tagi są edytowane osobno. Katalog pokazuje klasy na kartach i pozwala je filtrować. Zmiana klas lub tagów sprawdza poprzedni stan tablicy, aby nie nadpisać równoległej edycji. Po konflikcie cofnij poprawki w oznaczonym wierszu. Odśwież tabelę po zakończeniu pozostałych zmian.
+Klasy można łączyć dowolnie. Brak zaznaczeń oznacza, że klas jeszcze nie ustalono. Panel przechowuje wybór jako zarezerwowane tagi od `1. Klasse` do `4. Klasse` w kolumnie `tags`. Pozostałe tagi są edytowane osobno. Katalog pokazuje klasy na kartach i pozwala je filtrować. Zmiana klas lub tagów sprawdza poprzedni stan tablicy, aby nie nadpisać równoległej edycji. Jeśli w czasie edycji zmieni się inne pole, panel zachowa obie poprawki. Gdy w bazie jest już taki sam tekst, nie trzeba zapisywać go ponownie.
+
+Jeśli to samo pole ma dwie różne wersje, porównaj je w formularzu. W tabeli kliknij tytuł oznaczonego projektu. Wybierz **Zachowaj moje poprawki** albo **Użyj wersji z bazy**, sprawdź wynik i zapisz formularz lub zatwierdź zmiany w tabeli. Jeżeli w trakcie publikowania zmieniła się treść, przejrzyj kartę i ponownie ustaw widoczność **Publiczny**.
 
 ## Wersja lokalna
 
@@ -71,3 +73,7 @@ Po zalogowaniu otwórz **Materiały z Drive** nad tabelą lub w formularzu proje
 **Zmień przypisanie** przenosi materiał do innego projektu albo do działu organizacyjnego. Zapis działa od razu, niezależnie od zatwierdzania zmian w tabeli. Przy konflikcie zamknij okno i otwórz je ponownie, żeby pobrać aktualne dane. Opublikowanie aktywności nie ujawnia źródeł. Panel pobiera indeks dopiero po otwarciu okna. Nie synchronizuje nowych plików automatycznie.
 
 Do pierwszego uruchomienia służy kompletny prywatny plik SQL 04 z indeksami i szkicami. Uruchom go w SQL Editor projektu WonderLynx2. Plik w repozytorium `supabase/04-resources.sql` zawiera sam schemat i politykę dostępu. Nie umieszczaj prywatnego importu w Git ani w katalogu strony. Panel wymaga roli administratora z tabeli wl_admins. Materiały nie są dowodem przeprowadzenia zajęć i nie zmieniają statusu prób.
+
+## Krok 05 · ochrona równoczesnych zmian
+
+Skrypt `supabase/05-activity-version.sql` dodaje do kart numer wersji zwiększany w bazie przy każdej aktualizacji. Panel sprawdza wersję w chwili zapisu. Gdy wykryje równoczesny zapis, ponownie porównuje pola przed drugą próbą. Treści opisów nie trafiają do adresu zapytania. W instalacjach sprzed kroku 05 poprzednie zabezpieczenia statusów, aplikacji i tagów nadal działają.

@@ -158,6 +158,15 @@
       <div class="row actions"><button class="primary" id="save">Zapisz projekt</button><button type="button" id="cancel">Anuluj</button></div>
       <p id="result" role="status"></p>
     </fieldset>
+    <section id="conflict" hidden aria-labelledby="conflict-title">
+      <h3 id="conflict-title">Karta zmieniła się w bazie</h3>
+      <div id="versions"></div>
+      <p>Wybór dotyczy tylko pokazanych różnic. Pozostałe poprawki zostaną zachowane. Sprawdź widoczność przed zapisem.</p>
+      <div class="row">
+        <button type="button" id="keep-local">Zachowaj moje poprawki</button>
+        <button type="button" id="use-current">Użyj wersji z bazy</button>
+      </div>
+    </section>
   </form>
   <form id="private" hidden>
     <button type="button" id="sources-card">Materiały z Drive dla tego projektu</button>
