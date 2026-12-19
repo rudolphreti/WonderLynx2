@@ -147,7 +147,8 @@ function makeRow(a) {
     const select = element('select');
     select.dataset.field = key;
     for (const [value,text] of Object.entries(states[key])) select.add(new Option(text,value));
-    select.onchange = () => stage(a, { [key]: select.value });
+    select.onchange = () => stage(a, key === 'trial_status' && select.value === 'tried'
+      ? {trial_status:'tried', readiness:'ready'} : {[key]:select.value});
     label.append(element('span',caption,'mobile-label'), select);
     cell.append(label);
     row.append(cell);
@@ -583,7 +584,12 @@ function updateSaveLabel() {
   $('#save').textContent = useBatch(values) ? 'Zastosuj w tabeli' :
     values.visibility === 'published' ? 'Zapisz i opublikuj' : 'Zapisz projekt';
 }
-$('#details').oninput = updateSaveLabel;
+$('#details').oninput = event => {
+  if (event.target === fields.trial_status && fields.trial_status.value === 'tried') {
+    fields.readiness.value = 'ready';
+  }
+  updateSaveLabel();
+};
 
 $('#details').onsubmit = async event => {
   event.preventDefault();
@@ -670,7 +676,11 @@ documentsPanel({
     'WL-128':['SpaceEngine'], 'WL-129':['SkyView']
   }[a.ref]})),
   markTried: selection => {
-    for (const entry of selection) stage(entry.source, {trial_status:'tried'});
+    for (const entry of selection) {
+      const changes = {trial_status:'tried', readiness:'ready'};
+      if (entry.addGrades?.length) changes.tags = [...entry.tags, ...entry.addGrades];
+      stage(entry.source, changes);
+    }
     reviewing = true;
     render();
     $('#projects').scrollIntoView({block:'start'});

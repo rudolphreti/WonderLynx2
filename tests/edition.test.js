@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { apps, examples } from '../admin/edition.mjs';
-import { matchMentions } from '../admin/documents.js';
+import { matchMentions, readTrials } from '../admin/documents.js';
 import { publishedActivities, webAddress } from '../supabase.js';
 import { prepare, resolveId, results } from '../catalog.js';
 
@@ -41,6 +41,23 @@ test('documents yield review suggestions only, on full names, old names and whol
   }
   assert.deepEqual(matchMentions('Antonina plant WL-0050.',list),[]);
   assert.equal(list[0].trial_status,'unknown');
+});
+
+test('reviewed trials require both identifiers and only fill empty grades', () => {
+  const first = one('WL-004'), second = one('WL-005');
+  const items = [first, {...second,tags:['Experiment','1. Klasse'],trial_status:'not_tried'}];
+  const header = 'WonderLynx-Trials-v1\tid\tklasy\tpotwierdzenie';
+  const line = 'WL-004\t' + first.id + '\t234\tWycieczka';
+  const report = [header,line,'WL-005\t'+second.id+'\t34\tTest','WL-006\t'+first.id+'\t4\tTest'].join('\r\n');
+  const {matches,missing} = readTrials(report,[...items,one('WL-006')]);
+  assert.deepEqual(missing,['WL-006']);
+  assert.deepEqual(matches[0].item.addGrades,['2. Klasse','3. Klasse','4. Klasse']);
+  assert.deepEqual(matches[1].item.addGrades,[]);
+  assert.ok(matches[1].conflict);
+  assert.equal(first.trial_status,'unknown');
+  for (const bad of [line,report+'\n'+line,report.replace('234\t','55\t'),report.replace('234\t','34\tpublished\t')]) {
+    assert.throws(()=>readTrials(bad,items));
+  }
 });
 
 test('the public reader filters unsafe, unrelated and unapproved apps and respects card order', async t => {

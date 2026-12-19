@@ -151,8 +151,8 @@ with sync_playwright() as pw:
         assert q('.card').count() >= 17
         q('.card').first.click()
         assert p.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth")
-        q('[name=readiness]').select_option('ready')
         q('[name=trial_status]').select_option('tried')
+        expect(q('[name=readiness]')).to_have_value('ready')
         q('#save').click()
         expect(q('#result')).to_contain_text('tabeli')
         q('#body').fill('Notatka')
@@ -225,9 +225,23 @@ with sync_playwright() as pw:
     q('#mentions input').check()
     q('#confirm-trials').click()
     expect(q('#cards [data-field=trial_status]')).to_have_value('tried')
+    expect(q('#cards [data-field=readiness]')).to_have_value('ready')
     expect(q('#cards [data-field=visibility]')).to_have_value('draft')
     assert not patches
     q('#discard').click()
+    q('#documents').click()
+    report = f'WonderLynx-Trials-v1\tid\tklasy\tpotwierdzenie\nWL-001\t{uid}\t34\tTestowy wpis'
+    q('#trial-file').set_input_files(dict(name='test.tsv',mimeType='text/tab-separated-values',buffer=report.encode()))
+    expect(q('#mentions input')).to_be_checked()
+    expect(q('#mentions')).to_contain_text('Testowy wpis')
+    q('#confirm-trials').click()
+    expect(q('#cards [data-field=readiness]')).to_have_value('ready')
+    expect(q('#cards [data-field=trial_status]')).to_have_value('tried')
+    expect(q('#cards [data-field=visibility]')).to_have_value('draft')
+    expect(q('#cards input:checked')).to_have_count(2)
+    assert not patches
+    q('#discard').click()
+    expect(q('#cards input:checked')).to_have_count(0)
     q('#apps').click()
     q('#app-rows button').first.click()
     assert q('#library').evaluate('el => el.scrollWidth <= el.clientWidth')
@@ -289,8 +303,8 @@ with sync_playwright() as pw:
     assert note == 'Notatka'
     assert sample['description'] == 'Beschreibung 2' and sample['tags'] == ['Physik', 'Experiment']
     q('#close').click()
-    q('#cards [data-field=readiness]').select_option('ready')
     q('#cards [data-field=trial_status]').select_option('tried')
+    expect(q('#cards [data-field=readiness]')).to_have_value('ready')
     checks = q('#cards input[type=checkbox]')
     checks.nth(0).check()
     checks.nth(2).check()

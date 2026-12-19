@@ -75,17 +75,19 @@
 <dialog id="documentation" aria-labelledby="doc-title">
   <div class="row dialog-title"><h2 id="doc-title">Dokumentacja z Drive</h2><button class="exit" aria-label="Zamknij dokumentację">✕</button></div>
   <div class="panel">
-    <p>Wskaż folder dokumentacji pedagogicznej na Dysku Google na komputerze lub wybierz pliki. Ich treść pozostaje w przeglądarce do końca analizy.</p>
+    <label>Raport prób WonderLynx (.tsv)<input type="file" id="trial-file" accept=".tsv"></label>
+    <small>Raport zaznacza potwierdzone zajęcia i proponuje klasy tylko tam, gdzie ich brakuje. Pliki i uzasadnienia pozostają w przeglądarce.</small>
+    <p><strong>Lub wyszukaj wzmianki w dokumentach</strong></p>
     <div class="file-options">
       <label>Folder na komputerze<input type="file" webkitdirectory multiple></label>
       <label>Pojedyncze pliki<input type="file" accept=".pdf,.docx,.odt,.xlsx,.txt,.csv,.tsv,.md" multiple></label>
     </div>
     <small>DOCX, ODT, XLSX, TXT, CSV, TSV, MD i PDF z tekstem (do 150 stron). Maksymalnie 250 plików po 8 MiB, razem 64 MiB. Dokumenty Google (.gdoc) pobierz jako DOCX. Skany wymagają rozpoznania tekstu.</small>
-    <p><strong>Zaznacz tylko potwierdzone zajęcia.</strong> Szukamy numerów WL i nazw. Wzmianka może też oznaczać plan. Sprawdź treść wskazanego pliku.</p>
+    <p>Zaznacz tylko potwierdzone zajęcia. Wzmianka w dokumencie może też oznaczać plan.</p>
     <p id="doc-result" role="status"></p>
     <div id="mentions"></div>
-    <small>Zmieni się tylko „Próba z grupą”. Gotowość i publikację wybierzesz w tabeli przed zatwierdzeniem.</small>
-    <button id="confirm-trials" class="primary" disabled>Oznacz w tabeli jako wypróbowane</button>
+    <small>Wybrane projekty otrzymają statusy „Wypróbowany” i „Gotowy”. Widoczność pozostanie bez zmian. Zapiszesz zmiany po sprawdzeniu tabeli.</small>
+    <button id="confirm-trials" class="primary" disabled>Przenieś do tabeli</button>
   </div>
 </dialog>
 <dialog id="library" aria-labelledby="library-title">
