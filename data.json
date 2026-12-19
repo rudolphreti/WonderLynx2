@@ -38,7 +38,8 @@
         "Chemie",
         "Physik",
         "Biologie",
-        "Forschung"
+        "Forschung",
+        "Experiment"
       ],
       "images": [
         "WL-119.webp"
@@ -98,7 +99,7 @@
       "tags": [
         "Elektronik",
         "Logisches Denken",
-        "Experimente",
+        "Experiment",
         "Forschung"
       ],
       "images": [
@@ -159,7 +160,7 @@
         "Kunst",
         "Kreativität",
         "Selbstausdruck",
-        "Experimente"
+        "Experiment"
       ],
       "images": [
         "WL-078.webp"
@@ -356,7 +357,7 @@
         "Musik",
         "Kreativität",
         "Digitales Lernen",
-        "Experimente"
+        "Experiment"
       ],
       "images": [
         "WL-073.webp"
@@ -656,7 +657,7 @@
         "Kunst",
         "Mathematik",
         "Logisches Denken",
-        "Experimente",
+        "Experiment",
         "Selbstausdruck",
         "Digitales Lernen",
         "Interdisziplinär"
@@ -697,7 +698,7 @@
         "Natur",
         "Kochen",
         "Forschung",
-        "Experimente"
+        "Experiment"
       ],
       "images": [
         "WL-115.webp"
@@ -1056,6 +1057,1068 @@
       ],
       "images": [
         "WL-057.webp"
+      ]
+    },
+    {
+      "ref": "WL-001",
+      "id": "f5e007ac-678c-56e7-892a-27a850fce645",
+      "legacyIds": [],
+      "title": "3D-Zeichnen ohne Drucker",
+      "description": "Nach kurzen Übungen mit Würfel, Treppe und Schatten entwickelt jedes Kind einen eigenen Gegenstand oder Drachenkopf mit räumlicher Wirkung.",
+      "tags": [
+        "Kunst",
+        "Kreativität",
+        "Räumliches Denken"
+      ],
+      "images": [
+        "WL-001.webp"
+      ]
+    },
+    {
+      "ref": "WL-004",
+      "id": "f15d68a8-cad5-5e59-b5a3-0a2049f6755d",
+      "legacyIds": [],
+      "title": "Ankeruhr entdecken: Figuren, Musik und Ausflug",
+      "description": "Die Kinder ordnen Figuren der Wiener Ankeruhr passenden Melodien zu, lösen ein Quiz und beobachten beim Ausflug zum Hohen Markt das Figurenspiel.",
+      "tags": [
+        "Musik",
+        "Geschichte",
+        "Ausflug"
+      ],
+      "images": [
+        "WL-004.webp"
+      ]
+    },
+    {
+      "ref": "WL-005",
+      "id": "be51f49c-5f2e-56b7-b5ba-73874632dd6a",
+      "legacyIds": [],
+      "title": "ANTON-Lernfenster",
+      "description": "Kinder wählen eine vereinbarte Übung oder ein fachliches Thema. Nach einer begrenzten Bildschirmzeit erklären sie einem Partner einen Lösungsweg oder notieren eine Frage.",
+      "tags": [
+        "Digitales Lernen",
+        "Selbständigkeit"
+      ],
+      "images": [
+        "WL-005.webp"
+      ]
+    },
+    {
+      "ref": "WL-006",
+      "id": "34ab80ce-f9b1-565c-8ed4-4b0a2e2305e3",
+      "legacyIds": [],
+      "title": "Astronomie-Apps: Himmel heute",
+      "description": "Die Gruppe stellt Datum und Ort ein, findet Mond, Planeten oder ein Sternbild und erstellt eine Beobachtungskarte für den Abend.",
+      "tags": [
+        "Astronomie",
+        "Digitales Lernen",
+        "Forschung"
+      ],
+      "images": [
+        "WL-006.webp"
+      ]
+    },
+    {
+      "ref": "WL-008",
+      "id": "4a4ccbf8-12e4-5f42-9ca7-63c06f745f23",
+      "legacyIds": [],
+      "title": "Ballrollen im Sitzen",
+      "description": "Die Kinder sitzen mit Abstand und rollen sich einen Ball am Boden zu. In begrenzten Bewegungsräumen gelten ein Wurfverbot und klare Aufsichtsregeln.",
+      "tags": [
+        "Bewegung",
+        "Spiel",
+        "Teamarbeit"
+      ],
+      "images": [
+        "WL-008.webp"
+      ]
+    },
+    {
+      "ref": "WL-009",
+      "id": "96168e29-fce3-5d22-a26f-5cd4701189c1",
+      "legacyIds": [],
+      "title": "Basketball",
+      "description": "Auf dem Sportplatz oder im Hof Zielwürfe, Passen und kleine Basketballspiele mit vereinbarten Fair-Play-Regeln anbieten.",
+      "tags": [
+        "Bewegung",
+        "Spiel",
+        "Teamarbeit"
+      ],
+      "images": [
+        "WL-009.webp"
+      ]
+    },
+    {
+      "ref": "WL-010",
+      "id": "9c9a5ac1-59cb-5349-b5f6-4bcda99585e2",
+      "legacyIds": [],
+      "title": "Becherpyramiden und Becherbau",
+      "description": "Mit Bechern Pyramiden und andere Bauwerke stapeln, verschiedene Anordnungen erproben und die Stabilität vergleichen.",
+      "tags": [
+        "Räumliches Denken",
+        "Experiment",
+        "Physik"
+      ],
+      "images": [
+        "WL-010.webp"
+      ]
+    },
+    {
+      "ref": "WL-011",
+      "id": "df4418d6-d2a3-53eb-a68e-c1ceb1ba77a6",
+      "legacyIds": [],
+      "title": "Bechersuche",
+      "description": "Becher in einem vereinbarten Spielbereich suchen und dabei aufmerksam beobachten sowie Spielregeln und Grenzen einhalten.",
+      "tags": [
+        "Spiel",
+        "Konzentration",
+        "Orientierung"
+      ],
+      "images": [
+        "WL-011.webp"
+      ]
+    },
+    {
+      "ref": "WL-013",
+      "id": "e5ed51f6-c4dc-549a-9fa2-7268e8e61c1e",
+      "legacyIds": [],
+      "title": "Bibliotheksbesuch und Bücher entdecken",
+      "description": "Bücher in der Bibliothek auswählen und kennenlernen; den Titel sowie den Namen des Verfassers benennen und die Bibliotheksregeln beachten.",
+      "tags": [
+        "Lesen",
+        "Sprache",
+        "Ausflug"
+      ],
+      "images": [
+        "WL-013.webp"
+      ]
+    },
+    {
+      "ref": "WL-015",
+      "id": "6e4306f2-0669-50c3-9634-34a599b4d55a",
+      "legacyIds": [],
+      "title": "Bogenschießen als betreutes Spezialangebot",
+      "description": "Ein qualifizierter Leiter erklärt Stand, Griff, Schusslinie und Kommandos. Geschossen wird ausschließlich einzeln oder in klar geregelten Reihen; Pfeile werden erst auf gemeinsames Signal geholt.",
+      "tags": [
+        "Bewegung",
+        "Konzentration",
+        "Respekt"
+      ],
+      "images": [
+        "WL-015.webp"
+      ]
+    },
+    {
+      "ref": "WL-016",
+      "id": "0f5ce174-1b87-5126-ab68-2be5613778bc",
+      "legacyIds": [],
+      "title": "Bücher-Suchspiel",
+      "description": "Kinder gestalten laminierte Bild- und Textkarten zu Büchern. Ein Kind liest einen Hinweis vor, die anderen suchen das passende Bild.",
+      "tags": [
+        "Lesen",
+        "Spiel",
+        "Sprache"
+      ],
+      "images": [
+        "WL-016.webp"
+      ]
+    },
+    {
+      "ref": "WL-017",
+      "id": "5155bc8f-283e-5ee1-b3d5-9c3e51c4cebc",
+      "legacyIds": [],
+      "title": "Bügelperlenmotive gestalten",
+      "description": "Kinder legen eigene oder vorgegebene Motive auf Steckplatten. Das Bügeln übernimmt eine erwachsene Person.",
+      "tags": [
+        "Basteln",
+        "Feinmotorik",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-017.webp"
+      ]
+    },
+    {
+      "ref": "WL-019",
+      "id": "a12da031-93b4-5488-90fe-b4f20e3c9c9a",
+      "legacyIds": [],
+      "title": "Drachenmission: Flug, Wind und Konstruktion",
+      "description": "Teams bauen einen leichten Drachenboten, Fallschirm oder Ballonantrieb und lösen eine Mission: möglichst langsam sinken, eine Nachricht transportieren oder eine Linie überwinden.",
+      "tags": [
+        "Physik",
+        "Experiment",
+        "Teamarbeit",
+        "Basteln"
+      ],
+      "images": [
+        "WL-019.webp"
+      ]
+    },
+    {
+      "ref": "WL-023",
+      "id": "d9e8ff10-465a-56bc-a151-f635e2917e99",
+      "legacyIds": [],
+      "title": "Eisformen und Gefrieren",
+      "description": "Wasser in Handschuhe, Luftballons oder andere Formen füllen, färben und Figuren einlegen. Beobachten, ob und unter welchen Temperaturbedingungen das Wasser gefriert.",
+      "tags": [
+        "Experiment",
+        "Physik",
+        "Natur"
+      ],
+      "images": [
+        "WL-023.webp"
+      ]
+    },
+    {
+      "ref": "WL-026",
+      "id": "e8996643-4204-5abd-b7af-f787f520f242",
+      "legacyIds": [],
+      "title": "Fangspiele",
+      "description": "In einem abgegrenzten Bewegungsbereich kurze Fangspiele mit klaren Start-, Stopp- und Berührungsregeln durchführen.",
+      "tags": [
+        "Bewegung",
+        "Spiel",
+        "Respekt"
+      ],
+      "images": [
+        "WL-026.webp"
+      ]
+    },
+    {
+      "ref": "WL-027",
+      "id": "29f654c8-58aa-5141-b0a1-a187dd1399b1",
+      "legacyIds": [],
+      "title": "Faschingswerkstatt",
+      "description": "Kinder wählen zwischen Maskenatelier, Musikspiel und kleiner Szenenstation. Zum Schluss werden Ergebnisse in einem kurzen Rundgang gezeigt; Verkleidung und Auftritt bleiben freiwillig.",
+      "tags": [
+        "Kunst",
+        "Musik",
+        "Rollenspiel"
+      ],
+      "images": [
+        "WL-027.webp"
+      ]
+    },
+    {
+      "ref": "WL-028",
+      "id": "41d1c495-d5c2-5042-a1af-3da6909d7a05",
+      "legacyIds": [],
+      "title": "Frage der Woche",
+      "description": "Kinder sammeln Fragen. Eine Frage wird ausgelost, abgestimmt oder reihum gewählt.",
+      "tags": [
+        "Kommunikation",
+        "Forschung"
+      ],
+      "images": [
+        "WL-028.webp"
+      ]
+    },
+    {
+      "ref": "WL-030",
+      "id": "41a91647-c524-57b3-93e5-07ea184bc574",
+      "legacyIds": [],
+      "title": "Freies Tanzen",
+      "description": "Zu geeigneten Musikstücken eigene Bewegungen erfinden, Rhythmen aufnehmen und in einem klar begrenzten Bereich gemeinsam tanzen.",
+      "tags": [
+        "Bewegung",
+        "Musik",
+        "Rhythmus"
+      ],
+      "images": [
+        "WL-030.webp"
+      ]
+    },
+    {
+      "ref": "WL-031",
+      "id": "34573ff6-f8b7-5cc2-b028-984842dc44d2",
+      "legacyIds": [],
+      "title": "Freundlichkeitskurs",
+      "description": "Kurze Szenen zeigen eine Alltagssituation. Die Gruppe benennt beobachtbares Verhalten, probiert zwei Reaktionen aus und sammelt brauchbare Sätze.",
+      "tags": [
+        "Kommunikation",
+        "Respekt",
+        "Rollenspiel"
+      ],
+      "images": [
+        "WL-031.webp"
+      ]
+    },
+    {
+      "ref": "WL-032",
+      "id": "75dae19f-ceb0-5c13-b273-e10ec97dcfb4",
+      "legacyIds": [],
+      "title": "Fußball-Grundlagen und Fair Play",
+      "description": "Kurzes Aufwärmen, Ballführung und Passübungen führen zu kleinen Spielformen mit wenigen Spielern.",
+      "tags": [
+        "Bewegung",
+        "Teamarbeit",
+        "Respekt"
+      ],
+      "images": [
+        "WL-032.webp"
+      ]
+    },
+    {
+      "ref": "WL-033",
+      "id": "66319760-af5a-547c-ad50-8099d3b3a0ab",
+      "legacyIds": [],
+      "title": "Geheimbotschaften mit Cicla",
+      "description": "Ein kurzer Satz wird mit einer einfachen Verschiebung verschlüsselt. Partner entschlüsseln ihn, erklären das Muster und erstellen danach eine eigene harmlose Nachricht.",
+      "tags": [
+        "Sprache",
+        "Logisches Denken",
+        "Spiel"
+      ],
+      "images": [
+        "WL-033.webp"
+      ]
+    },
+    {
+      "ref": "WL-034",
+      "id": "712fb2c1-cc53-54b7-b293-ff9c0d7a09df",
+      "legacyIds": [],
+      "title": "Geldlabor: Sparen, Inflation und Risiko",
+      "description": "Ein Sortierlauf klärt Einnahme, Ausgabe, Vermögen und Schuld. Danach zeigt ein Warenkorb zwei Zeitpunkte und damit Kaufkraftverlust.",
+      "tags": [
+        "Finanzen",
+        "Mathematik"
+      ],
+      "images": [
+        "WL-034.webp"
+      ]
+    },
+    {
+      "ref": "WL-039",
+      "id": "cd35c135-ae97-502e-910d-180d33f4296f",
+      "legacyIds": [],
+      "title": "Goldmünzen-Sammelvorlagen und Gewichtseinheiten",
+      "description": "Sammelvorlagen zur Wiener-Philharmoniker-Münze besprechen und Gramm, Unze sowie Feinunze anhand konkreter Vergleichsgegenstände unterscheiden.",
+      "tags": [
+        "Finanzen",
+        "Mathematik"
+      ],
+      "images": [
+        "WL-039.webp"
+      ]
+    },
+    {
+      "ref": "WL-040",
+      "id": "6818e91c-aa8c-509f-b2f0-9418769ee90c",
+      "legacyIds": [],
+      "title": "Goldmünzen-Werkstatt Wiener Philharmoniker",
+      "description": "Die Gruppe betrachtet Vorder- und Rückseite der Wiener-Philharmoniker-Münze, benennt sichtbare Instrumente und hört kurze passende Musikbeispiele.",
+      "tags": [
+        "Musik",
+        "Finanzen",
+        "Kunst"
+      ],
+      "images": [
+        "WL-040.webp"
+      ]
+    },
+    {
+      "ref": "WL-041",
+      "id": "75dcf753-4b43-5101-b5e9-4fe6d9f1a59b",
+      "legacyIds": [],
+      "title": "Google Maps: Stadt-Detektive",
+      "description": "Kinder suchen neutrale öffentliche Orte, vergleichen Fußweg, Öffis und Luftlinie und beschreiben Abbiegepunkte.",
+      "tags": [
+        "Geografie",
+        "Orientierung",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-041.webp"
+      ]
+    },
+    {
+      "ref": "WL-043",
+      "id": "5f58c73f-2d56-5679-a309-13ea61763ddc",
+      "legacyIds": [],
+      "title": "Grüße in vielen Sprachen",
+      "description": "Die Gruppe sammelt Begrüßungen in verschiedenen Sprachen, ordnet sie auf einer Weltkarte ein und übt Aussprache und Schriftbild.",
+      "tags": [
+        "Sprache",
+        "Mehrsprachigkeit",
+        "Interkulturelles Lernen"
+      ],
+      "images": [
+        "WL-043.webp"
+      ]
+    },
+    {
+      "ref": "WL-044",
+      "id": "48910d00-1b3a-50e5-9a1b-5ad0e4422bc9",
+      "legacyIds": [],
+      "title": "Herzkreis und Lobpickerl",
+      "description": "Die Gruppe trifft sich im Herzkreis. Kurze freundliche Sätze werden vorgegeben und gemeinsam wiederholt.",
+      "tags": [
+        "Kommunikation",
+        "Respekt"
+      ],
+      "images": [
+        "WL-044.webp"
+      ]
+    },
+    {
+      "ref": "WL-048",
+      "id": "75457758-0617-5b1d-b607-a762f1700f75",
+      "legacyIds": [],
+      "title": "Keyboard und Klavier",
+      "description": "Kinder spielen einzelne Melodien, probieren Tonfolgen aus und üben nach ihrem Können; bei einem Instrument die Spielzeit fair aufteilen.",
+      "tags": [
+        "Musik",
+        "Feinmotorik"
+      ],
+      "images": [
+        "WL-048.webp"
+      ]
+    },
+    {
+      "ref": "WL-050",
+      "id": "58ba527a-3057-55be-9bb9-d43cf32faf65",
+      "legacyIds": [],
+      "title": "KI-Bilder und Ausmalbilder",
+      "description": "Die Gruppe beschreibt eine unpersönliche Figur, einen Ort oder ein Sachthema. Zwei Promptvarianten werden verglichen.",
+      "tags": [
+        "KI",
+        "Kunst",
+        "Digitales Lernen"
+      ],
+      "images": [
+        "WL-050.webp"
+      ]
+    },
+    {
+      "ref": "WL-051",
+      "id": "3487b8f8-247a-543e-b619-e027bafded4f",
+      "legacyIds": [],
+      "title": "KI-Fotospiel: Wer, wo, wann?",
+      "description": "Karten oder Würfel bestimmen Rolle, Ort, Zeit, Stil und Zusatzbedingung. Die Gruppe recherchiert zwei bis drei Fakten, formuliert den Prompt und prüft das Ergebnis auf Fehler, Klischees und historische Plausibilität.",
+      "tags": [
+        "KI",
+        "Geschichte",
+        "Kritisches Denken"
+      ],
+      "images": [
+        "WL-051.webp"
+      ]
+    },
+    {
+      "ref": "WL-052",
+      "id": "4e6728ea-26a4-5c6c-b463-58db52db64e6",
+      "legacyIds": [],
+      "title": "KI-Liedwerkstatt mit Suno",
+      "description": "Die Gruppe schreibt einen kurzen, unpersönlichen Text und legt Stil, Tempo, Instrumente und Form fest.",
+      "tags": [
+        "KI",
+        "Musik",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-052.webp"
+      ]
+    },
+    {
+      "ref": "WL-054",
+      "id": "25b2676c-3d7d-5f7b-9b83-2ecdd8931aed",
+      "legacyIds": [],
+      "title": "Kinoausflug",
+      "description": "Gemeinsam einen altersgerechten Film im Kino ansehen und die Regeln für den Weg und den Kinobesuch beachten.",
+      "tags": [
+        "Ausflug",
+        "Kunst",
+        "Orientierung"
+      ],
+      "images": [
+        "WL-054.webp"
+      ]
+    },
+    {
+      "ref": "WL-055",
+      "id": "69d18e54-f2dc-563b-99be-66953fc685f9",
+      "legacyIds": [],
+      "title": "Klassen-Memory mit memory-pdf",
+      "description": "Die Gruppe legt ein neutrales Thema fest, erstellt passende Bildpaare und setzt sie im Generator zu Druckbögen zusammen.",
+      "tags": [
+        "Spiel",
+        "Digitales Lernen",
+        "Konzentration"
+      ],
+      "images": [
+        "WL-055.webp"
+      ]
+    },
+    {
+      "ref": "WL-056",
+      "id": "18c8e54c-98e2-55eb-a153-47e51dcc23af",
+      "legacyIds": [],
+      "title": "Klassenmaskottchen auf Reisen",
+      "description": "Ein Kind nimmt das Klassenmaskottchen für einen vereinbarten Zeitraum mit nach Hause. Auf einer einfachen Vorlage hält es mit Text, Zeichnung oder einem eingeklebten Sachbild fest, was das Maskottchen erlebt hat.",
+      "tags": [
+        "Selbstausdruck",
+        "Sprache",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-056.webp"
+      ]
+    },
+    {
+      "ref": "WL-058",
+      "id": "57a168ed-18e5-561e-aecb-49961e6cf8bc",
+      "legacyIds": [],
+      "title": "Knetmasse gestalten",
+      "description": "Am Tisch Figuren und Formen aus Knetmasse gestalten; die Masse bleibt am Arbeitsplatz, der anschließend gemeinsam gereinigt wird.",
+      "tags": [
+        "Kunst",
+        "Feinmotorik",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-058.webp"
+      ]
+    },
+    {
+      "ref": "WL-061",
+      "id": "8231dd52-46b2-5570-a498-62332aa4a401",
+      "legacyIds": [],
+      "title": "Lebensraum-Orchester aus Recyclingmaterial",
+      "description": "Teams bauen sichere Klangerzeuger für Schutz, Bewegung und Gefahr. Zu einem Tierlebensraum entstehen zwei kurze Partituren: günstig und belastend.",
+      "tags": [
+        "Musik",
+        "Upcycling",
+        "Natur",
+        "Teamarbeit"
+      ],
+      "images": [
+        "WL-061.webp"
+      ]
+    },
+    {
+      "ref": "WL-064",
+      "id": "817cce4e-119d-5495-9da7-86867c98c492",
+      "legacyIds": [],
+      "title": "Lied über die Körpersprache von Hund und Katze",
+      "description": "Aus Bildbeispielen werden Wörter wie Abstand, Ruhe, Blick und Rückzug gewonnen. Daraus baut die Gruppe einen einfachen Refrain auf einem Ton oder zwei Akkorden und begleitet ihn mit ruhigem und unruhigem Puls.",
+      "tags": [
+        "Musik",
+        "Biologie",
+        "Rhythmus"
+      ],
+      "images": [
+        "WL-064.webp"
+      ]
+    },
+    {
+      "ref": "WL-065",
+      "id": "dea83258-e435-56c5-977b-3ccfa3a39030",
+      "legacyIds": [],
+      "title": "Limonenversuch mit Luftballons",
+      "description": "Unter Aufsicht eine Mandarinenschale in Richtung eines aufgeblasenen Ballons drücken. Das austretende Öl schwächt den gespannten Latex, sodass der Ballon platzt; Abstand halten und auf das Knallgeräusch vorbereiten.",
+      "tags": [
+        "Experiment",
+        "Chemie",
+        "Natur"
+      ],
+      "images": [
+        "WL-065.webp"
+      ]
+    },
+    {
+      "ref": "WL-066",
+      "id": "bab14466-eccd-55a2-9808-06f5ea033cc6",
+      "legacyIds": [],
+      "title": "Matten-Bewegungsspiel „Schiffe auf Lava“",
+      "description": "Matten bilden sichere Inseln oder Schiffe. Die Kinder bewegen sich nur in vereinbarten Bereichen und achten aufeinander.",
+      "tags": [
+        "Bewegung",
+        "Spiel",
+        "Teamarbeit"
+      ],
+      "images": [
+        "WL-066.webp"
+      ]
+    },
+    {
+      "ref": "WL-069",
+      "id": "85df9a38-309c-53ed-8b12-b00630e53d95",
+      "legacyIds": [],
+      "title": "Merkball",
+      "description": "Ein Ballspiel mit klar vereinbarten Regeln und weichen Bällen durchführen; Spielfeld und Laufwege sicher abgrenzen.",
+      "tags": [
+        "Bewegung",
+        "Spiel",
+        "Konzentration"
+      ],
+      "images": [
+        "WL-069.webp"
+      ]
+    },
+    {
+      "ref": "WL-070",
+      "id": "efedc860-e7c6-524e-9a6b-292ec216242f",
+      "legacyIds": [],
+      "title": "Mobile Experimentekiste",
+      "description": "Ein Versuch wird klar begrenzt aufgebaut, etwa Papierbrücke, Magnettest oder statische Papierfigur.",
+      "tags": [
+        "Experiment",
+        "Forschung",
+        "Physik"
+      ],
+      "images": [
+        "WL-070.webp"
+      ]
+    },
+    {
+      "ref": "WL-071",
+      "id": "abf3a297-62eb-509b-9115-1621d1ba93d1",
+      "legacyIds": [],
+      "title": "Motorikpark-Ausflug",
+      "description": "Nach einer gemeinsamen Regelrunde werden geeignete Stationen in überschaubaren Gruppen genutzt.",
+      "tags": [
+        "Bewegung",
+        "Ausflug",
+        "Körperbewusstsein"
+      ],
+      "images": [
+        "WL-071.webp"
+      ]
+    },
+    {
+      "ref": "WL-072",
+      "id": "06e5ff96-2ac0-5213-bae2-d8d44e01d364",
+      "legacyIds": [],
+      "title": "Musicbox und Wunschlieder",
+      "description": "Kinder schlagen Lieder vor. Der Pädagoge prüft Inhalt und Eignung, danach wird ausgelost oder abgestimmt.",
+      "tags": [
+        "Musik",
+        "Kommunikation"
+      ],
+      "images": [
+        "WL-072.webp"
+      ]
+    },
+    {
+      "ref": "WL-074",
+      "id": "99946441-db2c-5fa7-bd61-2814fee009f2",
+      "legacyIds": [],
+      "title": "Musik aus verschiedenen Ländern hören",
+      "description": "An Länderreferate und kulturelle Interessen der Kinder anknüpfen, ausgewählte Musik hören und auf Rhythmus, Klangfarbe und Dynamik achten.",
+      "tags": [
+        "Musik",
+        "Geografie",
+        "Interkulturelles Lernen"
+      ],
+      "images": [
+        "WL-074.webp"
+      ]
+    },
+    {
+      "ref": "WL-076",
+      "id": "4896db56-cdd4-50dc-a8ce-b0b84a33ea8c",
+      "legacyIds": [],
+      "title": "Musikstopp: Was braucht das Tier?",
+      "description": "Beim Musikstopp gehen Kinder zu einem Tierbild und ergänzen ein Wort oder Symbol zu seinen Bedürfnissen.",
+      "tags": [
+        "Musik",
+        "Bewegung",
+        "Biologie"
+      ],
+      "images": [
+        "WL-076.webp"
+      ]
+    },
+    {
+      "ref": "WL-079",
+      "id": "4e867ef5-7da5-5c6a-a4db-de7d9e8d8b3b",
+      "legacyIds": [],
+      "title": "Origami und Papierknaller",
+      "description": "Faltfiguren aus Papier herstellen und unterschiedliche Falttechniken erproben. Beim Papierknaller entsteht durch schnelles Bewegen ein akustischer Effekt; die Lautstärke vorher absprechen.",
+      "tags": [
+        "Basteln",
+        "Feinmotorik",
+        "Räumliches Denken"
+      ],
+      "images": [
+        "WL-079.webp"
+      ]
+    },
+    {
+      "ref": "WL-080",
+      "id": "1e84b300-c65b-58d6-adf6-24c40aa3ebbf",
+      "legacyIds": [],
+      "title": "Papierflieger bauen und testen",
+      "description": "Papierflieger falten und verschiedene Formen vergleichen; auf einer freien Flugbahn Flugweite und Flugverhalten beobachten.",
+      "tags": [
+        "Experiment",
+        "Physik",
+        "Basteln"
+      ],
+      "images": [
+        "WL-080.webp"
+      ]
+    },
+    {
+      "ref": "WL-081",
+      "id": "ef9984c6-c803-572e-ad9a-0fbb88bd7464",
+      "legacyIds": [],
+      "title": "Pentatonische Improvisation",
+      "description": "Auf den schwarzen Klangplatten bzw. schwarzen Tasten improvisieren und eigene kurze Melodien aus fünf Tönen entdecken.",
+      "tags": [
+        "Musik",
+        "Kreativität",
+        "Selbstausdruck"
+      ],
+      "images": [
+        "WL-081.webp"
+      ]
+    },
+    {
+      "ref": "WL-083",
+      "id": "8b842777-57dd-5627-8270-b772aa27ac8d",
+      "legacyIds": [],
+      "title": "Pupillen-Collage",
+      "description": "Kinder sammeln oder gestalten Pupillen und Augenformen und bauen daraus ein Tier, Porträt, Fantasiewesen oder gemeinsames Großbild.",
+      "tags": [
+        "Kunst",
+        "Kreativität",
+        "Basteln"
+      ],
+      "images": [
+        "WL-083.webp"
+      ]
+    },
+    {
+      "ref": "WL-084",
+      "id": "6c0b3ef6-700a-56a1-8e12-396efad8678e",
+      "legacyIds": [],
+      "title": "Rechenkönig und Bezirkenkönig",
+      "description": "Spielerische Rechenaufgaben und Fragen zu Wiener Bezirken in der Kleingruppe aufgreifen. Schwierigkeit an das Vorwissen der Kinder anpassen.",
+      "tags": [
+        "Mathematik",
+        "Geografie",
+        "Spiel"
+      ],
+      "images": [
+        "WL-084.webp"
+      ]
+    },
+    {
+      "ref": "WL-085",
+      "id": "e578824f-4932-5faf-8b97-3e7d159c2923",
+      "legacyIds": [],
+      "title": "Regenmacher bauen und spielen",
+      "description": "In die Rolle kommt ein vorbereitetes Hindernis, danach werden verschiedene kleine Füllmengen klanglich verglichen.",
+      "tags": [
+        "Musik",
+        "Experiment",
+        "Basteln"
+      ],
+      "images": [
+        "WL-085.webp"
+      ]
+    },
+    {
+      "ref": "WL-089",
+      "id": "987f137a-c625-51b3-a378-10d1e8b6ff16",
+      "legacyIds": [],
+      "title": "Riesenseifenblasen",
+      "description": "Nach einer Demonstration testen Kinder in festen Zonen langsame Zugbewegungen, Windrichtung und verschiedene Schlaufen.",
+      "tags": [
+        "Experiment",
+        "Physik",
+        "Bewegung"
+      ],
+      "images": [
+        "WL-089.webp"
+      ]
+    },
+    {
+      "ref": "WL-090",
+      "id": "f6c4e6ff-5dd8-5554-ac50-8efee8da3ca5",
+      "legacyIds": [],
+      "title": "Rollenspiel „Gruselige Monster“",
+      "description": "Eine gemeinsame Fantasieszene spielen und vorab Regeln, Gruppengröße und Wechsel der Rollen vereinbaren.",
+      "tags": [
+        "Rollenspiel",
+        "Spiel",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-090.webp"
+      ]
+    },
+    {
+      "ref": "WL-091",
+      "id": "b26a0e77-9b17-5118-b911-12cb5f74249e",
+      "legacyIds": [],
+      "title": "Rätsel- und Codekarten",
+      "description": "Kinder wählen eine Karte in drei Schwierigkeitsstufen, notieren oder erklären ihren Lösungsweg und tauschen anschließend mit einem Partner.",
+      "tags": [
+        "Logisches Denken",
+        "Spiel",
+        "Kommunikation"
+      ],
+      "images": [
+        "WL-091.webp"
+      ]
+    },
+    {
+      "ref": "WL-092",
+      "id": "4e991d9b-3373-566a-bafb-81d33771ba8c",
+      "legacyIds": [],
+      "title": "Saiteninstrumente aus Gummiringen und Schachteln bauen",
+      "description": "Gummiringe über Schachteln spannen, anzupfen und die entstehenden Klänge vergleichen.",
+      "tags": [
+        "Musik",
+        "Physik",
+        "Experiment",
+        "Basteln"
+      ],
+      "images": [
+        "WL-092.webp"
+      ]
+    },
+    {
+      "ref": "WL-094",
+      "id": "d46f1a24-22b5-5ea0-93ee-2dc885ff60f6",
+      "legacyIds": [],
+      "title": "Schatzinsel aus Recyclingmaterial",
+      "description": "Die Klasse entwirft eine Inselkarte mit Hafen, Schatzhöhle, Wegen und Gefahrenzonen. Teams bauen einzelne Bereiche aus Recyclingmaterial.",
+      "tags": [
+        "Upcycling",
+        "Teamarbeit",
+        "Räumliches Denken"
+      ],
+      "images": [
+        "WL-094.webp"
+      ]
+    },
+    {
+      "ref": "WL-095",
+      "id": "aef99c49-7a90-5654-a126-65fc80a30ee6",
+      "legacyIds": [],
+      "title": "Schatzsuche mit Edelmetall-Repliken",
+      "description": "Teams lösen Bild-, Sprach-, Rechen- oder Kartenhinweise und finden an jeder Station einen Teil des Schatzes.",
+      "tags": [
+        "Spiel",
+        "Teamarbeit",
+        "Orientierung",
+        "Mathematik"
+      ],
+      "images": [
+        "WL-095.webp"
+      ]
+    },
+    {
+      "ref": "WL-096",
+      "id": "55d51695-5474-5e1c-9ccf-488dd1517633",
+      "legacyIds": [],
+      "title": "Schneespiele im Freien",
+      "description": "Im Schnee mit geeigneter Kleidung in einem vereinbarten Bereich spielen, bauen und sich bewegen.",
+      "tags": [
+        "Bewegung",
+        "Natur",
+        "Spiel"
+      ],
+      "images": [
+        "WL-096.webp"
+      ]
+    },
+    {
+      "ref": "WL-097",
+      "id": "834505d3-2410-5667-b51e-0b096af86c61",
+      "legacyIds": [],
+      "title": "Schulpost in ein anderes Land",
+      "description": "Die Klasse lost zunächst ein Land aus. Der Pädagoge sucht dort eine geeignete Schule und klärt den Kontakt.",
+      "tags": [
+        "Sprache",
+        "Geografie",
+        "Interkulturelles Lernen"
+      ],
+      "images": [
+        "WL-097.webp"
+      ]
+    },
+    {
+      "ref": "WL-098",
+      "id": "ec291230-0890-5c5e-b61d-0ce5fe01adc2",
+      "legacyIds": [],
+      "title": "Scratch in 11 Schritten",
+      "description": "Die ersten sechs Schritte bilden eine gemeinsame Grundstrecke. Danach wählt jedes Paar eine eigene Figur, einen Hintergrund und Klang und erweitert das Projekt.",
+      "tags": [
+        "Programmieren",
+        "Digitales Lernen",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-098.webp"
+      ]
+    },
+    {
+      "ref": "WL-099",
+      "id": "14755047-24de-57ef-9988-227639f01932",
+      "legacyIds": [],
+      "title": "Scratch-Labyrinth",
+      "description": "Kinder zeichnen ein Labyrinth, programmieren die Steuerung und setzen Ziel und Hindernisse. Jede Version wird von einem anderen Paar getestet; Fehler und Verbesserungsvorschläge kommen ins Backlog.",
+      "tags": [
+        "Programmieren",
+        "Spiel",
+        "Teamarbeit"
+      ],
+      "images": [
+        "WL-099.webp"
+      ]
+    },
+    {
+      "ref": "WL-101",
+      "id": "37fe3875-1782-5b46-910e-7ec9ab04061f",
+      "legacyIds": [],
+      "title": "Sesseltanz",
+      "description": "Zu Musik um aufgestellte Sessel bewegen und beim Musikstopp nach vereinbarten Regeln reagieren; ausreichend Abstand und sichere Laufwege einhalten.",
+      "tags": [
+        "Bewegung",
+        "Musik",
+        "Spiel"
+      ],
+      "images": [
+        "WL-101.webp"
+      ]
+    },
+    {
+      "ref": "WL-104",
+      "id": "74981a53-9c56-5fb9-984a-1fbb3c4ab92b",
+      "legacyIds": [],
+      "title": "Stahlwolle und Batterie als Demonstration",
+      "description": "Die Kinder formulieren zuerst eine Vermutung und beobachten aus festgelegtem Abstand. Ausschließlich der Pädagoge stellt auf der feuerfesten Unterlage kurz den Kontakt her.",
+      "tags": [
+        "Experiment",
+        "Chemie",
+        "Forschung"
+      ],
+      "images": [
+        "WL-104.webp"
+      ]
+    },
+    {
+      "ref": "WL-107",
+      "id": "e348c156-ba55-50d6-9625-e2ae7f77c45e",
+      "legacyIds": [],
+      "title": "Thermodrucker entdecken",
+      "description": "Die Kleingruppe untersucht Papierrolle, Einzug und Druckbild. Kinder wählen oder gestalten ein kleines Symbol, ein Muster oder einen kurzen Text, drucken es aus und vergleichen Größe, Kontrast und Lesbarkeit.",
+      "tags": [
+        "Technik",
+        "Digitales Lernen",
+        "Analyse"
+      ],
+      "images": [
+        "WL-107.webp"
+      ]
+    },
+    {
+      "ref": "WL-109",
+      "id": "b5016b70-dd5c-5793-b63f-58da6b93ac3d",
+      "legacyIds": [],
+      "title": "Träume-Wortwolke mit Code-Einblick",
+      "description": "Kinder sammeln Wörter zum Thema Träumen, suchen Gemeinsamkeiten und erstellen daraus eine Wortwolke.",
+      "tags": [
+        "Sprache",
+        "Programmieren",
+        "Datenvisualisierung"
+      ],
+      "images": [
+        "WL-109.webp"
+      ]
+    },
+    {
+      "ref": "WL-110",
+      "id": "68858520-b846-57f1-8384-24c0ed62bb85",
+      "legacyIds": [],
+      "title": "Täuschungsdrache",
+      "description": "Eine optische Täuschung mit einem Drachen betrachten und den Standort verändern, um zu erkunden, weshalb sich die Blickrichtung scheinbar mitbewegt.",
+      "tags": [
+        "Experiment",
+        "Physik",
+        "Räumliches Denken"
+      ],
+      "images": [
+        "WL-110.webp"
+      ]
+    },
+    {
+      "ref": "WL-111",
+      "id": "7c9374e1-15ea-5679-8abf-ba3e67e063ea",
+      "legacyIds": [],
+      "title": "Unser Klassenalbum",
+      "description": "In regelmäßigen Abständen gibt es ein offenes Thema, etwa Ferien, Lieblingsort, Naturfund, Hobby oder etwas, das ein Kind der Klasse zeigen möchte.",
+      "tags": [
+        "Präsentation",
+        "Selbstausdruck",
+        "Kreativität"
+      ],
+      "images": [
+        "WL-111.webp"
+      ]
+    },
+    {
+      "ref": "WL-112",
+      "id": "91426dea-c356-52eb-9e48-0f55f005090c",
+      "legacyIds": [],
+      "title": "Unsere Klassenfirma",
+      "description": "Die Gruppe findet ein Problem, entwickelt Produkt oder Dienstleistung, befragt mögliche Nutzer, baut einen Prototyp, kalkuliert Kosten und Preis und plant Produktion und Präsentation.",
+      "tags": [
+        "Finanzen",
+        "Teamarbeit",
+        "Produktentwicklung"
+      ],
+      "images": [
+        "WL-112.webp"
+      ]
+    },
+    {
+      "ref": "WL-117",
+      "id": "5ada66f4-3a19-528c-8639-ab0ece3f2d9a",
+      "legacyIds": [],
+      "title": "Wasserlauf und Wassermühle",
+      "description": "Wasser mit Rinnen leiten, den Wasserfluss verändern und beobachten, wie er ein Wasserrad oder eine Mühle antreibt.",
+      "tags": [
+        "Experiment",
+        "Physik",
+        "Maschinenbau"
+      ],
+      "images": [
+        "WL-117.webp"
+      ]
+    },
+    {
+      "ref": "WL-122",
+      "id": "577e26d0-6928-5d39-9bed-997c3384fd3f",
+      "legacyIds": [],
+      "title": "Wunschmelodien am Glockenspiel",
+      "description": "Eine kurze, bekannte und geeignete Melodie wird in Buchstabennoten vorbereitet. Kinder spielen zunächst einzelne Motive, anschließend werden Töne auf mehrere Spieler verteilt und zu einer gemeinsamen Fassung zusammengesetzt.",
+      "tags": [
+        "Musik",
+        "Teamarbeit",
+        "Konzentration"
+      ],
+      "images": [
+        "WL-122.webp"
+      ]
+    },
+    {
+      "ref": "WL-123",
+      "id": "116cf9fd-8610-50cc-88f4-c94a9fa95f49",
+      "legacyIds": [],
+      "title": "Zeitkapsel der Klasse",
+      "description": "Jedes Kind gestaltet einen freiwilligen Beitrag: eine Zeichnung, einen Satz an das zukünftige Ich, eine Klassenbeobachtung oder eine Vorhersage.",
+      "tags": [
+        "Kreativität",
+        "Selbstausdruck",
+        "Sprache"
+      ],
+      "images": [
+        "WL-123.webp"
       ]
     }
   ]

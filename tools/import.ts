@@ -15,6 +15,9 @@ const identity = z.object({
 const content = z.object({
   description: label, materials: label, benefits: label, tags: z.array(label)
 });
+const publicCard = identity.extend({
+  ...content.shape, materials: label.optional(), benefits: label.optional()
+});
 const draft = identity.extend({
   summary: label, pilot: z.boolean(), legacyContent: content.nullable()
 });
@@ -38,7 +41,7 @@ export function compare(csv: string, registry: unknown, existing: unknown) {
     activities: z.array(draft).nonempty()
   }).parse(registry);
   const { activities: published } = z.object({
-    activities: z.array(identity.extend(content.shape))
+    activities: z.array(publicCard)
   }).parse(existing);
   const rows = z.array(csvRow).nonempty().parse(parse(csv, {
     bom: true, skip_empty_lines: true,
@@ -66,21 +69,26 @@ export function compare(csv: string, registry: unknown, existing: unknown) {
   }
   for (const a of published) {
     const d = registered.get(a.ref);
-    if (!d || d.id !== a.id || !d.legacyContent) {
+    if (!d || d.id !== a.id) {
       conflicts.push(a.ref + ': identity or content');
       continue;
     }
-    for (const field of ['title', 'materials', 'description', 'benefits'] as const) {
-      const expected = field === 'title' ? d.title : d.legacyContent[field];
-      if (clean(a[field]) !== clean(expected)) conflicts.push(a.ref + ': ' + field);
+    if (clean(a.title) !== clean(d.title)) conflicts.push(a.ref + ': title');
+    if (clean(a.description) !== clean(d.legacyContent?.description ?? d.summary)) {
+      conflicts.push(a.ref + ': description');
     }
-    for (const [field, values, expected] of [
-      ['tags', a.tags, d.legacyContent.tags],
-      ['legacyIds', a.legacyIds, d.legacyIds]
-    ] as const) {
-      if (JSON.stringify(values.toSorted()) !== JSON.stringify(expected.toSorted())) {
+    for (const field of ['materials', 'benefits'] as const) {
+      if (d.legacyContent && clean(a[field] ?? '') !== clean(d.legacyContent[field])) {
         conflicts.push(a.ref + ': ' + field);
       }
+    }
+    // Keep editorial additions while checking that no historical tag was lost.
+    const oldTags = d.legacyContent?.tags ?? [];
+    if (oldTags.some(tag => !a.tags.includes(tag === 'Experimente' ? 'Experiment' : tag))) {
+      conflicts.push(a.ref + ': tags');
+    }
+    if (JSON.stringify(a.legacyIds.toSorted()) !== JSON.stringify(d.legacyIds.toSorted())) {
+      conflicts.push(a.ref + ': legacyIds');
     }
   }
   // Explicit field allowlist for a local preview. Never copy source metadata or notes.
@@ -88,7 +96,8 @@ export function compare(csv: string, registry: unknown, existing: unknown) {
     const a = live.get(ref);
     return {
       id, ref, title, summary, pilot, legacyIds, tags: a?.tags ?? [],
-      description: a?.description, materials: a?.materials, benefits: a?.benefits,
+      description: a && clean(a.description) !== clean(summary) ? a.description : undefined,
+      materials: a?.materials, benefits: a?.benefits,
       images: [ref + '.webp']
     };
   });

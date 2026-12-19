@@ -12,7 +12,8 @@ export const topics = {
 export function normalize(value) {
   return value.normalize('NFC').toLocaleLowerCase('de-AT')
     .replaceAll('ä', 'ae').replaceAll('ü', 'ue').replaceAll('ö', 'oe')
-    .replaceAll('ß', 'ss').trim().replace(/\s+/g, ' ');
+    .replaceAll('ß', 'ss').trim().replace(/\s+/g, ' ')
+    .replace(/\bexperimente\b/g, 'experiment');
 }
 
 export function prepare(activity) {

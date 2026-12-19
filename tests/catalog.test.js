@@ -4,7 +4,30 @@ import { readFileSync } from 'node:fs';
 import { normalize, prepare, resolveId, results, topics } from '../catalog.js';
 import { compare } from '../tools/import.ts';
 
-const catalog = JSON.parse(readFileSync(new URL('../data.json', import.meta.url))).activities.map(prepare);
+const entries = JSON.parse(readFileSync(new URL('../data.json', import.meta.url))).activities;
+const catalog = entries.map(prepare);
+
+test('all 124 activities have unique identities and public fields only', () => {
+  assert.equal(entries.length, 124);
+  for (const field of ['ref', 'id', 'title']) {
+    assert.equal(new Set(entries.map(a => a[field])).size, 124);
+  }
+  const allowed = ['ref', 'id', 'title', 'description', 'legacyIds', 'tags', 'images', 'materials', 'benefits'];
+  for (const a of entries) {
+    assert.ok(Object.keys(a).every(key => allowed.includes(key)));
+    assert.ok(a.description.trim() && a.tags.length);
+  }
+});
+
+test('Experiment unifies old and new tags and both search spellings', () => {
+  const matches = results(catalog, { tags: ['Experiment'] });
+  assert.equal(matches.length, 18);
+  for (const ref of ['WL-119', 'WL-024', 'WL-070', 'WL-065', 'WL-117']) {
+    assert.ok(matches.some(a => a.ref === ref));
+  }
+  assert.ok(catalog.every(a => !a.tags.includes('Experimente')));
+  assert.deepEqual(results(catalog, { query: 'Experimente' }), results(catalog, { query: 'Experiment' }));
+});
 
 test('one distinct WebP illustration and one topic per reference', () => {
   const refs = Object.values(topics).flatMap(([, refs]) => refs);
@@ -29,7 +52,6 @@ test('one distinct WebP illustration and one topic per reference', () => {
 test('all 54 old links resolve, including both project aliases and the union of tags', () => {
   const aliases = catalog.flatMap(a => a.legacyIds);
   assert.equal(new Set(aliases).size, 54);
-  assert.equal(new Set(catalog.map(a => a.id)).size, 53);
   for (const a of catalog) {
     assert.equal(resolveId(catalog, a.id), a);
     for (const link of a.legacyIds) assert.equal(resolveId(catalog.toReversed(), link), a);
@@ -64,6 +86,16 @@ const registry = { language: 'de-AT', schemaVersion: 'staging-1', activities: [
   draft, { ...draft, title: 'Übung', summary: 'Drei', ref: 'WL-002', id: 'cff75aaa-9775-46c5-b1df-e89f96d70db7' }
 ] };
 const run = rows => compare(csv + rows, registry, { activities: [] });
+
+test('published short descriptions match without legacy content or duplicate text', () => {
+  const card = { ref: draft.ref, id: draft.id, legacyIds: [], title: 'Bücher',
+    description: 'Eins, zwei', tags: ['Lesen'] };
+  const { report, activities } = compare(csv + one + two, registry, { activities: [card] });
+  assert.deepEqual(report.conflicts, []);
+  assert.equal(report.matched, 1);
+  assert.equal(activities[0].description, undefined);
+  assert.deepEqual(activities[0].tags, card.tags);
+});
 
 test('CSV ordering, BOM, whitespace and Unicode differences do not affect identities', () => {
   const a = run(one + two);
