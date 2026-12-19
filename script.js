@@ -1,4 +1,4 @@
-import { gradesOf, normalize, prepare, resolveId, results, topics } from './catalog.js';
+import { classroomExercise, gradesOf, normalize, prepare, resolveId, results, topics } from './catalog.js';
 
 const $ = selector => document.querySelector(selector);
 const paths = {
@@ -108,6 +108,7 @@ function card(a) {
   };
   const caption = element('div', '', 'caption');
   caption.append(badge(a), element('h3', a.title));
+  if (classroomExercise(a)) caption.append(element('small','Mit Arbeitsblatt','sheet-label'));
   const grades = gradesOf(a.tags);
   if (grades.length) caption.append(element('p', grades.join(' · '), 'grade-line'));
   link.append(picture(a), caption);
@@ -223,6 +224,27 @@ function openCard(a) {
   display(a);
 }
 
+function worksheet(exercise) {
+  const box = element('section','','worksheet');
+  box.append(element('strong','Arbeitsblatt · WonderLynx'),element('h3',exercise.title),
+    element('p',exercise.materials));
+  const steps = element('ol');
+  for (const step of exercise.steps) steps.append(element('li',step));
+  box.append(steps,element('p',exercise.question,'question'));
+  const print = control('Arbeitsblatt drucken','pill primary', () => {
+    // Print outside the modal so long content is not clipped by its scroll container.
+    const copy = box.cloneNode(true);
+    copy.id = 'print-sheet';
+    copy.querySelector('button').remove();
+    document.querySelector('#print-sheet')?.remove();
+    document.body.append(copy);
+    window.addEventListener('afterprint', () => copy.remove(), {once:true});
+    window.print();
+  });
+  box.append(print);
+  return box;
+}
+
 function display(a) {
   const article = $('#detail article');
   const cover = control('', 'cover', () => {
@@ -243,6 +265,8 @@ function display(a) {
   ]) {
     if (value) content.append(element('h3', heading), element('p', value));
   }
+  const exercise = classroomExercise(a);
+  if (exercise) content.append(worksheet(exercise));
   const resources = element('div', '', 'resources');
   for (const app of a.apps ?? []) {
     const link = element('a');

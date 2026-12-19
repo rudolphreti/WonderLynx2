@@ -206,3 +206,16 @@ header .row{flex-wrap:wrap}
   #app-rows button,.chosen{flex-wrap:wrap}
   #app-rows .pill{font-size:.77rem}
 }
+
+#sources{width:min(900px,96%)}
+#source-close{margin-left:auto}
+.source-body{padding:18px;display:grid;gap:12px}
+.source-body .columns{display:grid;gap:10px}
+.source-body select{max-width:100%;text-overflow:ellipsis}
+.source-item{display:grid;gap:6px;border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}
+.source-item a{color:var(--green);font-weight:850;text-underline-offset:3px}
+.source-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.source-actions small{flex:1 1 200px}
+.source-actions select{flex:1 1 260px}
+.source-actions button{padding:6px 12px;font-size:.88rem}
+#sources-card{justify-self:start}

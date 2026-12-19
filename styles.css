@@ -271,3 +271,20 @@ dialog .heart { right: 60px }
 .resources a:hover { background:#004b46 }
 .related a { background:#e9f5ef; color:#00564e; font-weight:800 }
 .related a:hover { text-decoration:underline }
+
+.sheet-label,.worksheet strong { color:#00675e; font-weight:850; font-size:.88rem }
+.worksheet { margin:20px 0; padding:18px; border-radius:16px; background:#edf7f3; line-height:1.55 }
+.content .worksheet h3 { margin-top:5px }
+.worksheet ol { padding-left:1.4em }
+.worksheet li { margin:10px 0; font-weight:550 }
+.worksheet li::marker { color:#00675e; font-weight:900 }
+.worksheet .question { font-weight:800; margin:14px 0 }
+#print-sheet { display:none }
+@media print {
+  body:has(#print-sheet) > :not(#print-sheet), body:has(#print-sheet) dialog::backdrop { display:none!important }
+  html:has(#print-sheet),body:has(#print-sheet) { background:white; overflow:visible; height:auto }
+  #print-sheet { display:block; font-size:13pt; background:white; color:#152b36; padding:5mm; margin:0 }
+  #print-sheet h3 { font-size:20pt; margin:5mm 0 }
+  #print-sheet li { margin:4mm 0 }
+  #print-sheet::after { content:''; display:block; height:55mm; background:repeating-linear-gradient(transparent 0 10mm,#9ea9ad 10mm 10.25mm); print-color-adjust:exact }
+}

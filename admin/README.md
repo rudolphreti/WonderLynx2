@@ -59,3 +59,11 @@ Otwórz projekt i przewiń do sekcji **Powiązane aplikacje i materiały**. Doda
 Raport UTF-8 do 2 MiB zawiera maksymalnie 2000 wierszy danych. Nagłówki to `WonderLynx-Trials-v1`, `id`, `klasy`, `potwierdzenie`, oddzielone tabulatorami. Każdy wiersz zawiera numer WL, UUID karty, cyfry klas bez separatorów (np. `234`) i krótkie uzasadnienie bez danych osobowych. Uzasadnienie jest widoczne wyłącznie w podglądzie. Raport zachowaj poza repozytorium.
 
 Panel sprawdza oznaczenia WL, tytuły i wybrane dawne nazwy. Nie rozpoznaje dowolnych parafraz ani tekstu na zdjęciach. Obsługuje dokumenty DOCX, ODT, tekstowe komórki XLSX, tekstowe PDF-y do 150 stron, TXT, CSV, TSV i Markdown. Limit to 250 plików, 8 MiB na plik i 64 MiB łącznie. Pominięte dokumenty są sygnalizowane. Przeglądarka przetwarza dane lokalnie, pliki i ich nazwy nie są zapisywane w Supabase. Ponowne sprawdzenie wymaga ponownego wyboru plików.
+
+## Materiały z Drive · krok 04
+
+Po zalogowaniu otwórz **Materiały z Drive** nad tabelą lub w formularzu projektu. Wpisz fragment nazwy, opisu albo numer WL. Możesz połączyć wyszukiwanie z filtrem folderu i projektu. Wybierz **Organizacja**, żeby zobaczyć pomoce niezwiązane z konkretną kartą. Tytuł otwiera oryginał na Dysku Google. Jeśli Google odmawia dostępu, sprawdź aktywne konto i uprawnienia do oryginału.
+
+**Zmień przypisanie** przenosi materiał do innego projektu albo do działu organizacyjnego. Zapis działa od razu, niezależnie od zatwierdzania zmian w tabeli. Przy konflikcie zamknij okno i otwórz je ponownie, żeby pobrać aktualne dane. Opublikowanie aktywności nie ujawnia źródeł. Panel pobiera indeks dopiero po otwarciu okna. Nie synchronizuje nowych plików automatycznie.
+
+Do pierwszego uruchomienia służy kompletny prywatny plik SQL 04 z indeksami i szkicami. Uruchom go w SQL Editor projektu WonderLynx2. Plik w repozytorium `supabase/04-resources.sql` zawiera sam schemat i politykę dostępu. Nie umieszczaj prywatnego importu w Git ani w katalogu strony. Panel wymaga roli administratora z tabeli wl_admins. Materiały nie są dowodem przeprowadzenia zajęć i nie zmieniają statusu prób.

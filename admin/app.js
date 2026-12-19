@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { normalize, topics, gradeTags, normalTags, gradesOf } from '../catalog.js';
 
+import { resourcesPanel } from './resources.js';
 import { appLibrary } from './apps.js';
 import { documentsPanel } from './documents.js';
 import { url, key } from '../supabase.js';
@@ -258,7 +259,7 @@ $('#commit').onclick = async () => {
   if (committing || !edits.size) return;
   committing = true;
   const entries = [...edits.entries()];
-  const controls = [$('#apps'), $('#documents'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
+  const controls = [$('#sources-open'), $('#apps'), $('#documents'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
   for (const control of controls) control.disabled = true;
   $('#projects').inert = $('#stats').inert = $('.filters').inert = true;
   message('#save-status');
@@ -347,6 +348,9 @@ function render() {
   $('#no-results').hidden = !!matches.length;
   updateBatch();
 }
+
+const sources = resourcesPanel({ $, element, records:()=>items, connection:()=>client, explain });
+$('#sources-card').onclick = () => { if (selected?.id) sources.open(selected.id); };
 
 const library = appLibrary({
   records:() => items, message, element, explain, modified:updateSaveLabel,
@@ -452,6 +456,7 @@ $('#logout').onclick = async () => {
   items = [];
   updateTags();
   notes.clear();
+  sources.reset();
   library.reset();
   message('#notice');
   message('#save-status');
@@ -464,10 +469,10 @@ $('.filters').oninput = () => { reviewing = false; render(); };
 $('#reset').onclick = () => { reviewing = false; clearFilters(); render(); };
 $('#new').onclick = () => openEditor({...blank,tags:[]});
 $('#refresh').onclick = async () => {
-  $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
+  $('#sources-open').disabled = $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
   try { await load(); message('#notice','Odświeżono'); }
   catch(e) { message('#notice',explain(e),true); }
-  finally { $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
+  finally { $('#sources-open').disabled = $('#apps').disabled = $('#documents').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
 };
 
 function snapshot() {
@@ -485,7 +490,7 @@ function close() {
   note.value = '';
 }
 window.onbeforeunload = event => {
-  if (pending || committing || edits.size || dirty() || library.pending()) { event.preventDefault(); event.returnValue = true; }
+  if (pending || committing || edits.size || dirty() || library.pending() || sources.pending()) { event.preventDefault(); event.returnValue = true; }
 };
 dialog.oncancel = event => { event.preventDefault(); close(); };
 $('#close').onclick = $('#cancel').onclick = close;

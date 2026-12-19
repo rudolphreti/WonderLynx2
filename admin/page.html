@@ -36,7 +36,7 @@
   </section>
   <section id="dashboard" hidden>
     <div class="info-bar"><p id="info"></p><!--PUBLIC_LINK--></div>
-    <div class="row heading"><h1>Projekty</h1><button id="apps">Aplikacje</button><button id="documents">Dokumentacja z Drive</button><button id="new" class="primary">＋ Nowy projekt</button></div>
+    <div class="row heading"><h1>Projekty</h1><button id="apps">Aplikacje</button><button id="sources-open">Materiały z Drive</button><button id="documents">Dokumentacja z Drive</button><button id="new" class="primary">＋ Nowy projekt</button></div>
     <div id="stats"></div>
     <div class="filters">
       <label>Szukaj<input type="search" id="search" placeholder="Nazwa, opis, tag, WL…"></label>
@@ -72,6 +72,20 @@
     <div id="save-status" role="status" aria-live="polite"></div>
   </section>
 </main>
+<dialog id="sources" aria-labelledby="sources-title">
+  <div class="row dialog-title"><h2 id="sources-title">Materiały z Drive</h2><button id="source-close" aria-label="Zamknij materiały">✕</button></div>
+  <div class="source-body">
+    <p>Widoczne tylko dla administratorów. Otwarcie pliku wymaga dostępu na Dysku Google. Zmiana przypisania zapisuje się od razu i nie publikuje pliku.</p>
+    <div class="columns">
+      <label>Szukaj<input type="search" id="source-query" placeholder="Nazwa, opis lub numer WL"></label>
+      <label>Projekt<select id="source-activity"></select></label>
+      <label>Folder<select id="source-folder"></select></label>
+    </div>
+    <p id="source-status" role="status"></p>
+    <button id="source-retry" hidden>Ponów próbę</button>
+    <div id="source-list"></div>
+  </div>
+</dialog>
 <dialog id="documentation" aria-labelledby="doc-title">
   <div class="row dialog-title"><h2 id="doc-title">Dokumentacja z Drive</h2><button class="exit" aria-label="Zamknij dokumentację">✕</button></div>
   <div class="panel">
@@ -143,6 +157,7 @@
     </fieldset>
   </form>
   <form id="private" hidden>
+    <button type="button" id="sources-card">Materiały z Drive dla tego projektu</button>
     <h3>Prywatna notatka administratora</h3>
     <label>Obserwacje i pomysły na poprawę<textarea id="body" rows="3" disabled></textarea></label>
     <small>Zapisywana oddzielnie. Unikaj danych osobowych.</small>
