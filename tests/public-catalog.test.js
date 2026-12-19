@@ -38,3 +38,37 @@ test('empty publication list, unexpected drafts and an unavailable service have 
   request.mock.mockImplementation(async () => new Response(null,{status:503}));
   await assert.rejects(publishedActivities(), /HTTP 503/);
 });
+
+test('trip limits include direct travel, use the upper estimate and never turn missing distances into zero', () => {
+  const trips = [
+    {km:10, min:20, max:30, transfers:0, cost:'free'},
+    {km:2, min:25, max:35, transfers:1, cost:'paid'},
+    {cost:'free'},
+    null
+  ].map((trip,i) => prepare({trip, topic:'trips',title:['Z','B','A','C'][i], tags:['4. Klasse']}));
+  const titles = tripFilters => results(trips,{topic:'trips',tripFilters}).map(a=>a.title).join('');
+  assert.equal(titles(), 'BZAC');
+  assert.equal(titles({order:'az'}),'ABCZ');
+  assert.equal(titles({order:'max'}),'ZBAC');
+  assert.equal(titles({order:'transfers'}),'ZBAC');
+  assert.equal(titles({km:'2'}),'B');
+  assert.equal(titles({max:'30'}),'Z');
+  assert.equal(titles({transfers:'0'}),'Z');
+  assert.equal(titles({cost:'free'}),'ZA');
+  assert.equal(titles({cost:'free',km:'5'}),'');
+  assert.equal(results(trips,{tripFilters:{km:'5'}}).length,4);
+  assert.equal(results(trips,{topic:'trips',tags:['1. Klasse']}).length,0);
+});
+
+test('older catalogues without trip data still load the app links', async t => {
+  t.mock.method(globalThis,'fetch',async endpoint => {
+    const select = endpoint.searchParams.get('select').split(',');
+    if (select.includes('trip')) return Response.json({code:'42703'},{status:400});
+    if (endpoint.pathname.endsWith('wl_apps')) return Response.json([
+      {id:'x',status:'active',url:'https://example.org/',label:'Ausprobieren',name:'Test'}
+    ]);
+    assert.ok(select.includes('app_ids'));
+    return Response.json([{visibility:'published',app_ids:['x']}]);
+  });
+  assert.equal((await publishedActivities())[0].apps[0].name,'Test');
+});

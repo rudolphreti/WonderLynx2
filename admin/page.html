@@ -42,11 +42,13 @@
     <div id="stats"></div>
     <div class="filters">
       <label>Suche<input type="search" id="search" placeholder="Titel, Text, Schlagwort, WL-Nr."></label>
+      <label>Kategorie<select id="by-topic"><option value="">Alle</option></select></label>
       <label>Schlagwort<select id="by-tag"><option value="">Alle</option></select></label>
       <label>Sichtbarkeit<select id="by-visibility"></select></label>
       <label>Klasse<select id="by-grade"><option value="">Alle</option><option value="unassigned">Nicht zugeordnet</option></select></label>
       <button id="reset">Zurücksetzen</button>
     </div>
+    <div id="trip-filters" role="group" aria-label="Ausflüge ab der Schule" hidden></div>
     <div class="row toolbar"><b id="count"></b><span role="status" id="notice"></span><button id="refresh">Aktualisieren</button></div>
     <table id="projects" aria-label="Projektliste">
       <colgroup><col><col class="visibility"><col class="grades"></colgroup>
@@ -109,6 +111,20 @@
       <label>Lernziele<textarea name="benefits" rows="2"></textarea></label>
       <label>Sicherheit<textarea name="safety" rows="2"></textarea></label>
       <label>Kategorie<select name="topic" required></select></label>
+      <fieldset id="trip-fields" hidden>
+        <legend>Ausflug ab der Schule</legend>
+        <small>Unbekannte Werte leer lassen. Alle Angaben sind nach der Veröffentlichung sichtbar.</small>
+        <div class="columns">
+          <label>Luftlinie in km<input name="km" type="number" min="0" step="0.1"></label>
+          <label>Eintritt / Programm<select name="cost"><option value="">Unbekannt</option></select></label>
+          <label>Anfahrt ab (Min.)<input name="min" type="number" min="0"></label>
+          <label>Anfahrt bis (Min.)<input name="max" type="number" min="0"></label>
+          <label>Umstiege<input name="transfers" type="number" min="0"></label>
+          <label>Planungsstand<input name="asOf" type="date"></label>
+        </div>
+        <label>Anfahrt mit Fußweg<textarea name="route" rows="2"></textarea></label>
+        <label>Hinweise zum Ausflug<textarea name="note" rows="2"></textarea></label>
+      </fieldset>
       <label>Schlagwörter, durch Kommas getrennt<input name="tags" placeholder="Experiment, Natur"></label>
       <fieldset id="app-picker" hidden>
         <legend>Verknüpfte Apps und Materialien</legend>

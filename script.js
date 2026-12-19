@@ -1,4 +1,4 @@
-import { classroomExercise, gradesOf, normalize, prepare, resolveId, results, topics } from './catalog.js';
+import { classroomExercise, gradesOf, normalize, prepare, resolveId, results, topics, tripControls, tripFacts } from './catalog.js';
 
 const $ = selector => document.querySelector(selector);
 const paths = {
@@ -13,6 +13,7 @@ const paths = {
   list: 'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
   close: 'M6 6l12 12M6 18 18 6',
   all: 'm12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4ZM4 2v4M2 4h4',
+  trips: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   nature: 'M5 18C-2 4 16 7 20 3c1 10 0 19-12 16M3 22 15 11',
   art: 'M13 21a9 9 0 1 1 8-10c0 5-7 1-7 5 0 2 3 5-1 5ZM8 9h.4M13 7h.4M17 10h.4M7 14h.4',
   music: 'M9 17V5l12-2v12M9 17c0 4-7 5-7 1s7-5 7-1Zm12-2c0 4-7 5-7 1s7-5 7-1ZM9 9l12-2',
@@ -32,7 +33,9 @@ const grid = $('#activities-grid');
 const dialog = $('#detail');
 const filters = $('#filters');
 const search = $('#search-input');
-const state = { topic: '', tags: [], pilot: false, saved: false };
+const tripFilters = tripControls($('#trip-filters'), render);
+const startTopic = new URL(location.href).searchParams.get('topic');
+const state = { topic: startTopic === 'trips' ? 'trips' : '', tags: [], pilot: false, saved: false };
 let activities = [], visible = [], tags = [], favorites = new Set(), storageKey, media;
 let loading = false, reloadRequested = false, failed = false;
 
@@ -119,6 +122,7 @@ function card(a) {
   };
   const caption = element('div', '', 'caption');
   caption.append(badge(a), element('h3', a.title));
+  if (a.topic === 'trips' && tripFacts(a.trip)) caption.append(element('p',tripFacts(a.trip),'trip-facts'));
   if (a.invitation) caption.append(element('p', a.invitation, 'invitation'));
   if (classroomExercise(a)) caption.append(element('small','Mit Arbeitsblatt','sheet-label'));
   const grades = gradeLine(a.tags);
@@ -130,7 +134,7 @@ function card(a) {
 
 function find(overrides = {}) {
   return results(activities, {
-    ...state, query: search.value, sort: $('#sort').value,
+    ...state, tripFilters: tripFilters.values(), query: search.value, sort: $('#sort').value,
     favorites: state.saved ? favorites : null, ...overrides
   });
 }
@@ -143,12 +147,22 @@ function reset(saved = false) {
 }
 
 function render() {
+  const trips = state.topic === 'trips';
+  $('#trip-options').hidden = !trips;
+  $('.sort').hidden = trips;
+  if (!trips) tripFilters.reset();
+  if (!media) {
+    const url = new URL(location.href);
+    if (trips) url.searchParams.set('topic','trips');
+    else if (url.searchParams.get('topic') === 'trips') url.searchParams.delete('topic');
+    if (url.href !== location.href) history.replaceState(history.state,'',url);
+  }
   visible = find();
   const availableSaved = activities.filter(a => favorites.has(a.id)).length;
   $('#saved-count').textContent = availableSaved;
   $('#discover').setAttribute('aria-pressed', !state.saved);
   $('#saved').setAttribute('aria-pressed', state.saved);
-  $('#heading').textContent = state.saved ? 'Merkliste' :
+  $('#heading').textContent = state.saved ? 'Merkliste' : trips ? 'Ausflüge' :
     (state.topic || state.tags.length || search.value || state.pilot ? 'Ergebnisse' : 'Alle Aktivitäten');
   $('#count').textContent = visible.length;
   $('#random').disabled = !visible.length;
@@ -300,6 +314,16 @@ function display(a) {
   content.append(badge(a), title);
   if (a.summary) content.append(element('p', a.summary, 'summary'));
   if (a.description) content.append(element('p', a.description, 'description'));
+  if (a.topic === 'trips') {
+    const info = element('section','','trip-info');
+    info.append(element('h3','Anfahrt ab der Schule'));
+    info.append(element('p',tripFacts(a.trip),'trip-facts'));
+    info.append(element('p',a.trip?.route || 'Die genaue Verbindung planen wir gemeinsam.'));
+    if (a.trip?.note) info.append(element('p',a.trip.note));
+    if (a.trip?.asOf) info.append(element('small','Planungsstand ' + a.trip.asOf.split('-').reverse().join('.') +
+      ' · Zeiten mit Fußweg. Bitte Fahrplan und Preise prüfen. Extras können etwas kosten.'));
+    content.append(info);
+  }
   addAttachments(content,a.id);
   const grades = gradeLine(a.tags);
   if (grades) content.append(grades);

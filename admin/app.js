@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { normalize, topics, gradeTags, normalTags, gradesOf } from '../catalog.js';
+import { normalize, topics, costs, tripFacts, tripControls, filterTrips, gradeTags, normalTags, gradesOf } from '../catalog.js';
 
 import { cardFiles } from './resources.js';
 import { activityColumns, saveExisting } from './activity-save.js';
@@ -52,7 +52,14 @@ for (const [k, labels] of Object.entries(states)) {
   }
 }
 fields.topic.add(new Option('Auswählen …',''));
-for (const [k,[label]] of Object.entries(topics)) fields.topic.add(new Option(label,k));
+for (const [k,[label]] of Object.entries(topics)) {
+  fields.topic.add(new Option(label,k));
+  $('#by-topic').add(new Option(label,k));
+}
+if (new URL(location.href).searchParams.get('topic') === 'trips') $('#by-topic').value = 'trips';
+const tripFilters = tripControls($('#trip-filters'),render);
+const tripFields = $('#trip-fields');
+for (const [value,text] of Object.entries(costs)) fields.cost.add(new Option(text,value));
 
 function element(tag, text, className) {
   const el = document.createElement(tag);
@@ -72,7 +79,8 @@ function thumbnail(img,a) {
 
 function clearFilters() {
   $('#search').value = '';
-  $('#by-tag').value = $('#by-grade').value = '';
+  $('#by-tag').value = $('#by-grade').value = $('#by-topic').value = '';
+  tripFilters.reset();
   for (const k of statusKeys) $('#by-' + k).value = '';
 }
 
@@ -182,6 +190,7 @@ function syncRow(a) {
   const title = row.querySelector('.name');
   title.textContent = view.title;
   title.prepend(element('small', [a.ref,topics[view.topic]?.[0]].filter(Boolean).join(' · ')));
+  if (view.topic === 'trips' && tripFacts(view.trip)) title.append(element('small',tripFacts(view.trip),'trip-facts'));
   thumbnail(row.querySelector('img'),a);
   for (const select of row.querySelectorAll('select')) {
     const key = select.dataset.field;
@@ -265,7 +274,7 @@ $('#commit').onclick = async () => {
   const entries = [...edits.entries()];
   const controls = [$('#apps'), $('#logout'), $('#new'), $('#refresh'), ...document.querySelectorAll('#batch button')];
   for (const control of controls) control.disabled = true;
-  $('#projects').inert = $('#stats').inert = $('.filters').inert = true;
+  $('#projects').inert = $('#stats').inert = $('.filters').inert = $('#trip-filters').inert = true;
   message('#save-status');
   let done = 0, refresh = false;
   const progress = () => { $('#commit').textContent = 'Speichere ' + done + ' / ' + entries.length; };
@@ -300,7 +309,7 @@ $('#commit').onclick = async () => {
   } finally {
     committing = false;
     for (const control of controls) control.disabled = false;
-    $('#projects').inert = $('#stats').inert = $('.filters').inert = false;
+    $('#projects').inert = $('#stats').inert = $('.filters').inert = $('#trip-filters').inert = false;
     items.sort((a,b) => a.title.localeCompare(b.title,'de-AT'));
     updateTags();
     render();
@@ -332,16 +341,22 @@ function render() {
   const terms = normalize($('#search').value).split(' ');
   const tag = $('#by-tag').value;
   const grade = $('#by-grade').value;
-  const matches = items.filter(a => {
+  const topic = $('#by-topic').value;
+  const trips = topic === 'trips' && !reviewing;
+  $('#trip-filters').hidden = !trips;
+  if (topic !== 'trips') tripFilters.reset();
+  let matches = items.filter(a => {
     if (reviewing) return edits.has(a);
+    if (topic && topic !== a.topic) return false;
     if (grade === 'unassigned' ? gradesOf(a.tags).length : grade && !a.tags.includes(grade)) return false;
     if (tag && !a.tags.includes(tag)) return false;
-    const text = normalize([a.ref,a.title,a.description,library.search(a),...a.tags].join(' '));
+    const text = normalize([a.ref,a.title,a.description,topics[a.topic]?.[0],a.trip?.route,library.search(a),...a.tags].join(' '));
     return terms.every(t=>text.includes(t)) && statusKeys.every(k => {
       const value = $('#by-' + k).value;
       return !value || a[k] === value;
     });
   });
+  if (trips) matches = filterTrips(matches,tripFilters.values());
   $('#count').textContent = 'Treffer: ' + matches.length;
   const body = $('#cards');
   const next = matches.map(a => rows.get(a) || makeRow(a));
@@ -497,7 +512,7 @@ $('#logout').onclick = async () => {
 };
 $('.filters').oninput = () => { reviewing = false; render(); };
 $('#reset').onclick = () => { reviewing = false; clearFilters(); render(); };
-$('#new').onclick = () => openEditor({...blank,tags:[]});
+$('#new').onclick = () => openEditor({...blank,topic:$('#by-topic').value,tags:[]});
 $('#refresh').onclick = async () => {
   $('#apps').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
   try { await load(); message('#notice','Aktualisiert'); }
@@ -505,8 +520,17 @@ $('#refresh').onclick = async () => {
   finally { $('#apps').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = false; }
 };
 
+function tripValues() {
+  if (fields.topic.value !== 'trips') return null;
+  const trip = {};
+  for (const field of tripFields.elements) {
+    if (field.value.trim()) trip[field.name] = field.type === 'number' ? field.valueAsNumber : field.value.trim();
+  }
+  return Object.keys(trip).length ? trip : null;
+}
+
 function snapshot() {
-  return { ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), apps:library.ids(), grades: chosenGrades(editorGrades) };
+  return { trip:tripValues(), ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), apps:library.ids(), grades: chosenGrades(editorGrades) };
 }
 function dirty() {
   return dialog.open && (JSON.stringify(original)!==JSON.stringify(snapshot()) ||
@@ -582,9 +606,10 @@ async function saveActivity(a, changes) {
 const labels = {
   title:'Titel',description:'Kurzbeschreibung',steps:'Ablauf',materials:'Material',benefits:'Lernziele',
   safety:'Sicherheit',topic:'Kategorie',tags:'Schlagwörter und Klassen',app_ids:'Apps',
-  visibility:'Sichtbarkeit'
+  trip:'Ausflug ab der Schule',visibility:'Sichtbarkeit'
 };
 function fieldText(key,value) {
+  if (key === 'trip') return [tripFacts(value),value?.route,value?.note,value?.asOf].filter(Boolean).join(' · ') || '—';
   if (key === 'app_ids') return library.search({app_ids:value}) || '—';
   if (key === 'tags') return value.join(', ') || '—';
   if (key === 'topic') return topics[value]?.[0] || '—';
@@ -641,6 +666,7 @@ function showConflict({current,changes,conflicts}) {
 
 function setFields(a) {
   for (const k of editable) fields[k].value = k === 'tags' ? normalTags(a.tags).join(', ') : a[k] ?? '';
+  for (const field of tripFields.elements) field.value = a.trip?.[field.name] ?? '';
   library.showPicked(a.app_ids ?? []);
   checkGrades(editorGrades, a.tags);
 }
@@ -657,6 +683,7 @@ function useBatch(values) {
 }
 
 function updateSaveLabel() {
+  tripFields.hidden = tripFields.disabled = fields.topic.value !== 'trips';
   const values = snapshot();
   $('#save').textContent = useBatch(values) ? 'In Tabelle übernehmen' :
     values.visibility === 'published' ? 'Speichern und veröffentlichen' : 'Projekt speichern';
@@ -673,6 +700,10 @@ $('#details').onsubmit = async event => {
   }
   const creating = !selected.id;
   const changes = {};
+  if (values.trip?.min != null && (values.trip.max == null || values.trip.min > values.trip.max)) {
+    return message('#result','Gib eine maximale Anfahrtszeit an, die mindestens so lang wie die kürzeste ist.',true);
+  }
+  if (JSON.stringify(values.trip) !== JSON.stringify(original.trip)) changes.trip = values.trip;
   if (JSON.stringify(values.apps) !== JSON.stringify(original.apps)) changes.app_ids = values.apps;
   for (const k of editable) {
     if (k === 'tags') {

@@ -1,7 +1,7 @@
 import { gradesOf, normalTags } from '../catalog.js';
 
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
-const fields = ['title','description','steps','materials','benefits','safety','topic','tags','app_ids','visibility'];
+const fields = ['title','description','steps','materials','benefits','safety','topic','trip','tags','app_ids','visibility'];
 
 export const activityColumns = ['id','ref','images','edit_version',...fields].join(',');
 
@@ -34,7 +34,8 @@ export function reconcile(base, current, proposed) {
 
 export async function saveExisting(client, base, proposed) {
   const table = client.from('wl_activities');
-  const columns = base.edit_version == null ? '*' : activityColumns;
+  const columns = base.edit_version == null ? '*' :
+    'trip' in base ? activityColumns : activityColumns.replace(',trip,', ',');
   for (let attempt = 0; attempt < 2; attempt++) {
     const {data:current,error} = await table.select(columns).eq('id',base.id).single();
     if (error) throw error;

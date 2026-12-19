@@ -36,7 +36,7 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 #stats button{display:grid;gap:4px;text-align:left;border-radius:18px;padding:18px}
 #stats button b{font-size:1.85rem;color:var(--green)}
 #stats button:hover{background:#e5f4ed}
-.filters{grid-template-columns:2fr 1.25fr 1fr 1fr auto;align-items:end;margin:22px 0 12px}
+.filters{grid-template-columns:1.6fr repeat(4,1fr) auto;align-items:end;margin:22px 0 12px}
 .toolbar{margin:10px 0}
 #projects{width:100%;border-spacing:0 7px;table-layout:fixed;text-align:left}
 #projects .visibility{width:18%}
@@ -227,3 +227,12 @@ header .row{flex-wrap:wrap}
 .file-actions{display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-bottom:8px}
 .file-actions select{flex:1 1 240px;text-overflow:ellipsis}
 .file-actions small:empty{display:none}
+
+#trip-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));align-items:end;gap:12px;margin-bottom:16px}
+#trip-filters,#trip-fields{background:#eaf3ed;padding:14px;border-radius:16px}
+#trip-fields legend{font-weight:900;color:var(--green)}
+#cards .trip-facts{margin-top:4px;color:var(--green)}
+@media(max-width:550px){
+  #trip-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+  #trip-filters select,#trip-filters button{font-size:.87rem;padding-inline:4px}
+}

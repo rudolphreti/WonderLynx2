@@ -61,3 +61,11 @@ test('a race between read and write retries only compatible edits and never leak
     }
   }
 });
+
+test('trip updates require review when publishing or editing a changed route', () => {
+  const old = {...base,visibility:'draft',trip:{km:3}};
+  const current = {...old,trip:{km:4}};
+  assert.deepEqual(reconcile(old,current,{visibility:'published'}).conflicts,['trip']);
+  assert.deepEqual(reconcile(old,current,{trip:{km:5}}).conflicts,['trip']);
+  assert.deepEqual(reconcile(old,current,{title:'Ausflug'}).changes,{title:'Ausflug'});
+});

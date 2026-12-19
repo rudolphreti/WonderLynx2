@@ -10,6 +10,14 @@ Katalog i [panel administratora](admin/README.md) korzystają z tej samej tabeli
 
 Katalog odświeża się po wejściu na stronę, po powrocie do karty i po informacji o zmianie z panelu otwartego w tej samej przeglądarce. Plik `data.json` zawiera starsze 124 rekordy do testów i demonstracji. Workflow wyklucza go z publikacji. Strona rozróżnia brak opublikowanych projektów i błąd pobierania danych. W obu przypadkach pozostaje dostępny przycisk **Admin**.
 
+## Ausflüge
+
+[Lista wycieczek w panelu](https://rudolphreti.github.io/WonderLynx2/admin/?topic=trips) obejmuje również szkice. W [katalogu](https://rudolphreti.github.io/WonderLynx2/?topic=trips) widać tylko opublikowane karty. Migracja [06-trips.sql](supabase/06-trips.sql) dodaje opcjonalne pole `trip`. Dane wycieczek pozostają w Supabase. Ilustracje WebP w folderze `images` są publiczne, również dla szkiców.
+
+Wybierz **Kategorie → Ausflüge**, aby edytować odległość od szkoły w linii prostej, przedział czasu dojazdu z dojściem pieszym, liczbę przesiadek, trasę, koszt programu, datę i uwagi. Przy jednej znanej wartości czasu wystarczy **Anfahrt bis**. Filtr czasu wykorzystuje górną granicę. Pozostaw puste pola przy braku danych. Wartość zero oznacza bezpośredni dojazd w polu przesiadek.
+
+Trasy i czasy pochodzą z przekazanego katalogu z 26.09.2026. Przybliżone odległości obliczono poza aplikacją do punktów orientacyjnych przy celach lub w pobliżu przystanków. Wykorzystano m.in. dane szkół, muzeów i parków [Stadt Wien – data.wien.gv.at](https://data.wien.gv.at/) na licencji [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Zmiana szkoły wymaga ponownego obliczenia odległości.
+
 ## Uruchomienie
 
 Z katalogu projektu uruchom `python3 -m http.server 3000 --bind 127.0.0.1` i otwórz port 3000 na tym samym komputerze. Odczyt katalogu wymaga połączenia z Supabase. Wspólny adres i klucz publiczny znajdują się w `supabase.js`. Nie umieszczaj w nim kluczy administracyjnych. Panel wymaga osobnego zbudowania zgodnie z instrukcją w folderze `admin`.

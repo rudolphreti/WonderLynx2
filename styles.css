@@ -97,7 +97,7 @@ input::placeholder { color: #61717c; opacity: 1 }
   display: flex; gap: 10px; overflow-x: auto; padding: 5px; margin: -5px;
   scrollbar-width: none; white-space: nowrap;
 }
-#topics button { flex-shrink: 0; font-size: .96rem; box-shadow: 0 1px 3px #162f4206 }
+#topics button { flex-shrink: 0; padding-inline: 14px; font-size: .96rem; box-shadow: 0 1px 3px #162f4206 }
 #topics button[aria-pressed=false] svg { color: var(--color) }
 #topics button:hover, .chip:hover { border-color: var(--teal) }
 #topics svg { stroke-width: 2.2 }
@@ -301,3 +301,23 @@ dialog .heart { right: 60px }
 .file-link:hover span { text-decoration:underline }
 .file-link small { display:block; color:#445b69; font-weight:600; margin-top:2px }
 @media print { .attachments { display:none !important } }
+
+.trips { --color: #a34126 }
+.sort[hidden] + .view { margin-left: auto }
+#trip-options, .trip-info { background: #eaf3ed; border-radius: 16px; padding: 16px; margin-top: 16px }
+#trip-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; align-items: end }
+#trip-filters label { font-size: .85rem; font-weight: 800 }
+#trip-filters select, #trip-filters button { width: 100%; padding: 9px 7px; border-radius: 10px; min-height: 44px }
+#trip-filters select { display: block; margin-top: 4px; background: white; border: 1px solid #bbd0c8; font-size: .92rem }
+#trip-filters button, .trip-facts { color: #00675e; font-weight: 850 }
+#trip-options p, .trip-info small { display: block; font-size: .84rem; margin-top: 10px; color: #415765 }
+.caption .trip-facts { font-size: .86rem; margin-top: 7px }
+.content .trip-info h3 { margin-top: 0 }
+.trip-info p { margin-top: 6px; overflow-wrap: anywhere }
+@media (max-width: 550px) {
+  #trip-options { padding: 11px }
+  #trip-filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px }
+  #trip-filters select { font-size: .83rem; padding-inline: 3px }
+}
+#trip-options small { color: #415765; font-size: .79rem }
+#trip-options a { text-decoration: underline }
