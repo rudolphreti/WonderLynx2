@@ -23,7 +23,7 @@ Unter **Jahreszeiten** kannst du Frühling, Sommer, Herbst und Winter einzeln od
 
 Wenn du bei einem bestehenden Projekt die Sichtbarkeit, Klassen oder verknüpften Apps änderst, wähle **In Tabelle übernehmen** und speichere anschließend unten in der Liste. Das gilt auch für Projekte mit offenen Tabellenänderungen. Reine Textänderungen und neue Projekte lassen sich direkt speichern. Private Notizen werden separat gespeichert und bleiben für Besucher unsichtbar.
 
-Die Klassen werden als reservierte Schlagwörter von `1. Klasse` bis `4. Klasse` in `tags` gespeichert. Ältere Angaben zur Einsatzbereitschaft und zu Gruppenversuchen bleiben in der Datenbank erhalten. Die Verwaltung verwendet diese Felder nicht mehr.
+Die Klassen stehen als Zahlen von 1 bis 4 im eigenen Feld `grades`. Bei älteren Installationen vor dem Update [08-grades.sql](../supabase/08-grades.sql) ausführen. Die Migration überträgt die bisherigen Klassenzuordnungen aus den Schlagwörtern. Ältere Angaben zur Einsatzbereitschaft und zu Gruppenversuchen bleiben in der Datenbank erhalten. Die Verwaltung verwendet diese Felder nicht mehr.
 
 ## Apps und private Anhänge
 

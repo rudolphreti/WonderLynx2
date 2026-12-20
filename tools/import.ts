@@ -124,6 +124,7 @@ function preview(activities: Activity[]) {
   return source('index.html')
     .replaceAll('images/mark.svg', uri('images/mark.svg', 'image/svg+xml'))
     .replace('images/lynx.webp', uri('images/lynx.webp', 'image/webp'))
+    .replace('<script src="theme.js"></script>', () => '<script>' + source('theme.js') + '</script>')
     .replace('<link rel="stylesheet" href="styles.css">', () =>
       '<style>/*\n' + source('fonts/OFL.txt') + '\n*/\n' + css + '</style>')
     .replace('<script type="module" src="script.js"></script>', () =>

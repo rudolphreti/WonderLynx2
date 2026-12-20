@@ -68,9 +68,9 @@ test('search includes materials, normalizes umlauts and ranks titles first', () 
   assert.equal(results(catalog, { query: 'Kunst' })[0].name.includes('kunst'), true);
 });
 
-test('tags, bookmarks and topics must match the same result', () => {
+test('tags and topics must match the same result', () => {
   const a = catalog[0];
-  const options = { tags: a.tags.slice(0, 2), favorites: new Set([a.id]), topic: a.topic };
+  const options = { tags: a.tags.slice(0, 2), topic: a.topic };
   assert.deepEqual(results(catalog, options), [a]);
   assert.deepEqual(results(catalog, { ...options, tags: [a.tags[0], 'Unknown'] }), []);
 });

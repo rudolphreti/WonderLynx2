@@ -16,14 +16,19 @@ export function normalize(value) {
     .replace(/\bexperimente\b/g, 'experiment');
 }
 
-// Grade tags are stored with the activity and edited separately from free-form tags.
-export const gradeTags = [1, 2, 3, 4].map(number => number + '. Klasse');
-export const normalTags = tags => tags.filter(t => !gradeTags.includes(t));
-export const gradesOf = tags => gradeTags.filter(t => tags.includes(t));
+export const gradeLevels = [1, 2, 3, 4];
+export const gradeLabel = grade => grade + '. Klasse';
+export const isGradeLabel = text => /^[1-4]\.\s*Klasse$/i.test(text);
+
+// Old exports can still contain grade labels among the keywords.
+export function separateGrades({grades, tags}) {
+  const values = grades ?? tags.filter(isGradeLabel).map(tag => Number(tag[0]));
+  return {grades:gradeLevels.filter(grade => values.includes(grade)), tags:tags.filter(tag => !isGradeLabel(tag))};
+}
 
 export const seasonTags = ['Frühling', 'Sommer', 'Herbst', 'Winter'];
 export const seasonsOf = tags => seasonTags.filter(tag => tags.includes(tag));
-export const freeTags = tags => normalTags(tags).filter(tag => !seasonTags.includes(tag));
+export const freeTags = tags => tags.filter(tag => !seasonTags.includes(tag));
 
 // The search term IT should not match words like „mit“ or „Zeit“.
 export const matchesTerm = (text, term) => term === 'it' ? /\bit\b/u.test(text) : text.includes(term);
@@ -42,7 +47,7 @@ export function tagGroups(matches, selected, query = '') {
   const needle = normalize(query);
   for (const activity of matches) {
     for (const tag of new Set(activity.tags)) {
-      if (!selected.has(tag) && matchesTerm(normalize(tag), needle)) {
+      if (!isGradeLabel(tag) && !selected.has(tag) && matchesTerm(normalize(tag), needle)) {
         counts.set(tag, (counts.get(tag) ?? 0) + 1);
       }
     }
@@ -72,11 +77,12 @@ export function prepare(activity) {
   const ref = Number(activity.ref?.slice(3));
   const topic = Object.hasOwn(topics, activity.topic) ? activity.topic :
     Object.keys(topics).find(key => topics[key][1].includes(ref));
-  const { title, description, steps, materials, tags, summary, benefits } = activity;
+  const { title, description, steps, materials, summary, benefits } = activity;
+  const {tags, grades} = separateGrades(activity);
   const tools = (activity.apps ?? []).flatMap(app => [app.name, app.label]);
   const exercise = classroomExercise(activity);
-  const text = [activity.ref, title, activity.trip?.route, ...tools, exercise && 'Arbeitsblatt', exercise?.title, exercise?.materials, ...(exercise?.steps ?? []), exercise?.question, summary, description, steps, materials, benefits, ...tags, topics[topic]?.[0]].join(' ');
-  return { ...activity, topic, invitation: invitation(description), search: normalize(text), name: normalize(title) };
+  const text = [activity.ref, title, activity.trip?.route, ...tools, exercise && 'Arbeitsblatt', exercise?.title, exercise?.materials, ...(exercise?.steps ?? []), exercise?.question, summary, description, steps, materials, benefits, ...tags, ...grades.map(gradeLabel), topics[topic]?.[0]].join(' ');
+  return { ...activity, topic, tags, grades, invitation: invitation(description), search: normalize(text), name: normalize(title) };
 }
 
 export const costs = {free:'Kostenlos', paid:'Kostenpflichtig', variable:'Je nach Angebot'};
@@ -88,7 +94,7 @@ export function filterTrips(items, {km, max, transfers, cost, order = 'km'} = {}
   return items.filter(({trip}) =>
     (!cost || trip?.cost === cost) &&
     limits.every(([key,n]) => Number.isFinite(trip?.[key]) && trip[key] <= Number(n))
-  ).sort((a,b) => (order === 'az' ? 0 : value(a) - value(b)) || a.title.localeCompare(b.title,'de-AT'));
+  ).sort((a,b) => value(a) - value(b) || a.title.localeCompare(b.title,'de-AT'));
 }
 
 export function tripFacts(trip) {
@@ -111,7 +117,7 @@ export function tripControls(container, render) {
     ['max','Anfahrt mit Fußweg',[['','Alle Zeiten'],...[20,30,45,60].map(n => [n,'Bis '+n+' Min.'])]],
     ['transfers','Umstiege',[['','Beliebig'],[0,'Ohne Umstieg'],[1,'Höchstens 1'],[2,'Höchstens 2']]],
     ['cost','Eintritt / Programm',[['','Alle Preise'],...Object.entries(costs)]],
-    ['order','Sortieren nach',[['km','Nächste zuerst'],['max','Kürzeste Anfahrt'],['transfers','Wenigste Umstiege'],['az','Titel A–Z']]]
+    ['order','Sortieren nach',[['km','Nächste zuerst'],['max','Kürzeste Anfahrt'],['transfers','Wenigste Umstiege']]]
   ]) {
     const field = document.createElement('label');
     field.textContent = label;
@@ -135,19 +141,17 @@ export function tripControls(container, render) {
   };
 }
 
-export function results(activities, { query = '', topic, tags = [], favorites, sort, pilot, tripFilters }) {
+export function results(activities, { query = '', topic, tags = [], grades = [], pilot, tripFilters }) {
   const terms = normalize(query).split(' ');
   const matches = activities.filter(a =>
-    (!topic || topic === a.topic) && (!pilot || a.pilot) &&
-    (!favorites || favorites.has(a.id)) && tags.every(tag => a.tags.includes(tag)) &&
+    (topic === 'school' ? a.topic !== 'trips' : !topic || topic === a.topic) &&
+    (!pilot || a.pilot) && (!grades.length || grades.some(grade => a.grades.includes(grade))) &&
+    tags.every(tag => a.tags.includes(tag)) &&
     terms.every(term => matchesTerm(a.search, term))
   );
   if (topic === 'trips') return filterTrips(matches, tripFilters);
   const inTitle = a => terms.every(term => matchesTerm(a.name, term));
-  return matches.sort((a, b) => {
-    if (sort === 'az') return a.title.localeCompare(b.title, 'de-AT') || a.id.localeCompare(b.id);
-    return Number(inTitle(b)) - Number(inTitle(a));
-  });
+  return matches.sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)));
 }
 
 export function resolveId(activities, id) {

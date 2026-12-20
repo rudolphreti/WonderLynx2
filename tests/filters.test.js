@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { freeTags, gradesOf, prepare, results, seasonsOf, tagGroups, topics } from '../catalog.js';
+import { freeTags, prepare, results, seasonsOf, tagGroups, topics } from '../catalog.js';
 import { examples } from '../admin/edition.mjs';
 import { reconcile } from '../admin/activity-save.js';
 
@@ -40,19 +40,20 @@ test('IT matches whole words and IT/Technologie, Technik remains searchable as a
 
 test('de-AT groups include umlauts, hide empty initials and count one hit per card', () => {
   const fixtures = [
-    make('1','art',['Zeichnen','Öl','Äpfel','Öl','1. Klasse','Apfel']),
+    make('1','art',['Zeichnen','Öl','Äpfel','Öl','1. Klasse','3D','Apfel']),
     make('2','art',['Äpfel','Zeichnen','Obst']),
     make('3','sport',['Obst','Yoga'])
   ];
   const groups = tagGroups(fixtures,new Set());
   assert.deepEqual([...groups.keys()],['0–9','A','O','Y','Z']);
+  assert.deepEqual(groups.get('0–9'),[{tag:'3D',count:1}]);
   assert.deepEqual(groups.get('A'),[{tag:'Apfel',count:1},{tag:'Äpfel',count:2}]);
   assert.deepEqual(groups.get('O'),[{tag:'Obst',count:2},{tag:'Öl',count:1}]);
   assert.deepEqual([...tagGroups(fixtures,new Set(),'oel')],[['O',[{tag:'Öl',count:1}]]]);
   assert.equal(tagGroups([],new Set()).size,0);
 });
 
-test('AND selection, removing tags, bookmarks, trip limits and search constrain the same counts', () => {
+test('AND selection, removing tags, trip limits and search constrain the same counts', () => {
   const fixtures = [
     {...make('1','trips',['Wien','Natur','Frühling']),trip:{km:1}},
     {...make('2','trips',['Wien','Natur','Winter']),trip:{km:2}},
@@ -62,7 +63,7 @@ test('AND selection, removing tags, bookmarks, trip limits and search constrain 
     {...make('6','trips',['Wien','Park']),trip:{km:2}},
   ];
   const selected = new Set(['Natur','Frühling']);
-  const options = {query:'Wien',topic:'trips',tripFilters:{km:'5'},favorites:new Set(['1','2','3','4','5'])};
+  const options = {query:'Wien',topic:'trips',tripFilters:{km:'5'}};
   const remaining = () => tagGroups(results(fixtures,{...options,tags:[...selected]}),selected);
   assert.deepEqual([...remaining().values()].flat(),[{tag:'Wien',count:1}]);
   selected.delete('Frühling');
@@ -72,13 +73,12 @@ test('AND selection, removing tags, bookmarks, trip limits and search constrain 
 });
 
 test('seasons are editable independently of grades and regular tags', () => {
-  const tags = ['Wald','Herbst','3. Klasse'];
+  const tags = ['Wald','Herbst'];
   assert.deepEqual(freeTags(tags),['Wald']);
   assert.deepEqual(seasonsOf(tags),['Herbst']);
-  assert.deepEqual(gradesOf(tags),['3. Klasse']);
-  const current = {tags:['Wald','Herbst','4. Klasse']};
-  const change = reconcile({tags},current,{tags:['Wald','Sommer','3. Klasse']});
-  assert.deepEqual(change,{changes:{tags:['Wald','Sommer','4. Klasse']},conflicts:[]});
+  const current = {tags, grades:[4]};
+  const change = reconcile({tags,grades:[3]},current,{tags:['Wald','Sommer']});
+  assert.deepEqual(change,{changes:{tags:['Wald','Sommer']},conflicts:[]});
   assert.deepEqual(reconcile({tags},{tags:['Wald','Winter']},{tags:['Wald','Sommer']}).conflicts,['tags']);
   for (const tag of ['Frühling','Sommer','Herbst','Winter']) {
     assert.ok(results(cards,{tags:[tag]}).length);

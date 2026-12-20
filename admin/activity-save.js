@@ -1,7 +1,7 @@
-import { gradesOf, seasonsOf, freeTags } from '../catalog.js';
+import { seasonsOf, freeTags } from '../catalog.js';
 
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
-const fields = ['title','description','steps','materials','benefits','safety','topic','trip','tags','app_ids','visibility'];
+const fields = ['title','description','steps','materials','benefits','safety','topic','trip','tags','grades','app_ids','visibility'];
 
 export const activityColumns = ['id','ref','images','edit_version',...fields].join(',');
 
@@ -17,9 +17,9 @@ export function reconcile(base, current, proposed) {
     if (key === 'visibility' || publishing) conflicts.add(key);
     if (!(key in changes)) continue;
     if (key === 'tags') {
-      // The database stores grades and seasons together with free-form tags.
+      // Seasons and free-form keywords share a field.
       const merged = [];
-      for (const part of [freeTags, seasonsOf, gradesOf]) {
+      for (const part of [freeTags, seasonsOf]) {
         const old = part(base.tags), latest = part(current.tags), wanted = part(changes.tags);
         if (!same(wanted,old) && !same(latest,old) && !same(wanted,latest)) conflicts.add(key);
         merged.push(...(same(wanted,old) ? latest : wanted));
@@ -51,6 +51,9 @@ export async function saveExisting(client, base, proposed) {
       const publishing = changes.visibility === 'published';
       if (current.app_ids && (publishing || 'app_ids' in changes)) {
         update = update.eq('app_ids','{' + current.app_ids.join(',') + '}');
+      }
+      if (current.grades && (publishing || 'grades' in changes)) {
+        update = update.eq('grades','{' + current.grades.join(',') + '}');
       }
       if (publishing || 'tags' in changes) {
         update = update.eq('tags','{' + current.tags.map(t=>JSON.stringify(t)).join(',') + '}');

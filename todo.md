@@ -17,6 +17,10 @@ Kolejne decyzje dotyczą dostępu do Drive i sprawdzenia kart z pedagogami. Wido
 
 ## P1 — wyszukiwanie i filtrowanie
 
+- [x] Rozdzielić zakładki **Schule** i **Ausflüge**. Pozostawić sortowanie wycieczek według odległości, czasu i liczby przesiadek.
+- [x] Rozciągnąć okno filtrów na cały ekran i przenieść klasy do osobnego pola w bazie oraz osobnej sekcji filtrów.
+- [x] Dodać motyw systemowy, jasny i ciemny. Zapamiętać ręczny wybór w przeglądarce.
+
 - [x] Ujednolicić nazwy **IT/Technologie** i **Gesellschaft** w katalogu i w panelu. Usunąć klasy z kafelków, zachowując filtry i szczegóły.
 - [x] **Dodać pory roku do taksonomii** niezależnie od decyzji o kategoriach. Uwzględnić wszystkie cztery pory roku (Frühling, Sommer, Herbst, Winter).
 - [x] **Rozbudować filtrowanie według tagów.**
@@ -35,6 +39,10 @@ Kolejne decyzje dotyczą dostępu do Drive i sprawdzenia kart z pedagogami. Wido
 - [ ] Zweryfikować scenariusze z pedagogami. Zmierzyć rzeczywisty czas przygotowania i trwania, sprawdzić ilości materiałów i koszt na dziecko. Dopiero po weryfikacji udostępnić filtry czasu całych zajęć i budżetu.
 - [x] Sprawdzić przypisanie ilustracji. Każda z 203 kart ma własną miniaturę. Poprawić WL-109 i uzupełnić WL-131–137.
 - [ ] Zatwierdzić opis, ilustrację i prawa do materiałów na każdej nowej karcie przed oznaczeniem jej jako **Öffentlich**. Przy wycieczkach zweryfikować także trasę i aktualne warunki.
+
+## P2 — konta użytkowników
+
+- [ ] Przywrócić **Merkliste** po wprowadzeniu logowania użytkowników. Powiązać zapisane pomysły z kontem.
 
 ## P2 — instrukcje dla agentów AI
 

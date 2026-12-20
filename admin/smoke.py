@@ -26,7 +26,7 @@ def b64(v):
     return base64.urlsafe_b64encode(json.dumps(v).encode()).decode().strip('=')
 jwt = b64(dict(alg='HS256', typ='JWT')) + '.' + b64(dict(sub=uid, exp=int(time.time()) + 3600, role='authenticated')) + '.c2FtcGxl'
 note = None
-sample = dict(id=uid, title='Testprojekt', description='Beschreibung', ref='WL-001', tags=['Test'], topic='art', visibility='draft', trial_status='unknown', readiness='unknown', images=['WL-001.webp'], safety=None, materials=None, steps=None, benefits=None)
+sample = dict(id=uid, title='Testprojekt', description='Beschreibung', ref='WL-001', tags=['Test'], grades=[], topic='art', visibility='draft', trial_status='unknown', readiness='unknown', images=['WL-001.webp'], safety=None, materials=None, steps=None, benefits=None)
 
 tool_id = '11220000-1122-4123-a222-555555555555'
 tool = dict(id=tool_id,name='Karten',label='Karten öffnen',url='https://example.org/',status='active',revision=0)
@@ -143,7 +143,15 @@ with sync_playwright() as pw:
             p.set_viewport_size(dict(width=width, height=844))
             expect(q('.admin-link')).to_be_visible()
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        expect(q('.theme-picker select')).to_have_value('system')
+        p.emulate_media(color_scheme='dark')
+        expect(q('html')).to_have_attribute('data-theme','dark')
+        q('.theme-picker select').select_option('light')
+        expect(q('html')).to_have_attribute('data-theme','light')
         p.goto(base + 'ankeruhr/#quiz')
+        expect(q('.theme-picker select')).to_have_value('light')
+        q('.theme-picker select').select_option('system')
+        expect(q('html')).to_have_attribute('data-theme','dark')
         expect(q('main > section')).to_have_count(4)
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
         q('#listen').click()
@@ -392,14 +400,15 @@ with sync_playwright() as pw:
     q('#commit').click()
     expect(q('#refresh')).to_be_enabled()
     assert len(patches)==before+1
-    assert sample['tags']==['Physik','Experiment','1. Klasse','3. Klasse']
+    assert sample['tags']==['Physik','Experiment'] and sample['grades']==[1,3]
+    assert patches[-1][1] == {'grades':[1,3]}
     assert sample['readiness']=='unknown' and sample['trial_status']=='unknown'
     expect(q('#stats button').nth(1).locator('b')).to_have_text('1')
     expect(q('#stats button').nth(2).locator('b')).to_have_text('0')
     expect(q('#editor')).to_be_hidden()
-    q('#by-grade').select_option('2. Klasse')
+    q('#by-grade').select_option('2')
     expect(q('.card')).to_have_count(0)
-    q('#by-grade').select_option('3. Klasse')
+    q('#by-grade').select_option('3')
     expect(q('.card')).to_have_count(1)
     q('#reset').click()
     q('#refresh').click()
@@ -430,7 +439,7 @@ with sync_playwright() as pw:
     q('#close').click()
     p.on('dialog',unexpected_dialog)
     expect(checks.nth(1)).to_be_checked()
-    sample['tags'].remove('2. Klasse')
+    sample['grades'].remove(2)
     sample['edit_version'] += 1
     checks.nth(3).check()
     q('#commit').click()
@@ -438,18 +447,18 @@ with sync_playwright() as pw:
     expect(checks.nth(3)).to_be_checked()
     expect(q('.row-error')).to_contain_text('Klicke auf den Titel')
     q('.card').click()
-    expect(q('#versions')).to_contain_text('Schlagwörter und Klassen')
+    expect(q('#versions')).to_contain_text('Klassen')
     q('#use-current').click()
     q('#close').click()
     expect(q('#batch')).to_be_hidden()
     expect(checks.nth(3)).not_to_be_checked()
-    assert '2. Klasse' not in sample['tags']
+    assert 2 not in sample['grades']
     checks.nth(1).check()
-    sample['tags'].append('Natur')
+    sample['tags'].extend(['Natur','Sommer'])
     sample['edit_version'] += 1
     q('#commit').click()
     expect(q('#batch')).to_be_hidden()
-    assert 'Natur' in sample['tags'] and '2. Klasse' in sample['tags']
+    assert 'Natur' in sample['tags'] and 2 in sample['grades']
     q('#refresh').click()
     expect(q('#refresh')).to_be_enabled()
     if hosted:
@@ -468,15 +477,26 @@ with sync_playwright() as pw:
     expect(q('#by-visibility')).to_have_value('published')
     if hosted:
         expect(public.locator('.activity-card')).to_have_count(1)
-        expect(public.locator('#topics button')).to_have_text(['Alle', *topics])
+        expect(public.locator('#topics button')).to_have_text(['Alle', *topics[1:]])
+        expect(public.locator('#saved, .heart, #sort')).to_have_count(0)
+        public.locator('#trips').click()
+        expect(public.locator('#trip-options')).to_be_visible()
+        expect(public.locator('#topics')).to_be_hidden()
+        expect(public.locator('.activity-card')).to_have_count(0)
+        public.locator('#school').click()
+        expect(public.locator('.activity-card')).to_have_count(1)
         for mode in ['list', 'grid']:
             public.locator('#' + mode).click()
             expect(public.locator('.activity-card')).not_to_contain_text('Klasse')
         public.locator('#filter').click()
-        expect(public.locator('#tags button').filter(has_text='1. Klasse (1)')).to_have_count(1)
+        expect(public.locator('#tags')).not_to_contain_text('Klasse')
+        public.locator('#grade-options button[value="1"]').click()
+        expect(public.locator('#grade-options button[value="1"]')).to_have_attribute('aria-pressed','true')
         # Resize the open picker. Each initial stays with its tags in one column.
         for width, columns in [(1280, 4), (768, 2), (320, 1)]:
             public.set_viewport_size(dict(width=width, height=568))
+            box = public.locator('#filters').bounding_box()
+            assert box['x'] == box['y'] == 0 and box['width'] == width and box['height'] == 568
             tags = public.locator('#tags')
             assert tags.evaluate('el => el.scrollWidth <= el.clientWidth'), width
             groups = tags.locator('.tag-group')
@@ -486,11 +506,12 @@ with sync_playwright() as pw:
         expect(public.locator('#chosen-tags button')).to_have_text('Physik (1)')
         assert public.locator('#chosen-tags').evaluate('el => el.clientHeight >= 40 && el.scrollWidth <= el.clientWidth')
         public.locator('#tag-search').fill('ohnetreffer')
-        expect(public.locator('#tags h3')).to_have_count(0)
+        expect(public.locator('#tags h4')).to_have_count(0)
         public.locator('#chosen-tags button').click()
-        expect(public.locator('#tags h3')).not_to_have_count(0)
+        expect(public.locator('#tags h4')).not_to_have_count(0)
         public.locator('#cancel-filters').click()
         public.locator('.activity-card a').click()
+        expect(public.locator('#detail .links')).not_to_contain_text('Klasse')
         expect(public.locator('#detail .grade-line')).to_have_text('1. Klasse · 2. Klasse · 3. Klasse')
         expect(public.locator('#detail')).to_contain_text('Beschreibung 2')
         expect(public.locator('body')).not_to_contain_text('Notatka')

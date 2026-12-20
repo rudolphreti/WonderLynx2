@@ -22,13 +22,10 @@ function read(table, params) {
 export async function publishedActivities() {
   const select = 'id,ref,title,description,steps,materials,benefits,safety,topic,tags,images,legacy_ids,visibility';
   const params = {visibility:'eq.published', order:'ref.asc.nullslast,title.asc,id.asc'};
-  let result = await read('wl_activities', {...params,select:select + ',app_ids,trip'});
-  // Pages may be deployed before the owner runs the database migration.
-  if (result.status === 400 && (await result.json()).code === '42703') {
-    result = await read('wl_activities', {...params,select:select + ',app_ids'});
-    if (result.status === 400 && (await result.json()).code === '42703') {
-      result = await read('wl_activities', {...params,select});
-    }
+  let result;
+  for (const suffix of [',app_ids,trip,grades', ',app_ids,trip', ',app_ids', '']) {
+    result = await read('wl_activities', {...params, select:select + suffix});
+    if (result.status !== 400 || (await result.json()).code !== '42703') break;
   }
   if (!result.ok) throw new Error('Public catalog HTTP ' + result.status);
   const rows = await result.json();

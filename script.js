@@ -1,17 +1,15 @@
-import { classroomExercise, gradesOf, tagGroups, prepare, resolveId, results, topics, tripControls, tripFacts } from './catalog.js';
+import { classroomExercise, gradeLevels, gradeLabel, tagGroups, prepare, resolveId, results, topics, tripControls, tripFacts } from './catalog.js';
 
 const $ = selector => document.querySelector(selector);
 const paths = {
   lock: 'M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2',
-  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16.5 7.5l-3 6-6 3 3-6Z',
-  heart: 'M12 21C9 18 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 15 18 12 21Z',
   shuffle: 'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-7q1-2 4-2h2m-3-3 3 3-3 3',
   search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
   filter: 'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm6 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
-  sort: 'M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4',
   grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   list: 'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
   close: 'M6 6l12 12M6 18 18 6',
+  school: 'M2 9l10-6 10 6M4 8v13h16V8M9 21v-6h6v6M12 8v3M10.5 9.5h3',
   all: 'm12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4ZM4 2v4M2 4h4',
   trips: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   nature: 'M5 18C-2 4 16 7 20 3c1 10 0 19-12 16M3 22 15 11',
@@ -34,8 +32,8 @@ const filters = $('#filters');
 const search = $('#search-input');
 const tripFilters = tripControls($('#trip-filters'), render);
 const startTopic = new URL(location.href).searchParams.get('topic');
-const state = { topic: startTopic === 'trips' ? 'trips' : '', tags: [], pilot: false, saved: false };
-let activities = [], visible = [], favorites = new Set(), storageKey, media;
+const state = { topic: startTopic === 'trips' ? 'trips' : '', tags: [], grades: [], pilot: false };
+let activities = [], visible = [], media;
 let loading = false, reloadRequested = false, failed = false;
 
 function element(tag, text, className) {
@@ -63,34 +61,6 @@ function picture(a) {
   return img;
 }
 
-function mark(button, a) {
-  const saved = favorites.has(a.id);
-  button.setAttribute('aria-pressed', saved);
-  button.setAttribute('aria-label', (saved ? 'Aus Merkliste entfernen – ' : 'Merken – ') + a.title);
-  button.title = saved ? 'Aus Merkliste entfernen' : 'Merken';
-}
-
-function heart(a) {
-  const button = control('', 'heart circle', () => {
-    if (favorites.has(a.id)) favorites.delete(a.id);
-    else favorites.add(a.id);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify([...favorites]));
-    } catch {
-      $('#message').textContent = 'Deine Merkliste ist nur in diesem Fenster verfügbar.';
-    }
-    mark(button, a);
-    if (state.saved) render();
-    else {
-      const card = document.getElementById(a.id);
-      if (card) mark(card.querySelector('.heart'), a);
-      $('#saved-count').textContent = activities.filter(item => favorites.has(item.id)).length;
-    }
-  }, 'heart');
-  mark(button, a);
-  return button;
-}
-
 function badge(a) {
   const title = topics[a.topic]?.[0] ?? 'Aktivität';
   const label = element('span', title, 'badge ' + a.topic);
@@ -98,13 +68,12 @@ function badge(a) {
   return label;
 }
 
-function gradeLine(tags) {
-  const grades = gradesOf(tags);
+function gradeLine(grades) {
   if (!grades.length) return null;
   const line = element('p', '', 'grade-line');
   for (const grade of grades) {
     if (line.childElementCount) line.append(' · ');
-    line.append(element('span', grade));
+    line.append(element('span', gradeLabel(grade)));
   }
   return line;
 }
@@ -125,20 +94,20 @@ function card(a) {
   if (a.invitation) caption.append(element('p', a.invitation, 'invitation'));
   if (classroomExercise(a)) caption.append(element('small','Mit Arbeitsblatt','sheet-label'));
   link.append(picture(a), caption);
-  item.append(link, heart(a));
+  item.append(link);
   return item;
 }
 
 function find(overrides = {}) {
   return results(activities, {
-    ...state, tripFilters: tripFilters.values(), query: search.value, sort: $('#sort').value,
-    favorites: state.saved ? favorites : null, ...overrides
+    ...state, topic:state.topic || 'school', tripFilters:tripFilters.values(), query:search.value, ...overrides
   });
 }
 
-function reset(saved = false) {
+function reset(topic = '') {
   search.value = '';
-  Object.assign(state, { topic: '', tags: [], pilot: false, saved });
+  Object.assign(state, { topic, tags: [], grades: [], pilot: false });
+  tripFilters.reset();
   $('#topics').scrollLeft = 0;
   render();
 }
@@ -146,21 +115,22 @@ function reset(saved = false) {
 function render() {
   const trips = state.topic === 'trips';
   $('#trip-options').hidden = !trips;
-  $('.sort').hidden = trips;
-  if (!trips) tripFilters.reset();
+  $('#topics').hidden = trips;
+  $('#school').setAttribute('aria-pressed', !trips);
+  $('#trips').setAttribute('aria-pressed', trips);
+  $('#hero-title').textContent = trips ? 'Wohin geht’s' : 'Was machen wir';
+  search.placeholder = trips ? 'Ziel, Ort oder Thema' : 'Aktivität, Thema oder Material';
   if (!media) {
+    $('.hero p').textContent = trips ? 'Finde ein Ziel und schau nach, wie du von der Schule dorthin kommst.'
+      : 'Such dir ein Thema aus oder lass dich von einer Zufallsidee überraschen.';
     const url = new URL(location.href);
     if (trips) url.searchParams.set('topic','trips');
     else if (url.searchParams.get('topic') === 'trips') url.searchParams.delete('topic');
     if (url.href !== location.href) history.replaceState(history.state,'',url);
   }
   visible = find();
-  const availableSaved = activities.filter(a => favorites.has(a.id)).length;
-  $('#saved-count').textContent = availableSaved;
-  $('#discover').setAttribute('aria-pressed', !state.saved);
-  $('#saved').setAttribute('aria-pressed', state.saved);
-  $('#heading').textContent = state.saved ? 'Merkliste' : trips ? 'Ausflüge' :
-    (state.topic || state.tags.length || search.value || state.pilot ? 'Ergebnisse' : 'Alle Aktivitäten');
+  $('#heading').textContent = trips ? 'Ausflüge' :
+    (state.topic || state.tags.length || state.grades.length || search.value || state.pilot ? 'Ergebnisse' : 'Alle Aktivitäten');
   $('#count').textContent = visible.length;
   $('#random').disabled = !visible.length;
   for (const child of $('#topics').children) {
@@ -169,6 +139,12 @@ function render() {
   const selected = $('#selected');
   selected.replaceChildren();
   if (state.pilot) selected.append(control('Pilotideen', 'chip', () => { state.pilot = false; render(); }, 'close'));
+  for (const grade of state.grades) {
+    selected.append(control(gradeLabel(grade), 'chip selected-grade', () => {
+      state.grades = state.grades.filter(value => value !== grade);
+      render();
+    }, 'close'));
+  }
   for (const tag of state.tags) {
     selected.append(control(tag + ' (' + visible.length + ')', 'chip', () => {
       state.tags = state.tags.filter(t => t !== tag);
@@ -185,14 +161,25 @@ function render() {
     $('#empty button').onclick = refreshCatalog;
     return;
   }
-  const noSaved = state.saved && !availableSaved;
-  $('#empty h3').textContent = noSaved ? 'Deine Merkliste ist noch leer.' : 'Keine passenden Aktivitäten gefunden.';
-  $('#empty button').textContent = noSaved ? 'Aktivitäten entdecken' : 'Alle Filter zurücksetzen';
-  $('#empty button').onclick = () => reset(state.saved && !noSaved);
+  $('#empty h3').textContent = 'Keine passenden Aktivitäten gefunden.';
+  $('#empty button').textContent = 'Alle Filter zurücksetzen';
+  $('#empty button').onclick = () => reset(trips ? 'trips' : '');
 }
 
 function showFilters() {
   const selection = new Set(state.tags);
+  const grades = new Set(state.grades);
+  const gradeOptions = $('#grade-options');
+  const gradeButtons = gradeLevels.map(grade => {
+    const button = control('', 'chip', () => {
+      if (grades.has(grade)) grades.delete(grade);
+      else grades.add(grade);
+      draw();
+    });
+    button.value = grade;
+    return button;
+  });
+  gradeOptions.replaceChildren(...gradeButtons);
   const pilot = $('#pilot');
   const input = $('#tag-search');
   const list = $('#tags');
@@ -216,7 +203,16 @@ function showFilters() {
   }
 
   function draw() {
-    const matches = find({tags:[...selection], pilot:pilot.checked});
+    const candidates = find({tags:[...selection], grades:[], pilot:pilot.checked});
+    for (const button of gradeButtons) {
+      const grade = Number(button.value);
+      const count = candidates.filter(a => a.grades.includes(grade)).length;
+      button.setAttribute('aria-pressed', grades.has(grade));
+      button.setAttribute('aria-label', gradeLabel(grade) + ' (' + count + ')');
+      button.replaceChildren(grade + '.', element('span', 'Klasse', 'grade-word'), element('span', '(' + count + ')', 'grade-count'));
+      button.disabled = !count && !grades.has(grade);
+    }
+    const matches = grades.size ? candidates.filter(a => a.grades.some(g => grades.has(g))) : candidates;
     $('#apply').textContent = matches.length + ' Treffer anzeigen';
     chosen.replaceChildren(...Array.from(selection, tag => chip(tag, matches.length, true)));
     chosen.hidden = !selection.size;
@@ -226,7 +222,7 @@ function showFilters() {
       const group = element('div', '', 'tag-group');
       group.setAttribute('role','group');
       group.setAttribute('aria-label',letter);
-      group.append(element('h3',letter), ...options.map(({tag,count}) => chip(tag,count,false)));
+      group.append(element('h4',letter), ...options.map(({tag,count}) => chip(tag,count,false)));
       columns.append(group);
     }
     list.replaceChildren(groups.size ? columns : element('p', !matches.length
@@ -237,6 +233,7 @@ function showFilters() {
   input.oninput = draw;
   $('#clear-tags').onclick = () => {
     selection.clear();
+    grades.clear();
     pilot.checked = false;
     input.value = '';
     draw();
@@ -246,6 +243,7 @@ function showFilters() {
   $('#filters form').onsubmit = event => {
     event.preventDefault();
     state.tags = [...selection];
+    state.grades = gradeLevels.filter(grade => grades.has(grade));
     state.pilot = pilot.checked;
     filters.close();
     render();
@@ -342,7 +340,7 @@ function display(a) {
     content.append(info);
   }
   addAttachments(content,a.id);
-  const grades = gradeLine(a.tags);
+  const grades = gradeLine(a.grades);
   if (grades) content.append(grades);
   for (const [heading, value] of [
     ['Das brauchst du', a.materials], ['So geht’s', a.steps], ['Das lernst du', a.benefits], ['Pass gut auf', a.safety]
@@ -394,13 +392,14 @@ function display(a) {
   const links = element('div', '', 'links');
   for (const tag of a.tags) links.append(control(tag, 'chip', () => {
     search.value = '';
-    Object.assign(state, { topic: '', saved: false, pilot: false });
+    Object.assign(state, { topic: a.topic === 'trips' ? 'trips' : '', grades:[], pilot:false });
+    tripFilters.reset();
     state.tags = [tag];
     render();
     closeCard();
   }));
   content.append(links);
-  article.replaceChildren(cover, heart(a), content);
+  article.replaceChildren(cover, content);
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -417,7 +416,10 @@ function syncUrl() {
   const id = (media ? new URLSearchParams(location.hash.slice(1)) : new URL(location.href).searchParams).get("id");
   const a = resolveId(activities, id);
   $('#zoom').close();
-  if (a) display(a);
+  if (a) {
+    if ((a.topic === 'trips') !== (state.topic === 'trips')) reset(a.topic === 'trips' ? 'trips' : '');
+    display(a);
+  }
   else dialog.close();
 }
 
@@ -458,10 +460,6 @@ async function start() {
   const embedded = $('#catalog-data');
   const data = embedded ? JSON.parse(embedded.textContent) : {};
   media = data.media;
-  storageKey = data.private ? 'wonderlynx:preview' : 'wonderlynx:favorites';
-  let saved;
-  try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
-  favorites = new Set(Array.isArray(saved) ? saved : []);
   if (data.private) {
     document.title = 'WonderLynx · Private Vorschau';
     document.body.classList.add('preview');
@@ -469,7 +467,7 @@ async function start() {
     $('.hero p').textContent = 'Private Vorschau · Alle Ideen sind Entwürfe.';
   }
 
-  for (const key of ['', ...Object.keys(topics)]) {
+  for (const key of ['', ...Object.keys(topics).filter(key => key !== 'trips')]) {
     const button = control(key ? topics[key][0] : 'Alle', 'pill ' + key, () => {
       state.topic = state.topic === key ? '' : key;
       render();
@@ -478,11 +476,10 @@ async function start() {
     $('#topics').append(button);
   }
   search.oninput = render;
-  $('#sort').onchange = render;
   $('#filter').onclick = showFilters;
-  $('#discover').onclick = () => reset();
+  $('#school').onclick = () => reset();
   $('.brand').onclick = event => { event.preventDefault(); reset(); };
-  $('#saved').onclick = () => reset(true);
+  $('#trips').onclick = () => reset('trips');
   $('#random').onclick = () => openCard(visible[Math.floor(Math.random() * visible.length)]);
   $('#random').ariaLabel = 'Zufallsidee';
   for (const mode of ['grid', 'list']) {

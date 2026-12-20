@@ -2,9 +2,9 @@
 
 ## Decyzja
 
-Katalog i panel pokazują siedem kategorii w tej samej kolejności. Są to **Ausflüge, Kreativität, Musik, Bewegung, Natur, IT/Technologie** i **Gesellschaft**. Przycisk **Alle** przywraca widok wszystkich kategorii. Jedna karta ma jedno główne miejsce w katalogu i może mieć wiele tagów. O kategorii decyduje to, **co dziecko chce robić**. Otwieranie aplikacji podczas zajęć samo w sobie nie przesądza o przypisaniu ich do „IT/Technologie”.
+Panel ma siedem kategorii. W katalogu **Ausflüge** ma własną zakładkę. Zakładka **Schule** obejmuje **Kreativität, Musik, Bewegung, Natur, IT/Technologie** i **Gesellschaft**. Przycisk **Alle** przywraca widok sześciu kategorii szkolnych. Jedna karta ma jedno główne miejsce w katalogu i może mieć wiele tagów. O kategorii decyduje to, **co dziecko chce robić**. Otwieranie aplikacji podczas zajęć samo w sobie nie przesądza o przypisaniu ich do „IT/Technologie”.
 
-Spośród 203 kart 72 opisują wycieczki. Osobne wejście **Ausflüge** pozwala od razu porównać dojazd. Bez skrótów dziecko szukające muzyki musiałoby wpisać słowo lub znaleźć je na liście tagów. Podział wyłącznie na kategorie z kolei utrudniłby znalezienie wyprawy do Haus der Musik po haśle „Musik”. Dlatego na stronie głównej można szukać po wszystkich dostępnych tagach, a po wyborze kategorii zawęzić jej wyniki. To ocena na podstawie zawartości kart. Skuteczność u dzieci warto jeszcze sprawdzić w grupie.
+Spośród 203 kart 72 opisują wycieczki. Osobne wejście **Ausflüge** pozwala od razu porównać dojazd. Bez skrótów dziecko szukające muzyki musiałoby wpisać słowo lub znaleźć je na liście tagów. Podział wyłącznie na kategorie z kolei utrudniłby znalezienie wyprawy do Haus der Musik po haśle „Musik”. Każda zakładka pokazuje tagi z własnych wyników. Klasy 1–4 są oddzielnym kryterium. Wystarczy zgodność z jedną wybraną klasą, natomiast muszą pasować wszystkie zaznaczone tagi. To ocena na podstawie zawartości kart. Skuteczność u dzieci warto jeszcze sprawdzić w grupie.
 
 ## Co wynika z materiałów BiM
 

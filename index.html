@@ -2,10 +2,11 @@
 <html lang="de-AT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#fcfaf5">
   <title>WonderLynx · Aktivitäten entdecken</title>
   <link rel="icon" href="images/mark.svg">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
@@ -16,18 +17,21 @@
         <img src="images/mark.svg" alt="" width="44" height="44">WonderLynx
       </a>
       <nav aria-label="Katalog">
-        <button id="discover" aria-pressed="true"><i data-icon="compass"></i>Entdecken</button>
-        <button id="saved" aria-pressed="false"><i data-icon="heart"></i>Merkliste <span id="saved-count">0</span></button>
+        <button id="school" aria-pressed="true"><i data-icon="school"></i>Schule</button>
+        <button id="trips" aria-pressed="false"><i data-icon="trips"></i>Ausflüge</button>
         <a class="admin-link" href="admin/"><i data-icon="lock"></i>Admin</a>
       </nav>
-      <button id="random" class="pill"><i data-icon="shuffle"></i><span>Zufallsidee</span></button>
+      <div class="top-actions">
+        <span class="theme-picker"></span>
+        <button id="random" class="pill"><i data-icon="shuffle"></i><span>Zufallsidee</span></button>
+      </div>
     </div>
   </header>
   <main class="wrap">
     <section class="hero" aria-label="Aktivität finden">
       <div>
-        <h1>Was machen wir <span>heute?</span></h1>
-        <p>Worauf hast du Lust? Tippe auf das Herz und merke dir deine Lieblingsideen.</p>
+        <h1><strong id="hero-title">Was machen wir</strong> <span>heute?</span></h1>
+        <p>Such dir ein Thema aus oder lass dich von einer Zufallsidee überraschen.</p>
         <div class="search">
           <label><i data-icon="search"></i><input id="search-input" type="search" placeholder="Aktivität, Thema oder Material" aria-label="Katalog durchsuchen"></label>
           <button id="filter" class="pill primary" aria-label="Filter öffnen"><i data-icon="filter"></i><span>Filter</span></button>
@@ -45,13 +49,6 @@
     <section aria-labelledby="heading">
       <div class="bar">
         <h2 id="heading">Alle Aktivitäten</h2><span id="count" aria-live="polite"></span>
-        <div class="sort">
-          <i data-icon="sort"></i>
-          <select id="sort" aria-label="Sortieren nach">
-            <option value="default">Empfohlen</option>
-            <option value="az">Titel A–Z</option>
-          </select>
-        </div>
         <div class="view">
           <button id="grid" aria-label="Rasteransicht" aria-pressed="true"><i data-icon="grid"></i></button>
           <button id="list" aria-label="Listenansicht" aria-pressed="false"><i data-icon="list"></i></button>
@@ -68,14 +65,19 @@
   <dialog id="filters" aria-labelledby="filter-title">
     <form method="dialog">
       <div class="filter-head">
-        <h2 id="filter-title">Schlagwörter</h2>
-        <p id="tag-hint">Du siehst Ideen, zu denen alle gewählten Wörter passen.</p>
+        <h2 id="filter-title">Filter</h2>
+        <p id="tag-hint">Wähle passende Klassen und Schlagwörter aus.</p>
         <button type="button" class="circle" aria-label="Schließen" id="cancel-filters"><i data-icon="close"></i></button>
         <input id="tag-search" type="search" aria-label="Schlagwörter suchen" aria-describedby="tag-hint" placeholder="Schlagwort suchen">
       </div>
       <label id="pilot-option" hidden><input type="checkbox" id="pilot"> Nur Pilotideen</label>
+      <div id="grade-filter" role="group" aria-labelledby="grade-heading">
+        <h3 id="grade-heading">Klassen</h3>
+        <div id="grade-options"></div>
+      </div>
+      <div class="tag-heading"><h3>Schlagwörter</h3><span>Alle gewählten Wörter müssen passen.</span></div>
       <div id="chosen-tags" role="group" aria-label="Ausgewählt" hidden></div>
-      <div id="tags"></div>
+      <div id="tags" aria-label="Schlagwörter" role="group"></div>
       <div class="actions">
         <button type="button" id="clear-tags">Zurücksetzen</button>
         <button type="submit" class="primary pill" id="apply" aria-live="polite"></button>

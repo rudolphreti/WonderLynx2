@@ -1,6 +1,6 @@
 # WonderLynx2
 
-Mobilny katalog aktywności dla dzieci i pedagogów. Interfejs jest w języku niemieckim (de-AT). Katalog publiczny pokazuje wyłącznie opublikowane aktywności z Supabase. Identyfikatory i aliasy umożliwiają otwieranie kart przez `?id=`. Ulubione są zapisywane lokalnie w przeglądarce.
+Mobilny katalog aktywności dla dzieci i pedagogów. Interfejs jest w języku niemieckim (de-AT). Katalog publiczny pokazuje wyłącznie opublikowane aktywności z Supabase. Identyfikatory i aliasy umożliwiają otwieranie kart przez `?id=`. Katalog, panel i materiały Ankeruhr domyślnie korzystają z motywu systemowego (**System**). Po wybraniu **Hell** lub **Dunkel** przeglądarka zapamiętuje ustawienie dla całej aplikacji.
 
 ## GitHub Pages
 
@@ -12,9 +12,11 @@ Katalog odświeża się po wejściu na stronę, po powrocie do karty i po inform
 
 ## Jak szukać
 
-Siedem skrótów prowadzi do głównych kategorii. **IT/Technologie** obejmuje projekty cyfrowe i technikę. **Gesellschaft** łączy pomysły związane z ludźmi, kulturą i życiem grupy. [Przegląd kategorii i materiałów BiM](docs/taksonomia.md) wyjaśnia dobór skrótów.
+Zakładka **Schule** zawiera sześć kategorii zajęć szkolnych. **Alle** pokazuje wszystkie kategorie tej zakładki. [**Ausflüge**](https://rudolphreti.github.io/WonderLynx2/?topic=trips) zawiera wycieczki, domyślnie od miejsca położonego najbliżej szkoły. Można je też ułożyć według czasu dojazdu lub liczby przesiadek. Wyszukiwanie i losowanie działają w obrębie wybranej zakładki. [Opis kategorii i materiały BiM](docs/taksonomia.md).
 
-Klasy widać w szczegółach pomysłu, filtrach i panelu administratora. W oknie **Schlagwörter** wybierz tagi, np. **Musik** i **Glockenspiel**. Każda kolejna liczba pokazuje, ile kart spełni wszystkie warunki po dodaniu tego słowa. Zaznaczone tagi zostają u góry. Kliknij ponownie, żeby usunąć warunek. Zamknięcie okna bez zatwierdzania zachowuje poprzednie filtry.
+Okno **Filter** zajmuje cały ekran. Liczba kolumn tagów zależy od szerokości ekranu. Wybranie kilku klas w sekcji **Klassen** pokazuje karty pasujące do przynajmniej jednej z nich. W sekcji **Schlagwörter** muszą pasować wszystkie wybrane tagi. Liczby w nawiasach pokazują liczbę pasujących kart. Zaznaczone tagi zostają u góry. Zamknięcie okna bez zatwierdzania zachowuje poprzednie filtry.
+
+Klasy widać w szczegółach pomysłu, filtrach i panelu administratora. [Migracja 08-grades.sql](supabase/08-grades.sql) przenosi przypisania klas z tagów do osobnego pola `grades`. Uruchom ją przed aktualizacją panelu w starszej instalacji.
 
 Pory roku można łączyć z innymi tagami. W panelu zaznacz je na karcie w sekcji **Jahreszeiten**. Brak zaznaczenia pozostawia kartę bez wyróżnienia sezonowego. Dostępność atrakcji i godziny otwarcia trzeba sprawdzić osobno.
 

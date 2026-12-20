@@ -1,18 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { publishedActivities } from '../supabase.js';
-import { prepare, results, normalTags, gradesOf, resolveId } from '../catalog.js';
+import { prepare, results, separateGrades, resolveId } from '../catalog.js';
 
-test('admin classes round-trip separately from existing tags and are searchable', () => {
+test('grades are separate from keywords and older grade labels remain readable', () => {
   const tags = ['Physik', '1. Klasse', 'Experiment', '3. Klasse'];
-  assert.deepEqual(normalTags(tags), ['Physik','Experiment']);
-  assert.deepEqual(gradesOf(tags), ['1. Klasse','3. Klasse']);
-  assert.deepEqual(gradesOf(['Experiment']), []);
-  const a = prepare({ref: null, id:'1', title:'Idee', topic:'art', tags});
-  assert.equal(a.topic, 'art');
-  assert.deepEqual(results([a], {tags:['3. Klasse']}), [a]);
-  assert.deepEqual(results([a], {tags:['4. Klasse']}), []);
+  assert.deepEqual(separateGrades({tags}), {grades:[1,3],tags:['Physik','Experiment']});
+  const a = prepare({ref:null,id:'1',title:'Idee',topic:'art',tags});
+  assert.deepEqual(a.grades,[1,3]);
+  assert.deepEqual(a.tags,['Physik','Experiment']);
+  assert.deepEqual(results([a], {grades:[3]}), [a]);
+  assert.deepEqual(results([a], {grades:[4]}), []);
+  assert.deepEqual(results([a], {tags:['3. Klasse']}), []);
   assert.equal(prepare({...a,ref:'WL-001',topic:'sport'}).topic, 'sport');
+});
+
+test('school and trips stay separate, matching any chosen grade and every keyword', () => {
+  const cards = [['art',[1]],['tech',[3,4]],['art',[]],['trips',[4]],['music',[4]]].map(([topic,grades],i) =>
+    prepare({id:i,topic,grades,title:'Projekt',tags:i===4 ? ['Spiel'] : ['Spiel','Wien']}));
+  const ids = options => results(cards,options).map(a => a.id);
+  assert.deepEqual(ids({topic:'school'}), [0,1,2,4]);
+  assert.deepEqual(ids({topic:'school',grades:[1,4],tags:['Spiel','Wien']}), [0,1]);
+  assert.deepEqual(ids({topic:'trips',grades:[4]}), [3]);
+  assert.deepEqual(ids({topic:'music', grades:[3]}), []);
 });
 
 test('public Supabase request includes only published projects and no notes or administrative fields', async t => {
@@ -20,7 +30,7 @@ test('public Supabase request includes only published projects and no notes or a
     assert.equal(endpoint.pathname, '/rest/v1/wl_activities');
     assert.equal(endpoint.searchParams.get('visibility'),'eq.published');
     const fields = endpoint.searchParams.get('select').split(',');
-    assert.ok(fields.includes('steps') && fields.includes('safety'));
+    assert.ok(fields.includes('steps') && fields.includes('safety') && fields.includes('grades'));
     for (const field of ['*','trial_status','readiness','body']) assert.ok(!fields.includes(field));
     assert.deepEqual(Object.keys(options.headers), ['apikey']);
     assert.equal(options.credentials,'omit');
@@ -45,7 +55,7 @@ test('trip limits include direct travel, use the upper estimate and never turn m
     {km:2, min:25, max:35, transfers:1, cost:'paid'},
     {cost:'free'},
     null
-  ].map((trip,i) => prepare({trip, topic:'trips',title:['Z','B','A','C'][i], tags:['4. Klasse']}));
+  ].map((trip,i) => prepare({trip, topic:'trips',title:['Z','B','A','C'][i], tags:[],grades:[4]}));
   const titles = tripFilters => results(trips,{topic:'trips',tripFilters}).map(a=>a.title).join('');
   assert.equal(titles(), 'BZAC');
   assert.equal(titles({order:'az'}),'ABCZ');
@@ -57,7 +67,7 @@ test('trip limits include direct travel, use the upper estimate and never turn m
   assert.equal(titles({cost:'free'}),'ZA');
   assert.equal(titles({cost:'free',km:'5'}),'');
   assert.equal(results(trips,{tripFilters:{km:'5'}}).length,4);
-  assert.equal(results(trips,{topic:'trips',tags:['1. Klasse']}).length,0);
+  assert.equal(results(trips,{topic:'trips',grades:[1]}).length,0);
 });
 
 test('older catalogues without trip data still load the app links', async t => {

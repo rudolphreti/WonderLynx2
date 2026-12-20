@@ -8,7 +8,7 @@ export const baseline = json('../data.json').activities.filter(a => !['WL-079','
 export function examples() {
   return [...baseline,...additions].map(a => {
     const {extraTags = [],...patch} = changes[a.ref] ?? {};
-    return {visibility:'draft', app_ids:[], ...a, ...patch,
+    return {visibility:'draft', grades:[], app_ids:[], ...a, ...patch,
       topic:prepare(a).topic, tags:[...new Set([...(patch.tags ?? a.tags),...extraTags])]};
   });
 }

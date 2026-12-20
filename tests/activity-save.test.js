@@ -5,7 +5,7 @@ import { reconcile, saveExisting } from '../admin/activity-save.js';
 
 const { createClient } = createRequire(new URL('../admin/package.json',import.meta.url))('@supabase/supabase-js');
 const base = {id:'a',title:'ANTON-Lernfenster',description:'Original',visibility:'published',
-  tags:['Digitales Lernen','Selbständigkeit','1. Klasse'],edit_version:1};
+  tags:['Digitales Lernen','Selbständigkeit'],grades:[1],edit_version:1};
 
 test('a stale ANTON form accepts an already saved title and only updates new edits', () => {
   const current = {...base,title:'ANTON',app_ids:['app'],steps:'Neu',edit_version:2};
@@ -16,11 +16,12 @@ test('a stale ANTON form accepts an already saved title and only updates new edi
 });
 
 test('grade changes coexist with text tags, but incompatible selections need review', () => {
-  const tags = ['Digitales Lernen','2. Klasse'];
-  const current = {...base,tags};
-  assert.deepEqual(reconcile(base,current,{tags:[...base.tags.slice(0,2),'3. Klasse']}).conflicts,['tags']);
-  assert.deepEqual(reconcile(base,{...base,tags:[...base.tags,'App']},{tags:[...base.tags,'2. Klasse']}),
-    {changes:{tags:['Digitales Lernen','Selbständigkeit','App','1. Klasse','2. Klasse']},conflicts:[]});
+  const current = {...base,grades:[2]};
+  assert.deepEqual(reconcile(base,current,{grades:[3]}).conflicts,['grades']);
+  assert.deepEqual(reconcile(base,{...base,tags:[...base.tags,'App']},{grades:[1,2]}),
+    {changes:{grades:[1,2]},conflicts:[]});
+  assert.deepEqual(reconcile(base,current,{tags:['Digitales Lernen']}),
+    {changes:{tags:['Digitales Lernen']},conflicts:[]});
 });
 
 test('publishing an unseen revision or saving across a visibility change requires review', () => {
