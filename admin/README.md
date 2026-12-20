@@ -19,11 +19,13 @@ In der Tabelle kannst du **Sichtbarkeit** und **Klassen** für mehrere Projekte 
 
 Klicke auf Titel oder Bild, um ein Projekt zu öffnen. Schreibe in der Kurzbeschreibung in ein bis zwei Sätzen, was die Kinder tun oder beobachten. Für Ablauf, Materialien, Lernziele und Sicherheit gibt es eigene Felder. Persönliche Daten von Kindern gehören nicht in die Eingabefelder.
 
-Unter **Jahreszeiten** kannst du Frühling, Sommer, Herbst und Winter einzeln oder zusammen auswählen. Lass die Kästchen frei, wenn keine Jahreszeit besonders gut passt. Im Katalog und in der Verwaltung findest du die Jahreszeiten als Schlagwörter. Änderungen an den Klassen in der Tabelle behalten die Jahreszeiten bei.
+Bei **Jahreszeiten** und **Schulfächer** kannst du jeweils mehrere Kästchen ankreuzen. Du kannst auch alle frei lassen. In der Projektliste findest du solche Karten über **Nicht zugeordnet** im jeweiligen Filter. Mit **Zurücksetzen** entfernst du alle Filter.
+
+Wähle die Fächer nach der Aufgabe für die Kinder aus. Bei einem Versuch mit Wasser passt zum Beispiel **Sachunterricht** als Fach. **Wasser**, **Physik** und **Experiment** können als Schlagwörter genauer beschreiben, worum es geht. Die Jahreszeiten zeigen, wann eine Idee besonders gut passt. Bitte die Öffnungszeiten für Ausflüge gesondert prüfen.
 
 Wenn du bei einem bestehenden Projekt die Sichtbarkeit, Klassen oder verknüpften Apps änderst, wähle **In Tabelle übernehmen** und speichere anschließend unten in der Liste. Das gilt auch für Projekte mit offenen Tabellenänderungen. Reine Textänderungen und neue Projekte lassen sich direkt speichern. Private Notizen werden separat gespeichert und bleiben für Besucher unsichtbar.
 
-Die Klassen stehen als Zahlen von 1 bis 4 im eigenen Feld `grades`. Bei älteren Installationen vor dem Update [08-grades.sql](../supabase/08-grades.sql) ausführen. Die Migration überträgt die bisherigen Klassenzuordnungen aus den Schlagwörtern. Ältere Angaben zur Einsatzbereitschaft und zu Gruppenversuchen bleiben in der Datenbank erhalten. Die Verwaltung verwendet diese Felder nicht mehr.
+Die Klassen stehen als Zahlen von 1 bis 4 im eigenen Feld `grades`. Bei älteren Installationen vor dem Update [08-grades.sql](../supabase/08-grades.sql) ausführen. Danach [09-seasons-subjects.sql](../supabase/09-seasons-subjects.sql) ausführen. Die Felder `seasons` und `subjects` sind von den Schlagwörtern in `tags` unabhängig. Bei der ersten Migration werden die bisherigen Zuordnungen übernommen und die Fächer der bestehenden Projekte ergänzt. Ältere Angaben zur Einsatzbereitschaft und zu Gruppenversuchen bleiben in der Datenbank erhalten. Die Verwaltung verwendet diese Felder nicht mehr.
 
 ## Apps und private Anhänge
 

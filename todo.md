@@ -22,7 +22,7 @@ Kolejne decyzje dotyczą dostępu do Drive i sprawdzenia kart z pedagogami. Wido
 - [x] Dodać motyw systemowy, jasny i ciemny. Zapamiętać ręczny wybór w przeglądarce.
 
 - [x] Ujednolicić nazwy **IT/Technologie** i **Gesellschaft** w katalogu i w panelu. Usunąć klasy z kafelków, zachowując filtry i szczegóły.
-- [x] **Dodać pory roku do taksonomii** niezależnie od decyzji o kategoriach. Uwzględnić wszystkie cztery pory roku (Frühling, Sommer, Herbst, Winter).
+- [x] Wydzielić **Jahreszeiten** i **Schulfächer** z tagów w Supabase, filtrach, szczegółach i panelu. Zachować cztery pory roku i powiązać zadania z przedmiotami austriackiej Volksschule.
 - [x] **Rozbudować filtrowanie według tagów.**
   - [x] Dopasowywać liczbę kolumn do szerokości okna. Każda litera pozostaje ze swoimi tagami w jednej kolumnie. Tagi zawijają się w obrębie grupy.
   - [x] Posortować tagi alfabetycznie zgodnie z językiem interfejsu (`de-AT`). Każdą grupę poprzedzić nagłówkiem z odpowiednią literą alfabetu.

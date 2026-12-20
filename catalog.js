@@ -26,9 +26,39 @@ export function separateGrades({grades, tags}) {
   return {grades:gradeLevels.filter(grade => values.includes(grade)), tags:tags.filter(tag => !isGradeLabel(tag))};
 }
 
-export const seasonTags = ['Frühling', 'Sommer', 'Herbst', 'Winter'];
-export const seasonsOf = tags => seasonTags.filter(tag => tags.includes(tag));
-export const freeTags = tags => tags.filter(tag => !seasonTags.includes(tag));
+export const seasons = ['Frühling', 'Sommer', 'Herbst', 'Winter'];
+export const schoolSubjects = [
+  'Deutsch', 'Mathematik', 'Sachunterricht', 'Lebende Fremdsprache',
+  'Musik', 'Kunst und Gestaltung', 'Technik und Design', 'Bewegung und Sport',
+  'Religion', 'Verkehrs- und Mobilitätsbildung'
+];
+const aliases = {
+  Mathe:'Mathematik', Englisch:'Lebende Fremdsprache',
+  Kunst:'Kunst und Gestaltung', 'Bildnerische Erziehung':'Kunst und Gestaltung',
+  Technik:'Technik und Design', Design:'Technik und Design', Werken:'Technik und Design',
+  Bewegung:'Bewegung und Sport', Sport:'Bewegung und Sport', Turnen:'Bewegung und Sport'
+};
+const seasonNames = new Map(seasons.map(s => [normalize(s),s]));
+const subjectNames = new Map([...schoolSubjects.map(s => [normalize(s),s]),
+  ...Object.entries(aliases).map(([name,s]) => [normalize(name),s])]);
+
+export function reservedGroup(tag) {
+  if (isGradeLabel(tag)) return 'Klassen';
+  if (seasonNames.has(normalize(tag))) return 'Jahreszeiten';
+  if (subjectNames.has(normalize(tag))) return 'Schulfächer';
+}
+
+// Only old exports lack these fields. An explicit empty selection must stay empty.
+export function classify(activity) {
+  const {grades, tags} = separateGrades(activity);
+  const selectedSeasons = activity.seasons ?? tags.map(tag => seasonNames.get(normalize(tag)));
+  const selectedSubjects = activity.subjects ?? tags.map(tag => subjectNames.get(normalize(tag)));
+  return {
+    grades, seasons:seasons.filter(s => selectedSeasons.includes(s)),
+    subjects:schoolSubjects.filter(s => selectedSubjects.includes(s)),
+    tags:tags.filter(tag => !reservedGroup(tag))
+  };
+}
 
 // The search term IT should not match words like „mit“ or „Zeit“.
 export const matchesTerm = (text, term) => term === 'it' ? /\bit\b/u.test(text) : text.includes(term);
@@ -47,7 +77,7 @@ export function tagGroups(matches, selected, query = '') {
   const needle = normalize(query);
   for (const activity of matches) {
     for (const tag of new Set(activity.tags)) {
-      if (!isGradeLabel(tag) && !selected.has(tag) && matchesTerm(normalize(tag), needle)) {
+      if (!reservedGroup(tag) && !selected.has(tag) && matchesTerm(normalize(tag), needle)) {
         counts.set(tag, (counts.get(tag) ?? 0) + 1);
       }
     }
@@ -78,11 +108,12 @@ export function prepare(activity) {
   const topic = Object.hasOwn(topics, activity.topic) ? activity.topic :
     Object.keys(topics).find(key => topics[key][1].includes(ref));
   const { title, description, steps, materials, summary, benefits } = activity;
-  const {tags, grades} = separateGrades(activity);
+  const classifications = classify(activity);
   const tools = (activity.apps ?? []).flatMap(app => [app.name, app.label]);
   const exercise = classroomExercise(activity);
-  const text = [activity.ref, title, activity.trip?.route, ...tools, exercise && 'Arbeitsblatt', exercise?.title, exercise?.materials, ...(exercise?.steps ?? []), exercise?.question, summary, description, steps, materials, benefits, ...tags, ...grades.map(gradeLabel), topics[topic]?.[0]].join(' ');
-  return { ...activity, topic, tags, grades, invitation: invitation(description), search: normalize(text), name: normalize(title) };
+  const text = [activity.ref, title, activity.trip?.route, ...tools, exercise && 'Arbeitsblatt', exercise?.title, exercise?.materials, ...(exercise?.steps ?? []), exercise?.question, summary, description, steps, materials, benefits, ...classifications.tags, ...classifications.grades.map(gradeLabel),
+    ...classifications.seasons, ...classifications.subjects, topics[topic]?.[0]].join(' ');
+  return { ...activity, topic, ...classifications, invitation: invitation(description), search: normalize(text), name: normalize(title) };
 }
 
 export const costs = {free:'Kostenlos', paid:'Kostenpflichtig', variable:'Je nach Angebot'};
@@ -141,11 +172,18 @@ export function tripControls(container, render) {
   };
 }
 
-export function results(activities, { query = '', topic, tags = [], grades = [], pilot, tripFilters }) {
+// Choose any value in a group, but require a match in every active group.
+export const filterFields = ['grades', 'seasons', 'subjects'];
+export function matchesGroups(activity, selection, except) {
+  return filterFields.every(field => field === except || !selection[field]?.length ||
+    selection[field].some(value => activity[field].includes(value)));
+}
+
+export function results(activities, { query = '', topic, tags = [], pilot, tripFilters, ...selection }) {
   const terms = normalize(query).split(' ');
   const matches = activities.filter(a =>
     (topic === 'school' ? a.topic !== 'trips' : !topic || topic === a.topic) &&
-    (!pilot || a.pilot) && (!grades.length || grades.some(grade => a.grades.includes(grade))) &&
+    (!pilot || a.pilot) && matchesGroups(a, selection) &&
     tags.every(tag => a.tags.includes(tag)) &&
     terms.every(term => matchesTerm(a.search, term))
   );

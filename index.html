@@ -66,14 +66,18 @@
     <form method="dialog">
       <div class="filter-head">
         <h2 id="filter-title">Filter</h2>
-        <p id="tag-hint">Wähle passende Klassen und Schlagwörter aus.</p>
+        <p id="tag-hint">Du kannst mehrere Filter kombinieren.</p>
         <button type="button" class="circle" aria-label="Schließen" id="cancel-filters"><i data-icon="close"></i></button>
         <input id="tag-search" type="search" aria-label="Schlagwörter suchen" aria-describedby="tag-hint" placeholder="Schlagwort suchen">
       </div>
       <label id="pilot-option" hidden><input type="checkbox" id="pilot"> Nur Pilotideen</label>
-      <div id="grade-filter" role="group" aria-labelledby="grade-heading">
-        <h3 id="grade-heading">Klassen</h3>
-        <div id="grade-options"></div>
+      <div id="filter-groups">
+        <button type="button" id="grade-heading" aria-controls="grade-options">Klassen</button>
+        <button type="button" id="season-heading" aria-controls="season-options">Jahreszeiten</button>
+        <button type="button" id="subject-heading" aria-controls="subject-options">Schulfächer</button>
+        <div id="grade-options" role="group" aria-labelledby="grade-heading"></div>
+        <div id="season-options" role="group" aria-labelledby="season-heading"></div>
+        <div id="subject-options" role="group" aria-labelledby="subject-heading"></div>
       </div>
       <div class="tag-heading"><h3>Schlagwörter</h3><span>Alle gewählten Wörter müssen passen.</span></div>
       <div id="chosen-tags" role="group" aria-label="Ausgewählt" hidden></div>

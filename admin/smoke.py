@@ -26,7 +26,7 @@ def b64(v):
     return base64.urlsafe_b64encode(json.dumps(v).encode()).decode().strip('=')
 jwt = b64(dict(alg='HS256', typ='JWT')) + '.' + b64(dict(sub=uid, exp=int(time.time()) + 3600, role='authenticated')) + '.c2FtcGxl'
 note = None
-sample = dict(id=uid, title='Testprojekt', description='Beschreibung', ref='WL-001', tags=['Test'], grades=[], topic='art', visibility='draft', trial_status='unknown', readiness='unknown', images=['WL-001.webp'], safety=None, materials=None, steps=None, benefits=None)
+sample = dict(id=uid, title='Testprojekt', description='Beschreibung', ref='WL-001', tags=['Test'], grades=[], seasons=[], subjects=[], topic='art', visibility='draft', trial_status='unknown', readiness='unknown', images=['WL-001.webp'], safety=None, materials=None, steps=None, benefits=None)
 
 tool_id = '11220000-1122-4123-a222-555555555555'
 tool = dict(id=tool_id,name='Karten',label='Karten öffnen',url='https://example.org/',status='active',revision=0)
@@ -229,12 +229,14 @@ with sync_playwright() as pw:
         expect(q('.card')).to_contain_text('Interessenwolke')
         q('.card').click()
         q('#editor-seasons input[value=Herbst]').check()
+        q('#editor-subjects input[value=Mathematik]').check()
         q('#save').click()
         expect(q('#result')).to_contain_text('gespeichert')
         q('#close').click()
         q('.card').click()
         expect(q('#editor-seasons input[value=Herbst]')).to_be_checked()
-        expect(q('[name=tags]')).not_to_have_value(re.compile('.*Herbst.*'))
+        expect(q('#editor-subjects input[value=Mathematik]')).to_be_checked()
+        expect(q('[name=tags]')).not_to_have_value(re.compile('.*(Herbst|Mathematik).*'))
         q('#close').click()
         q('#reset').click()
         q('#by-topic').select_option('trips')
@@ -382,6 +384,13 @@ with sync_playwright() as pw:
     expect(q('#cards input').first).not_to_be_checked()
     q('.card').click()
     q('[name=description]').fill('Beschreibung 2')
+    for value,group in [('Winter','Jahreszeiten'),('Mathematik','Schulfächer'),('2. Klasse','Klassen')]:
+        q('[name=tags]').fill(value)
+        q('#save').click()
+        expect(q('#result')).to_contain_text(group)
+    q('#editor-seasons input[value=Sommer]').check()
+    q('#editor-subjects input[value=Sachunterricht]').check()
+    q('#editor-subjects input[value=Mathematik]').check()
     q('[name=tags]').fill('Physik, Experiment')
     q('#save').click()
     expect(q('#result')).to_contain_text('gespeichert')
@@ -390,7 +399,15 @@ with sync_playwright() as pw:
     expect(q('#note-result')).to_contain_text('gespeichert')
     assert note == 'Notatka'
     assert sample['description'] == 'Beschreibung 2' and sample['tags'] == ['Physik', 'Experiment']
+    assert sample['seasons'] == ['Sommer'] and sample['subjects'] == ['Mathematik','Sachunterricht']
     q('#close').click()
+    expect(q('#by-tag option')).to_have_text(['Alle','Experiment','Physik'])
+    for selector,values in [('#by-season',['Winter','Sommer']),('#by-subject',['Musik','Sachunterricht'])]:
+        q(selector).select_option(values[0])
+        expect(q('.card')).to_have_count(0)
+        q(selector).select_option(values[1])
+        expect(q('.card')).to_have_count(1)
+    q('#reset').click()
     checks = q('#cards input[type=checkbox]')
     checks.nth(0).check()
     checks.nth(2).check()
@@ -454,7 +471,7 @@ with sync_playwright() as pw:
     expect(checks.nth(3)).not_to_be_checked()
     assert 2 not in sample['grades']
     checks.nth(1).check()
-    sample['tags'].extend(['Natur','Sommer'])
+    sample['tags'].extend(['Natur','Spiel'])
     sample['edit_version'] += 1
     q('#commit').click()
     expect(q('#batch')).to_be_hidden()
@@ -489,7 +506,10 @@ with sync_playwright() as pw:
             public.locator('#' + mode).click()
             expect(public.locator('.activity-card')).not_to_contain_text('Klasse')
         public.locator('#filter').click()
-        expect(public.locator('#tags')).not_to_contain_text('Klasse')
+        expect(public.locator('#tags')).not_to_contain_text(re.compile(r'\d\. Klasse|Sommer|Mathematik|Sachunterricht'))
+        public.locator('#subject-options [value=Mathematik]').click()
+        public.locator('#season-options [value=Sommer]').click()
+        expect(public.locator('#apply')).to_contain_text('1 Treffer')
         public.locator('#grade-options button[value="1"]').click()
         expect(public.locator('#grade-options button[value="1"]')).to_have_attribute('aria-pressed','true')
         # Resize the open picker. Each initial stays with its tags in one column.
@@ -511,7 +531,9 @@ with sync_playwright() as pw:
         expect(public.locator('#tags h4')).not_to_have_count(0)
         public.locator('#cancel-filters').click()
         public.locator('.activity-card a').click()
-        expect(public.locator('#detail .links')).not_to_contain_text('Klasse')
+        expect(public.locator('#detail .links')).not_to_contain_text(re.compile('Klasse|Sommer|Mathematik|Sachunterricht'))
+        expect(public.locator('#detail .classifications')).to_contain_text('Sommer')
+        expect(public.locator('#detail .classifications')).to_contain_text('Sachunterricht')
         expect(public.locator('#detail .grade-line')).to_have_text('1. Klasse · 2. Klasse · 3. Klasse')
         expect(public.locator('#detail')).to_contain_text('Beschreibung 2')
         expect(public.locator('body')).not_to_contain_text('Notatka')

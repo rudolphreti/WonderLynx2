@@ -14,11 +14,11 @@ Katalog odświeża się po wejściu na stronę, po powrocie do karty i po inform
 
 Zakładka **Schule** zawiera sześć kategorii zajęć szkolnych. **Alle** pokazuje wszystkie kategorie tej zakładki. [**Ausflüge**](https://rudolphreti.github.io/WonderLynx2/?topic=trips) zawiera wycieczki, domyślnie od miejsca położonego najbliżej szkoły. Można je też ułożyć według czasu dojazdu lub liczby przesiadek. Wyszukiwanie i losowanie działają w obrębie wybranej zakładki. [Opis kategorii i materiały BiM](docs/taksonomia.md).
 
-Okno **Filter** zajmuje cały ekran. Liczba kolumn tagów zależy od szerokości ekranu. Wybranie kilku klas w sekcji **Klassen** pokazuje karty pasujące do przynajmniej jednej z nich. W sekcji **Schlagwörter** muszą pasować wszystkie wybrane tagi. Liczby w nawiasach pokazują liczbę pasujących kart. Zaznaczone tagi zostają u góry. Zamknięcie okna bez zatwierdzania zachowuje poprzednie filtry.
+Okno **Filter** zajmuje cały ekran. Na małym ekranie stuknij nazwę grupy, aby ją rozwinąć. W każdej z grup **Klassen**, **Jahreszeiten** i **Schulfächer** można wybrać kilka wartości. W obrębie grupy wystarczy jedna z nich. Karta musi spełniać warunki wszystkich użytych grup i zawierać wszystkie wybrane **Schlagwörter**. Na przykład zaznaczenie **Sommer** i **Winter** wraz z **Sachunterricht** wyszuka zajęcia z tego przedmiotu na lato lub zimę.
 
-Klasy widać w szczegółach pomysłu, filtrach i panelu administratora. [Migracja 08-grades.sql](supabase/08-grades.sql) przenosi przypisania klas z tagów do osobnego pola `grades`. Uruchom ją przed aktualizacją panelu w starszej instalacji.
+Każdy licznik przy klasie, porze roku lub przedmiocie uwzględnia pozostałe grupy i wybrane tagi. Zakładki **Schule** i **Ausflüge** pokazują przedmioty przypisane do opublikowanych kart w danej zakładce. Wyszukiwarka katalogu uwzględnia wszystkie grupy, a pole **Schlagwort suchen** przeszukuje tylko tagi. Zamknięcie okna bez zatwierdzenia zachowuje poprzednie filtry.
 
-Pory roku można łączyć z innymi tagami. W panelu zaznacz je na karcie w sekcji **Jahreszeiten**. Brak zaznaczenia pozostawia kartę bez wyróżnienia sezonowego. Dostępność atrakcji i godziny otwarcia trzeba sprawdzić osobno.
+Klasy, pory roku i przedmioty widać w szczegółach pomysłu, filtrach i panelu administratora. W starszej instalacji przed aktualizacją panelu uruchom kolejno [08-grades.sql](supabase/08-grades.sql) i [09-seasons-subjects.sql](supabase/09-seasons-subjects.sql). Migracje przenoszą przypisania do osobnych pól `grades`, `seasons` i `subjects`. Druga migracja dodaje także [powiązania z przedmiotami Volksschule](docs/taksonomia.md) na podstawie opisów istniejących kart. Ponowne uruchomienie zachowuje zmiany administratora, w tym ręcznie wyczyszczone pola.
 
 W starszych bazach [migracja 07-topics.sql](supabase/07-topics.sql) przypisuje 30 kart z dawnej kategorii **Wissen** do nowych kategorii. Pomija karty z kategorią zmienioną już przez redaktora.
 

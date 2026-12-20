@@ -36,7 +36,7 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 #stats button{display:grid;gap:4px;text-align:left;border-radius:18px;padding:18px}
 #stats button b{font-size:1.85rem;color:var(--green)}
 #stats button:hover{background:#e5f4ed}
-.filters{grid-template-columns:1.6fr repeat(4,1fr) auto;align-items:end;margin:22px 0 12px}
+.filters{grid-template-columns:1.4fr repeat(3,minmax(0,1fr));align-items:end;margin:22px 0 12px}
 .toolbar{margin:10px 0}
 #projects{width:100%;border-spacing:0 7px;table-layout:fixed;text-align:left}
 #projects .visibility{width:18%}
@@ -74,9 +74,16 @@ input,select,textarea{width:100%;min-width:0;padding:10px 12px;font:600 1rem Nun
 .grade-picker label:has(:checked){background:#ddf3e7;border-color:#96cbb1;color:#075346}
 .grade-picker label:hover{border-color:var(--green)}
 .grade-picker input{width:15px;height:15px;margin:0;padding:0;cursor:pointer;accent-color:var(--green)}
-#editor-seasons .grade-picker{max-width:none;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}
-#editor-seasons{gap:7px}
-#editor-seasons legend,#editor-grades legend{font-size:.9rem;font-weight:850;margin-bottom:6px;padding:0}
+#editor-seasons .grade-picker,#editor-subjects .grade-picker{max-width:none;gap:7px}
+#editor-subjects .grade-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){
+  #editor-seasons .grade-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #editor-subjects .grade-picker{grid-template-columns:minmax(0,1fr)}
+}
+#editor-subjects label{justify-content:flex-start;padding:6px 9px;gap:7px;line-height:1.25;hyphens:auto}
+#editor-subjects input{flex-shrink:0}
+#editor-seasons,#editor-subjects{gap:7px}
+#editor-subjects legend,#editor-seasons legend,#editor-grades legend{font-size:.9rem;font-weight:850;margin-bottom:6px;padding:0}
 #save-status:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;padding:11px 20px;width:max-content;max-width:92vw;color:white;background:#075e53;box-shadow:0 5px 20px #132e3820;border-radius:12px;pointer-events:none}
 #save-status.error{background:#9e3326}
 #dashboard:has(#batch:not([hidden])){padding-bottom:105px}
@@ -131,7 +138,7 @@ fieldset{padding:0}
 [role=status]:not(.error){color:var(--green)}
 [role=alert]:empty,[role=status]:empty{display:none}
 @media(max-width:1020px){
-.filters{grid-template-columns:repeat(3,1fr)}
+.filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 .filters label:first-child{grid-column:span 2}
 }
 @media(max-width:970px){
@@ -149,7 +156,8 @@ fieldset{padding:0}
 }
 @media(max-width:680px){
 .columns{grid-template-columns:1fr}
-.filters{grid-template-columns:1fr 1fr;gap:9px}
+.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.filters button{grid-column:span 2}
 .filters button{min-height:44px}
 #cards tr{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
 #cards select{font-size:.82rem;padding-left:4px}

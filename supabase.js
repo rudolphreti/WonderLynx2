@@ -23,7 +23,7 @@ export async function publishedActivities() {
   const select = 'id,ref,title,description,steps,materials,benefits,safety,topic,tags,images,legacy_ids,visibility';
   const params = {visibility:'eq.published', order:'ref.asc.nullslast,title.asc,id.asc'};
   let result;
-  for (const suffix of [',app_ids,trip,grades', ',app_ids,trip', ',app_ids', '']) {
+  for (const suffix of [',app_ids,trip,grades,seasons,subjects', ',app_ids,trip,grades', ',app_ids,trip', ',app_ids', '']) {
     result = await read('wl_activities', {...params, select:select + suffix});
     if (result.status !== 400 || (await result.json()).code !== '42703') break;
   }

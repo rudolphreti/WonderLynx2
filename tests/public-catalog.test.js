@@ -30,7 +30,7 @@ test('public Supabase request includes only published projects and no notes or a
     assert.equal(endpoint.pathname, '/rest/v1/wl_activities');
     assert.equal(endpoint.searchParams.get('visibility'),'eq.published');
     const fields = endpoint.searchParams.get('select').split(',');
-    assert.ok(fields.includes('steps') && fields.includes('safety') && fields.includes('grades'));
+    assert.ok(['steps','safety','grades','seasons','subjects'].every(field => fields.includes(field)));
     for (const field of ['*','trial_status','readiness','body']) assert.ok(!fields.includes(field));
     assert.deepEqual(Object.keys(options.headers), ['apikey']);
     assert.equal(options.credentials,'omit');
@@ -81,4 +81,15 @@ test('older catalogues without trip data still load the app links', async t => {
     return Response.json([{visibility:'published',app_ids:['x']}]);
   });
   assert.equal((await publishedActivities())[0].apps[0].name,'Test');
+});
+
+test('public client can read the previous schema while the database is being upgraded', async t => {
+  t.mock.method(globalThis,'fetch',async endpoint => {
+    const columns = endpoint.searchParams.get('select').split(',');
+    assert.ok(columns.includes('grades'));
+    if (columns.includes('subjects')) return Response.json({code:'42703'}, {status:400});
+    return Response.json([{title:'Eis',topic:'nature',visibility:'published',grades:[2],tags:['Winter','Musik','Wasser']}]);
+  });
+  const [a] = (await publishedActivities()).map(prepare);
+  assert.deepEqual([a.grades,a.seasons,a.subjects,a.tags],[[2],['Winter'],['Musik'],['Wasser']]);
 });

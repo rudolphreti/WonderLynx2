@@ -1,6 +1,6 @@
 import '../theme.js';
 import { createClient } from '@supabase/supabase-js';
-import { normalize, matchesTerm, topics, costs, tripFacts, tripControls, filterTrips, gradeLevels, gradeLabel, isGradeLabel, seasonTags, seasonsOf, freeTags } from '../catalog.js';
+import { normalize, matchesTerm, topics, costs, tripFacts, tripControls, filterTrips, gradeLevels, gradeLabel, reservedGroup, seasons, schoolSubjects } from '../catalog.js';
 
 import { cardFiles } from './resources.js';
 import { activityColumns, saveExisting } from './activity-save.js';
@@ -33,7 +33,7 @@ function message(target, text = '', error = false) {
 }
 
 function explain(error) {
-  if (error.message === 'Migration 08-grades.sql fehlt.') return error.message;
+  if (error.message === 'Migration 08-grades.sql fehlt.' || error.message === 'Migration 09-seasons-subjects.sql fehlt.') return error.message;
   if (error.code === 'invalid_credentials') return 'Prüfe deine E-Mail-Adresse und dein Passwort.';
   if (error.code === 'email_not_confirmed') return 'Bestätige zuerst deine E-Mail-Adresse in Supabase.';
   if (error.code === '42501') return 'Für diese Aktion fehlt dir die Berechtigung.';
@@ -81,9 +81,8 @@ function thumbnail(img,a) {
 
 function clearFilters() {
   $('#search').value = '';
-  $('#by-tag').value = $('#by-grade').value = $('#by-topic').value = '';
+  for (const filter of $('.filters').querySelectorAll('select')) filter.value = '';
   tripFilters.reset();
-  for (const k of statusKeys) $('#by-' + k).value = '';
 }
 
 function updateTags() {
@@ -97,7 +96,7 @@ function updateTags() {
   if (tags.has(previous)) filter.value = previous;
 }
 
-function tagPicker(title, options) {
+function choicePicker(title, options) {
   const group = element('div', '', 'grade-picker');
   group.setAttribute('role','group');
   group.setAttribute('aria-label',title);
@@ -113,18 +112,22 @@ function tagPicker(title, options) {
   return group;
 }
 
-function markTags(group, tags) {
-  for (const box of group.querySelectorAll('input')) box.checked = tags.some(tag => String(tag) === box.value);
+function markValues(group, values) {
+  for (const box of group.querySelectorAll('input')) box.checked = values.some(value => String(value) === box.value);
 }
 
-function chosenTags(group) {
+function chosenValues(group) {
   return Array.from(group.querySelectorAll('input:checked'), box => box.value);
 }
 
-const gradePicker = title => tagPicker('Klassen · ' + title,gradeLevels);
-const chosenGrades = group => chosenTags(group).map(Number);
+const gradePicker = title => choicePicker('Klassen · ' + title,gradeLevels);
+const chosenGrades = group => chosenValues(group).map(Number);
 const editorGrades = gradePicker('Projekt');
-const editorSeasons = tagPicker('Jahreszeiten',seasonTags);
+const editorSeasons = choicePicker('Jahreszeiten',seasons);
+const editorSubjects = choicePicker('Schulfächer',schoolSubjects);
+$('#editor-subjects').append(editorSubjects);
+for (const season of seasons) $('#by-season').add(new Option(season,season));
+for (const subject of schoolSubjects) $('#by-subject').add(new Option(subject,subject));
 $('#editor-seasons').append(editorSeasons);
 $('#editor-grades').append(editorGrades);
 for (const grade of gradeLevels) $('#by-grade').add(new Option(gradeLabel(grade), grade));
@@ -203,7 +206,7 @@ function syncRow(a) {
   }
   const group = row.querySelector('.grade-picker');
   group.classList.toggle('modified', view.grades.join() !== a.grades.join());
-  markTags(group, view.grades);
+  markValues(group, view.grades);
 }
 
 // Keep the last saved record intact for filters, statistics and conflict checks.
@@ -344,6 +347,8 @@ function render() {
   const terms = normalize($('#search').value).split(' ');
   const tag = $('#by-tag').value;
   const grade = $('#by-grade').value;
+  const season = $('#by-season').value;
+  const subject = $('#by-subject').value;
   const topic = $('#by-topic').value;
   const trips = topic === 'trips' && !reviewing;
   $('#trip-filters').hidden = !trips;
@@ -352,8 +357,10 @@ function render() {
     if (reviewing) return edits.has(a);
     if (topic && topic !== a.topic) return false;
     if (grade === 'unassigned' ? a.grades.length : grade && !a.grades.includes(Number(grade))) return false;
+    if (season === 'unassigned' ? a.seasons.length : season && !a.seasons.includes(season)) return false;
+    if (subject === 'unassigned' ? a.subjects.length : subject && !a.subjects.includes(subject)) return false;
     if (tag && !a.tags.includes(tag)) return false;
-    const text = normalize([a.ref,a.title,a.description,topics[a.topic]?.[0],a.trip?.route,library.search(a),...a.grades.map(gradeLabel),...a.tags].join(' '));
+    const text = normalize([a.ref,a.title,a.description,topics[a.topic]?.[0],a.trip?.route,library.search(a),...a.grades.map(gradeLabel),...a.seasons,...a.subjects,...a.tags].join(' '));
     return terms.every(t=>matchesTerm(text,t)) && statusKeys.every(k => {
       const value = $('#by-' + k).value;
       return !value || a[k] === value;
@@ -412,6 +419,9 @@ async function load() {
     library.reset(apps);
     if (data.some(a => !Array.isArray(a.grades))) {
       throw new Error('Migration 08-grades.sql fehlt.');
+    }
+    if (data.some(a => !Array.isArray(a.seasons) || !Array.isArray(a.subjects))) {
+      throw new Error('Migration 09-seasons-subjects.sql fehlt.');
     }
     items = data;
   }
@@ -518,7 +528,7 @@ $('#logout').onclick = async () => {
 };
 $('.filters').oninput = () => { reviewing = false; render(); };
 $('#reset').onclick = () => { reviewing = false; clearFilters(); render(); };
-$('#new').onclick = () => openEditor({...blank,topic:$('#by-topic').value,tags:[],grades:[]});
+$('#new').onclick = () => openEditor({...blank,topic:$('#by-topic').value,tags:[],grades:[],seasons:[],subjects:[]});
 $('#refresh').onclick = async () => {
   $('#apps').disabled = $('#refresh').disabled = $('#logout').disabled = $('#new').disabled = $('#cards').inert = true;
   try { await load(); message('#notice','Aktualisiert'); }
@@ -536,7 +546,11 @@ function tripValues() {
 }
 
 function snapshot() {
-  return { trip:tripValues(), ...Object.fromEntries(editable.map(k=>[k,fields[k].value])), apps:library.ids(), grades:chosenGrades(editorGrades), seasons:chosenTags(editorSeasons) };
+  return {
+    ...Object.fromEntries(editable.map(k=>[k,fields[k].value])),
+    trip:tripValues(), apps:library.ids(), grades:chosenGrades(editorGrades),
+    seasons:chosenValues(editorSeasons), subjects:chosenValues(editorSubjects)
+  };
 }
 function dirty() {
   return dialog.open && (JSON.stringify(original)!==JSON.stringify(snapshot()) ||
@@ -611,14 +625,14 @@ async function saveActivity(a, changes) {
 
 const labels = {
   title:'Titel',description:'Kurzbeschreibung',steps:'Ablauf',materials:'Material',benefits:'Lernziele',
-  safety:'Sicherheit',topic:'Kategorie',tags:'Schlagwörter',grades:'Klassen',app_ids:'Apps',
+  safety:'Sicherheit',topic:'Kategorie',tags:'Schlagwörter',grades:'Klassen',seasons:'Jahreszeiten',subjects:'Schulfächer',app_ids:'Apps',
   trip:'Ausflug ab der Schule',visibility:'Sichtbarkeit'
 };
 function fieldText(key,value) {
   if (key === 'trip') return [tripFacts(value),value?.route,value?.note,value?.asOf].filter(Boolean).join(' · ') || '—';
   if (key === 'app_ids') return library.search({app_ids:value}) || '—';
   if (key === 'grades') return value.map(gradeLabel).join(', ') || '—';
-  if (key === 'tags') return value.join(', ') || '—';
+  if (['tags','seasons','subjects'].includes(key)) return value.join(', ') || '—';
   if (key === 'topic') return topics[value]?.[0] || '—';
   return states[key]?.[value] || value || '—';
 }
@@ -672,11 +686,12 @@ function showConflict({current,changes,conflicts}) {
 }
 
 function setFields(a) {
-  for (const k of editable) fields[k].value = k === 'tags' ? freeTags(a.tags).join(', ') : a[k] ?? '';
+  for (const k of editable) fields[k].value = k === 'tags' ? a.tags.join(', ') : a[k] ?? '';
   for (const field of tripFields.elements) field.value = a.trip?.[field.name] ?? '';
   library.showPicked(a.app_ids ?? []);
-  markTags(editorGrades, a.grades);
-  markTags(editorSeasons, a.tags);
+  markValues(editorGrades, a.grades);
+  markValues(editorSeasons, a.seasons);
+  markValues(editorSubjects, a.subjects);
 }
 function fillForm(a) {
   setFields(a);
@@ -711,20 +726,18 @@ $('#details').onsubmit = async event => {
   if (values.trip?.min != null && (values.trip.max == null || values.trip.min > values.trip.max)) {
     return message('#result','Gib eine maximale Anfahrtszeit an, die mindestens so lang wie die kürzeste ist.',true);
   }
-  if (creating || JSON.stringify(values.grades) !== JSON.stringify(original.grades)) changes.grades = values.grades;
+  for (const key of ['grades','seasons','subjects']) {
+    if (creating || JSON.stringify(values[key]) !== JSON.stringify(original[key])) changes[key] = values[key];
+  }
   if (JSON.stringify(values.trip) !== JSON.stringify(original.trip)) changes.trip = values.trip;
   if (JSON.stringify(values.apps) !== JSON.stringify(original.apps)) changes.app_ids = values.apps;
   for (const k of editable) {
     if (k === 'tags') {
-      const changedTags = creating || values.tags !== original.tags;
-      if (!changedTags && JSON.stringify(values.seasons) === JSON.stringify(original.seasons)) continue;
-      const tags = changedTags ? [...new Set(values.tags.split(',').map(t=>t.trim()).filter(Boolean))]
-        : freeTags(draft(selected).tags);
-      if (tags.some(isGradeLabel)) return message('#result','Wähle die Klassen über der Kurzbeschreibung aus.',true);
-      if (tags.some(t => seasonTags.some(season => normalize(t) === normalize(season)))) {
-        return message('#result','Wähle die Jahreszeiten über die Kästchen aus.',true);
-      }
-      changes.tags = [...tags,...values.seasons];
+      if (!creating && values.tags === original.tags) continue;
+      const tags = [...new Set(values.tags.split(',').map(t=>t.trim()).filter(Boolean))];
+      const reserved = tags.find(reservedGroup);
+      if (reserved) return message('#result','Für „' + reserved + '“ nutze bitte die Kästchen unter „' + reservedGroup(reserved) + '“.',true);
+      changes.tags = tags;
     } else if (creating || values[k] !== original[k]) {
       changes[k] = values[k].trim() || null;
     }

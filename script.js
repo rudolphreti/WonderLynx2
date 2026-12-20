@@ -1,4 +1,4 @@
-import { classroomExercise, gradeLevels, gradeLabel, tagGroups, prepare, resolveId, results, topics, tripControls, tripFacts } from './catalog.js';
+import { classroomExercise, gradeLevels, gradeLabel, seasons, schoolSubjects, filterFields, matchesGroups, tagGroups, prepare, resolveId, results, topics, tripControls, tripFacts } from './catalog.js';
 
 const $ = selector => document.querySelector(selector);
 const paths = {
@@ -32,7 +32,13 @@ const filters = $('#filters');
 const search = $('#search-input');
 const tripFilters = tripControls($('#trip-filters'), render);
 const startTopic = new URL(location.href).searchParams.get('topic');
-const state = { topic: startTopic === 'trips' ? 'trips' : '', tags: [], grades: [], pilot: false };
+const groups = {
+  grades: { id:'grade', values:gradeLevels, label:gradeLabel },
+  seasons: { id:'season', values:seasons, label:value => value },
+  subjects: { id:'subject', values:schoolSubjects, label:value => value }
+};
+const emptyFilters = () => ({ tags:[], grades:[], seasons:[], subjects:[], pilot:false });
+const state = { topic: startTopic === 'trips' ? 'trips' : '', ...emptyFilters() };
 let activities = [], visible = [], media;
 let loading = false, reloadRequested = false, failed = false;
 
@@ -104,9 +110,9 @@ function find(overrides = {}) {
   });
 }
 
-function reset(topic = '') {
+function reset(topic = '', selection = {}) {
   search.value = '';
-  Object.assign(state, { topic, tags: [], grades: [], pilot: false });
+  Object.assign(state, emptyFilters(), {topic}, selection);
   tripFilters.reset();
   $('#topics').scrollLeft = 0;
   render();
@@ -130,7 +136,7 @@ function render() {
   }
   visible = find();
   $('#heading').textContent = trips ? 'Ausflüge' :
-    (state.topic || state.tags.length || state.grades.length || search.value || state.pilot ? 'Ergebnisse' : 'Alle Aktivitäten');
+    (state.topic || state.tags.length || filterFields.some(field => state[field].length) || search.value || state.pilot ? 'Ergebnisse' : 'Alle Aktivitäten');
   $('#count').textContent = visible.length;
   $('#random').disabled = !visible.length;
   for (const child of $('#topics').children) {
@@ -139,11 +145,13 @@ function render() {
   const selected = $('#selected');
   selected.replaceChildren();
   if (state.pilot) selected.append(control('Pilotideen', 'chip', () => { state.pilot = false; render(); }, 'close'));
-  for (const grade of state.grades) {
-    selected.append(control(gradeLabel(grade), 'chip selected-grade', () => {
-      state.grades = state.grades.filter(value => value !== grade);
-      render();
-    }, 'close'));
+  for (const field of filterFields) {
+    for (const value of state[field]) {
+      selected.append(control(groups[field].label(value), 'chip selected-group', () => {
+        state[field] = state[field].filter(item => item !== value);
+        render();
+      }, 'close'));
+    }
   }
   for (const tag of state.tags) {
     selected.append(control(tag + ' (' + visible.length + ')', 'chip', () => {
@@ -168,18 +176,51 @@ function render() {
 
 function showFilters() {
   const selection = new Set(state.tags);
-  const grades = new Set(state.grades);
-  const gradeOptions = $('#grade-options');
-  const gradeButtons = gradeLevels.map(grade => {
-    const button = control('', 'chip', () => {
-      if (grades.has(grade)) grades.delete(grade);
-      else grades.add(grade);
-      draw();
-    });
-    button.value = grade;
-    return button;
-  });
-  gradeOptions.replaceChildren(...gradeButtons);
+  const draft = Object.fromEntries(filterFields.map(field => [field, [...state[field]]]));
+  const compact = matchMedia('(max-width: 880px), (max-height: 680px)');
+  const panels = $('#filter-groups');
+  const groupButtons = {};
+  const inSection = activities.filter(a => (a.topic === 'trips') === (state.topic === 'trips'));
+  function expand(field, open) {
+    const {id} = groups[field];
+    $('#' + id + '-heading').setAttribute('aria-expanded', open);
+    $('#' + id + '-options').hidden = !open;
+  }
+  function fitGroups() {
+    panels.classList.toggle('compact', compact.matches);
+    const active = filterFields.find(field => draft[field].length) || 'grades';
+    for (const field of filterFields) expand(field, !compact.matches || field === active);
+  }
+  for (const field of filterFields) {
+    const {id, values, label} = groups[field];
+    const heading = $('#' + id + '-heading');
+    const options = $('#' + id + '-options');
+    heading.onclick = () => {
+      const open = options.hidden;
+      if (compact.matches) for (const other of filterFields) expand(other, false);
+      expand(field, open);
+    };
+    groupButtons[field] = new Map();
+    for (const value of values) {
+      // Only offer subjects assigned in this public section. Always allow deselection.
+      if (field === 'subjects' && !draft[field].includes(value) && !inSection.some(a => a[field].includes(value))) continue;
+      const button = control('', 'chip', () => {
+        const chosen = draft[field];
+        draft[field] = chosen.includes(value) ? chosen.filter(item => item !== value) : [...chosen, value];
+        draw();
+      });
+      button.value = value;
+      if (field === 'grades') button.append(value + '.', element('span', 'Klasse', 'grade-word'));
+      else button.append(label(value));
+      button.append(element('span', '', 'option-count'));
+      groupButtons[field].set(value, button);
+    }
+    options.replaceChildren(...groupButtons[field].values());
+    if (!options.childElementCount) options.append(element('p','Noch keine Schulfächer zugeordnet.'));
+  }
+  fitGroups();
+  compact.addEventListener('change', fitGroups);
+  filters.onclose = () => compact.removeEventListener('change', fitGroups);
   const pilot = $('#pilot');
   const input = $('#tag-search');
   const list = $('#tags');
@@ -203,29 +244,36 @@ function showFilters() {
   }
 
   function draw() {
-    const candidates = find({tags:[...selection], grades:[], pilot:pilot.checked});
-    for (const button of gradeButtons) {
-      const grade = Number(button.value);
-      const count = candidates.filter(a => a.grades.includes(grade)).length;
-      button.setAttribute('aria-pressed', grades.has(grade));
-      button.setAttribute('aria-label', gradeLabel(grade) + ' (' + count + ')');
-      button.replaceChildren(grade + '.', element('span', 'Klasse', 'grade-word'), element('span', '(' + count + ')', 'grade-count'));
-      button.disabled = !count && !grades.has(grade);
+    const candidates = find({...emptyFilters(), tags:[...selection], pilot:pilot.checked});
+    for (const field of filterFields) {
+      const {id, label} = groups[field];
+      const heading = $('#' + id + '-heading');
+      heading.classList.toggle('has-selection', !!draft[field].length);
+      // Counts include the other filters but ignore selections in this same OR group.
+      const pool = candidates.filter(a => matchesGroups(a, draft, field));
+      for (const [value, button] of groupButtons[field]) {
+        const count = pool.filter(a => a[field].includes(value)).length;
+        const active = draft[field].includes(value);
+        button.setAttribute('aria-pressed', active);
+        button.setAttribute('aria-label', label(value) + ' (' + count + ')');
+        button.lastElementChild.textContent = '(' + count + ')';
+        button.disabled = !count && !active;
+      }
     }
-    const matches = grades.size ? candidates.filter(a => a.grades.some(g => grades.has(g))) : candidates;
+    const matches = candidates.filter(a => matchesGroups(a, draft));
     $('#apply').textContent = matches.length + ' Treffer anzeigen';
     chosen.replaceChildren(...Array.from(selection, tag => chip(tag, matches.length, true)));
     chosen.hidden = !selection.size;
-    const groups = tagGroups(matches, selection, input.value);
+    const letters = tagGroups(matches, selection, input.value);
     const columns = element('div', '', 'tag-columns');
-    for (const [letter, options] of groups) {
+    for (const [letter, options] of letters) {
       const group = element('div', '', 'tag-group');
       group.setAttribute('role','group');
       group.setAttribute('aria-label',letter);
       group.append(element('h4',letter), ...options.map(({tag,count}) => chip(tag,count,false)));
       columns.append(group);
     }
-    list.replaceChildren(groups.size ? columns : element('p', !matches.length
+    list.replaceChildren(letters.size ? columns : element('p', !matches.length
       ? 'Keine Treffer. Entferne einen Filter.'
       : input.value ? 'Kein passendes Schlagwort gefunden.' : 'Keine weiteren Schlagwörter.'));
     list.scrollTop = 0;
@@ -233,7 +281,7 @@ function showFilters() {
   input.oninput = draw;
   $('#clear-tags').onclick = () => {
     selection.clear();
-    grades.clear();
+    for (const field of filterFields) draft[field] = [];
     pilot.checked = false;
     input.value = '';
     draw();
@@ -243,13 +291,14 @@ function showFilters() {
   $('#filters form').onsubmit = event => {
     event.preventDefault();
     state.tags = [...selection];
-    state.grades = gradeLevels.filter(grade => grades.has(grade));
+    Object.assign(state, draft);
     state.pilot = pilot.checked;
     filters.close();
     render();
   };
   draw();
   filters.showModal();
+  filters.scrollTop = 0;
 }
 
 function address(id) {
@@ -342,6 +391,20 @@ function display(a) {
   addAttachments(content,a.id);
   const grades = gradeLine(a.grades);
   if (grades) content.append(grades);
+  function followFilter(field, value) {
+    reset(a.topic === 'trips' ? 'trips' : '', {[field]:[value]});
+    closeCard();
+  }
+  const facts = element('dl', '', 'classifications');
+  for (const [field,label] of [['seasons','Jahreszeiten'],['subjects','Schulfächer']]) {
+    if (!a[field].length) continue;
+    const values = element('dd');
+    for (const value of a[field]) {
+      values.append(control(value, '', () => followFilter(field, value)));
+    }
+    facts.append(element('dt',label), values);
+  }
+  if (facts.childElementCount) content.append(facts);
   for (const [heading, value] of [
     ['Das brauchst du', a.materials], ['So geht’s', a.steps], ['Das lernst du', a.benefits], ['Pass gut auf', a.safety]
   ]) {
@@ -390,14 +453,7 @@ function display(a) {
     if (related.childElementCount) content.append(element('h3','Mehr zum Thema ' + group),related);
   }
   const links = element('div', '', 'links');
-  for (const tag of a.tags) links.append(control(tag, 'chip', () => {
-    search.value = '';
-    Object.assign(state, { topic: a.topic === 'trips' ? 'trips' : '', grades:[], pilot:false });
-    tripFilters.reset();
-    state.tags = [tag];
-    render();
-    closeCard();
-  }));
+  for (const tag of a.tags) links.append(control(tag, 'chip', () => followFilter('tags', tag)));
   content.append(links);
   article.replaceChildren(cover, content);
   dialog.showModal();

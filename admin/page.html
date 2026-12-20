@@ -47,6 +47,8 @@
       <label>Schlagwort<select id="by-tag"><option value="">Alle</option></select></label>
       <label>Sichtbarkeit<select id="by-visibility"></select></label>
       <label>Klasse<select id="by-grade"><option value="">Alle</option><option value="unassigned">Nicht zugeordnet</option></select></label>
+      <label>Jahreszeit<select id="by-season"><option value="">Alle</option><option value="unassigned">Nicht zugeordnet</option></select></label>
+      <label>Schulfach<select id="by-subject"><option value="">Alle</option><option value="unassigned">Nicht zugeordnet</option></select></label>
       <button id="reset">Zurücksetzen</button>
     </div>
     <div id="trip-filters" role="group" aria-label="Ausflüge ab der Schule" hidden></div>
@@ -129,6 +131,10 @@
       <fieldset id="editor-seasons">
         <legend>Jahreszeiten</legend>
         <small>Wann passt die Idee besonders gut? Für Ideen ohne Jahreszeit lass alle Kästchen frei.</small>
+      </fieldset>
+      <fieldset id="editor-subjects">
+        <legend>Schulfächer</legend>
+        <small>Welche Fächer der Volksschule passen zur Idee? Du kannst mehrere wählen. Auch die verbindliche Übung Verkehrs- und Mobilitätsbildung ist dabei.</small>
       </fieldset>
       <label>Schlagwörter, durch Kommas getrennt<input name="tags" placeholder="Experiment, Natur"></label>
       <fieldset id="app-picker" hidden>
